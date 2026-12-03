@@ -6,7 +6,8 @@ speakers, then the transcript of each model, aligned to the reference with
 scoring.align(), the alignment of the WER. A wrong word is shown as
 <del>reference</del> <ins>model</ins>, a missing word as <del>reference</del>,
 and an extra word as <ins>model</ins>. The words are normalized as for the
-WER: lower case, no punctuation, and digits as words.
+WER: lower case, no punctuation, and digits as words. The label of each model
+also gives the "mayday" words of the reference excerpt that the model wrote.
 
 The excerpt starts some words before the first "mayday" of the reference.
 
@@ -89,13 +90,16 @@ def main():
         lines.append(html.escape(ref.words[i]))
     print(block("Reference", f"words {start + 1} to {end} of {len(ref.words)}", " ".join(lines)))
 
+    maydays = ref.words[start:end].count(scoring.MAYDAY)
     for model in args.models.split(","):
         path = os.path.join(args.results, f"{args.label}-{model}", f"{args.clip}.txt")
         with open(path, encoding="utf-8") as f:
             hyp = scoring.normalize(f.read())
         ops = excerpt_ops(scoring.align(ref.words, hyp), start, end)
         text, errors = render(ops, ref.words, hyp)
-        print(block(NAMES.get(model, model), f"{errors} errors in {end - start} reference words", text))
+        found = sum(1 for op, i, _ in ops if op == "match" and ref.words[i] == scoring.MAYDAY)
+        detail = f"{errors} errors in {end - start} reference words, {found}/{maydays} maydays found"
+        print(block(NAMES.get(model, model), detail, text))
 
 
 if __name__ == "__main__":
