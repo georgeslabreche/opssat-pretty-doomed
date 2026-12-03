@@ -8,6 +8,21 @@ date: "EM sessions of 2026-11-25 to 2026-12-02"
 
 This test measures what the PRETTY payload computer can do with on-board voice recognition. Five speech-to-text models transcribed 13 recorded US Coast Guard distress calls on the OPS-SAT Engineering Model (EM). The binary then searched each transcript for distress phrases.
 
+## Abbreviations
+
+| Term | Meaning |
+|---|---|
+| EM | Engineering Model: the ground copy of the OPS-SAT PRETTY spacecraft, on the TU Graz flatsat. |
+| SEPP | The payload computer of the spacecraft: ARM32, two cores, 1 GB of memory. |
+| STT | Speech to text. |
+| STT window | One part of the audio that the model transcribes at a time, here 10 s or 5 s. |
+| RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
+| WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
+| Ship-side | The speech of the vessel in distress and of other vessels, without the Coast Guard. |
+| Recall | The number of clips with a distress phrase in the ship-side transcript. |
+| USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
+| MB, MiB | Megabyte (10^6 bytes) and mebibyte (2^20 bytes). |
+
 ## Test
 
 - Hardware: the EM, ARM32 dual-core SEPP, 1003 MiB of memory, no swap.
@@ -24,8 +39,6 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2 | 631 MB | 102.9 min | 7.38 | 803 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
 | Parakeet 0.6B v2, 5 s windows | 631 MB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MB | 59.4 min | 4.30 | 808 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
-
-The RTF (real-time factor) is the transcription time divided by the audio time. The WER (word error rate) uses the speech of the vessel only. The recall is the number of clips with a distress phrase in the speech of the vessel.
 
 ## Findings
 

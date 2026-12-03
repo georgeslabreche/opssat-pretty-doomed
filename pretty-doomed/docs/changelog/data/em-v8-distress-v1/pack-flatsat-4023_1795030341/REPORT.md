@@ -8,9 +8,27 @@ date: "EM session of 2026-11-18"
 
 This first test measures the execution time and the memory of five speech-to-text models on the OPS-SAT Engineering Model (EM). Each model transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
 
+## Abbreviations
+
+| Term | Meaning |
+|---|---|
+| EM | Engineering Model: the ground copy of the OPS-SAT PRETTY spacecraft, on the TU Graz flatsat. |
+| SEPP | The payload computer of the spacecraft: ARM32, two cores, 1 GB of memory. |
+| SMILE | The ground system that sends the experiment packages to the EM and returns the results. |
+| STT | Speech to text. |
+| RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
+| WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
+| CPU | Central processing unit. The SEPP has two CPU cores. |
+| VmHWM | The peak memory of a process, from Linux. |
+| MemAvailable, MemTotal | The free memory and the total memory of the system, from Linux. |
+| QEMU | The emulator of the ARM32 SEPP on the ground. |
+| SHA-256 | A checksum that identifies a file. |
+| UTC | Coordinated Universal Time. |
+| MiB | Mebibyte, 2^20 bytes. |
+
 ## Results
 
-Data from SMILE artifact [`pack-flatsat-4023_1795030341`](): the downlinked `distress-00001/` directory, the systemd journal of the run (`journal.log`), and the scored results (`results/`).
+Data from SMILE artifact `pack-flatsat-4023_1795030341`: the downlinked `distress-00001/` directory, the systemd journal of the run (`journal.log`), and the scored results (`results/`).
 
 | Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Mayday detected |
 |---|---|---|---|---|---|---|---|
@@ -39,7 +57,7 @@ The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five mod
 
 MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest free memory during the run was 256 MiB. The emulator peaks (768 MiB to 869 MiB, QEMU included) were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
 
-The model load is the slowest part on the EM: 17 s to 47 s, 2.4 to 3.7 times slower than on the emulator, and 40 % of the run time of Parakeet 0.6B v2 on these short clips. With one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3), and the 5 s windows are not slower than the 10 s windows. Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
+The model load is the slowest part on the EM: 17 s to 47 s, 2.4 to 3.7 times slower than on the emulator, and 40% of the run time of Parakeet 0.6B v2 on these short clips. With one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3), and the 5 s windows are not slower than the 10 s windows. Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
 
 The ten report cards were drawn on board, approximately 1 s each, by a second thread on the other CPU while the main thread transcribed the next clip.
 
