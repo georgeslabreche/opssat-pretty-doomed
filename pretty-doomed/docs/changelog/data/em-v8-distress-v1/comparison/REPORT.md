@@ -15,6 +15,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | EM | Engineering Model: the ground copy of the OPS-SAT PRETTY spacecraft, on the TU Graz flatsat. |
 | SEPP | The payload computer of the spacecraft: ARM32, two cores, 1 GB of memory. |
 | STT | Speech to text. |
+| Distress phrase | A word or words of a fixed list that a vessel in distress says: "mayday", "pan pan", "SOS", "help", the types of distress (for example "fire", "flooding", "sinking", "aground", "man overboard"), "taking on water", and "going down". "Mayday" is one distress phrase of the list. |
 | STT window | One part of the audio that the model transcribes at a time, here 10 s or 5 s. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. The table gives the RTF of all 13 clips together. The speed figure gives the RTF of each clip and the median. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |

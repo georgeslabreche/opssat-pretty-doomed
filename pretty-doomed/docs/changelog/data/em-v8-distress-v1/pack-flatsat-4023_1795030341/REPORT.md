@@ -16,6 +16,7 @@ This first test measures the execution time and the memory of three speech-to-te
 | SEPP | The payload computer of the spacecraft: ARM32, two cores, 1 GB of memory. |
 | SMILE | The ground system that sends the experiment packages to the EM and returns the results. |
 | STT | Speech to text. |
+| Distress phrase | A word or words of a fixed list that a vessel in distress says: "mayday", "pan pan", "SOS", "help", the types of distress (for example "fire", "flooding", "sinking", "aground", "man overboard"), "taking on water", and "going down". "Mayday" is one distress phrase of the list. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
