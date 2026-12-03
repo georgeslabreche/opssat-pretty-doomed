@@ -169,3 +169,15 @@ for r in <run dirs>; do python3 import_em.py $r --label em --machine "EM (OPS-SA
 python3 score.py --results $C/results
 python3 compare_em.py <run dirs> --results $C/results --out $C --theme tanagra
 ```
+
+The final report has transcript examples and a spectrogram example. `transcript_diff.py` prints a word diff of the EM transcripts against the reference, around the first "mayday". `plot_spectrogram.py` draws the spectrogram panel of a report card, with the on-board result of each STT window, read from the window bar of the on-board report card:
+
+```sh
+M=zipformer-small-int8,parakeet-110m-int8,parakeet-0.6b-v2-int8
+python3 transcript_diff.py 53901-captain-billy-haver --results $C/results --models $M --before 4 --words 36
+python3 transcript_diff.py 46250-star-king --results $C/results --models $M --before 4 --words 40
+P=$D/pack-flatsat-4023_1796135467/distress-00001/parakeet-0.6b-v2-int8
+python3 plot_spectrogram.py audio/53901-captain-billy-haver.wav $P/53901-captain-billy-haver/report_card.png \
+    --window 10 --theme tanagra --title "53901-captain-billy-haver, Parakeet 0.6B v2 on the EM" \
+    --out $C/spectrogram-53901-captain-billy-haver.png
+```

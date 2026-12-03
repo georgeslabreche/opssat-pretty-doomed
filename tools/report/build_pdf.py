@@ -232,6 +232,12 @@ td {{ padding: 1.3mm 1.6mm; border-top: 0.5pt solid #c9c4bb; vertical-align: top
 td img {{ width: 100%; }}
 
 figure {{ margin: 4mm 0 6mm; page-break-inside: avoid; }}
+div.diff {{ page-break-inside: avoid; margin-bottom: 3mm; }}
+div.diff p {{ margin-bottom: 1.5mm; }}
+p.transcript {{ text-align: left; font-size: 8.4pt; line-height: 1.75; background: #fbf9f4; border-left: 1mm solid #e8e4dc; padding: 2mm 3mm; }}
+p.transcript b {{ color: {MUTED}; font-size: 7.4pt; }}
+del {{ color: #a33030; text-decoration: line-through; }}
+ins {{ color: #1f6f5a; text-decoration: underline; }}
 figure img {{ width: 100%; }}
 """
 

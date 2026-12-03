@@ -27,6 +27,8 @@ THEMES = {
         "cpu": ("#E74C3C", "#F39C12"),
         "mem": "#8B0000",
         "proc": "#1b9e77",
+        # Spectrogram ramp, quiet to loud: the ramp of the report card.
+        "ramp": ["#1a1a19", "#104281", "#2a78d6", "#1baf7a", "#eda100", "#fcfcfb"],
         "phases": {},
         "rc": {},
     },
@@ -40,6 +42,8 @@ THEMES = {
         "cpu": ("#2b5fa0", "#b58a00"),
         "mem": "#2d2d2d",
         "proc": "#b58a00",
+        # Spectrogram ramp, quiet to loud: one hue, light to dark, on the white page.
+        "ramp": ["#ffffff", "#f5e6b8", "#d9a91a", "#8a6600", "#2d2d2d"],
         # Phase colors of the distress runs, in the legend order. Validated on
         # #ffffff with all the pairs. The other phases keep the default colors.
         "phases": {
