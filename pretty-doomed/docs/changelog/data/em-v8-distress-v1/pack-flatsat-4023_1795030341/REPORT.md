@@ -21,6 +21,7 @@ This first test measures the execution time and the memory of three speech-to-te
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
 | Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. The model transcripts have no speakers: each model word takes the speaker of the reference word that it aligns with. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground, out of the clips scored: here 2 of 2. |
+| Report card | A PNG image that the program makes on board for each clip: the result, the spectrogram, the STT windows with a distress phrase, and the matched phrases. |
 | Ground binary | The same source code, configurations, and models, built for and run on a ground computer, for the comparison. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
 | VmHWM | The peak memory of a process, from Linux. |
@@ -69,11 +70,11 @@ With these RTFs and model load times, the 830 s of audio of all 13 clips give a 
 
 ## Figures
 
-The first figure shows the threads, the use of each CPU core, and the memory, over the run. Time 0 is the start of the first configuration, 48 s after the start of the run. Each configuration has two rows: its main thread, which loads the model and transcribes the clips, and its report card thread. The CPU label of a row is the core on which the thread wrote most of its log messages. The threads are not fixed to a core and can change core during a phase, and the two-thread configuration uses both cores (see the CPU panel). The memory panel is in percent of MemTotal (1003 MiB). "Memory Used" is MemTotal minus MemAvailable, and "pretty-doomed (VmRSS)" is the memory of the experiment process. A small dark tick on a row marks a change of core of the thread.
+The first figure shows the threads, the use of each CPU core, and the memory, over the run. Time 0 is the start of the first configuration, 48 s after the start of the run. Each configuration has two rows: its main thread, which loads the model and transcribes the clips, and its report card thread. The number after "Thread" is the Linux thread ID. The CPU label of a row is the core on which the thread wrote most of its log messages. The threads are not fixed to a core and can change core during a phase, and the two-thread configuration uses both cores (see the CPU panel). The memory panel is in percent of MemTotal (1003 MiB). "Memory Used" is MemTotal minus MemAvailable, and "pretty-doomed (VmRSS)" is the memory of the experiment process. A small dark tick on a row marks a change of core of the thread.
 
 ![Threads, CPU, and memory of EM session 1](distress-00001-timeline-and-resource.png)
 
-The run time figure gives the run time of the process of each configuration. "Other" is the time outside the model load and the transcription: reading the audio, detection, the last report card, and the start and exit of the process.
+The run time figure gives the run time of the process of each configuration. "Other" is the time outside the model load and the transcription: reading the audio, detection, the release of the model, the last report card, and the start and exit of the process.
 
 ![Run time per configuration](distress-00001-run-time.png)
 
