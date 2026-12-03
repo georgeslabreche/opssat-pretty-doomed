@@ -101,7 +101,7 @@ The call starts with a cut-off "Mayday, may". No model writes it. After the Coas
 
 ## Spectrogram Example
 
-The report card of each clip shows the spectrogram of the clip and the result of each STT window. The figure below is the same panel, drawn on the ground from the clip, with the window results of the on-board report card of Parakeet 0.6B v2. The window from 150 s to 160 s contains the "mayday" calls of the excerpt above.
+The figure shows the spectrogram of the Captain Billy Haver clip and the on-board result of each STT window of Parakeet 0.6B v2. The window from 150 s to 160 s contains the "mayday" calls of the excerpt above.
 
 ![Spectrogram of 53901-captain-billy-haver with the on-board STT windows](spectrogram-53901-captain-billy-haver.png)
 
