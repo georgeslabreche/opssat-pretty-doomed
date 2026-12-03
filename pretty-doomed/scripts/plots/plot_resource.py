@@ -545,6 +545,7 @@ def main():
     parser.add_argument("--input-dir",
                         help="Directory containing run-* dirs (default: toGround/)")
     parser.add_argument("--output-dir", help="Output directory for plots")
+    parser.add_argument("--title", help="figure title of a single run (default: the run directory name)")
     parser.add_argument("--theme", default="default", choices=plot_theme.NAMES,
                         help="color theme (plot_theme.py, default: default)")
     args = parser.parse_args()
@@ -604,7 +605,7 @@ def main():
         out_dir = Path(args.output_dir) if args.output_dir else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         name = os.path.basename(args.run_dir)
-        title = RUN_TITLES.get(name, name)
+        title = args.title or RUN_TITLES.get(name, name)
         plot_fn = plot_resource_only if args.resource_only else plot_combined
         suffix = "-resource.png" if args.resource_only else "-timeline-and-resource.png"
         out_path = out_dir / f"{name}{suffix}"

@@ -42,7 +42,7 @@ def main():
             if name in configs:
                 raise SystemExit(f"Model {name} is in more than one run directory.")
             configs[name] = c
-    free_ref = (min(free_at_start), "lowest free at start")
+    free_ref = (min(free_at_start), "lowest MemAvailable at start")
 
     report.plot_peak_memory(configs, free_ref, os.path.join(args.out, "peak_memory.png"))
     report.plot_run_time(configs, os.path.join(args.out, "run_time.png"))

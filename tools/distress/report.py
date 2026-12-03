@@ -142,10 +142,11 @@ def save(fig, path):
     plt.close(fig)
 
 
-def plot_timeline_and_resource(run_dir, out_dir):
+def plot_timeline_and_resource(run_dir, out_dir, title=None):
     """Thread timeline with per-core CPU and memory: plot_resource.py, the figure of the DOOM runs."""
     script = os.path.join(PLOTS, "plot_resource.py")
-    done = subprocess.run([sys.executable, script, run_dir, "--output-dir", out_dir, "--theme", THEME_NAME],
+    command = [sys.executable, script, run_dir, "--output-dir", out_dir, "--theme", THEME_NAME]
+    done = subprocess.run(command + (["--title", title] if title else []),
                           capture_output=True, text=True)
     produced = os.path.join(out_dir, os.path.basename(os.path.normpath(run_dir)) + "-timeline-and-resource.png")
     target = os.path.join(out_dir, "timeline-and-resource.png")
@@ -172,7 +173,7 @@ def plot_peak_memory(configs, free_ref, path):
     ax.set_xlim(0, max(peaks + [idle_avail]) * 1.15)
     ax.set_xlabel("Peak memory of the process, VmHWM (MiB)", color=INK_2, fontsize=8)
     ax.grid(axis="y", visible=False)
-    ax.set_title("Peak memory per model", loc="left", fontsize=10, color=INK, pad=22)
+    ax.set_title("Peak memory per configuration", loc="left", fontsize=10, color=INK, pad=22)
     save(fig, path)
 
 
@@ -225,7 +226,7 @@ def plot_run_time(configs, path):
     ax.set_xlabel("Run time of the model process (s)", color=INK_2, fontsize=8)
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=3, fontsize=7, frameon=False)
-    ax.set_title("Run time per model", loc="left", fontsize=10, color=INK, pad=14)
+    ax.set_title("Run time per configuration", loc="left", fontsize=10, color=INK, pad=14)
     save(fig, path)
 
 
@@ -349,6 +350,7 @@ def main():
                         help="use the median idle free memory of the past runs of this machine (mem_headroom.py) as "
                              "the reference, not MemAvailable at the start of this run. Use it for an emulator run, "
                              "where resource.csv shows the Docker VM and not the EM")
+    parser.add_argument("--figure-title", help="title of the timeline figure (default: the run directory name)")
     parser.add_argument("--theme", default="default", choices=plot_theme.NAMES,
                         help="color theme of the figures (pretty-doomed/scripts/plots/plot_theme.py, default: default)")
     args = parser.parse_args()
@@ -364,8 +366,8 @@ def main():
             sys.exit(f"No past {args.free_from} runs with memory data.")
         free_ref = (statistics.median(history), f"{args.free_from} free memory, median of {len(history)} runs")
     else:
-        free_ref = (res["idle_avail"], "free at start")
-    timeline = plot_timeline_and_resource(args.run_dir, out)
+        free_ref = (res["idle_avail"], "MemAvailable at start")
+    timeline = plot_timeline_and_resource(args.run_dir, out, args.figure_title)
     # Every report card of the run, by clip: report_cards/<clip>/<config>.png.
     # --card-clip keeps the cards of one clip only.
     run_clip_names = list(dict.fromkeys(x["clip"] for c in configs.values() for x in c["clips"]))

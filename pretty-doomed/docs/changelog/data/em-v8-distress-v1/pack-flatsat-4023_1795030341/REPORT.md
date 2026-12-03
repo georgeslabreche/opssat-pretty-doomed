@@ -6,7 +6,7 @@ date: "EM session of 2026-11-18"
 
 ## Purpose
 
-This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each model transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
+This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each configuration transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
 
 ## Abbreviations
 
@@ -19,6 +19,8 @@ This first test measures the execution time and the memory of three speech-to-te
 | Distress phrase | A word or words of a fixed list that a vessel in distress says: "mayday", "pan pan", "SOS", "help", the types of distress (for example "fire", "flooding", "sinking", "aground", "man overboard"), "taking on water", and "going down". "Mayday" is one distress phrase of the list. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
+| Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. |
+| Ground binary | The same program and models, run on a ground computer, for the comparison. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
 | VmHWM | The peak memory of a process, from Linux. |
 | MemAvailable, MemTotal | The memory that the system can give to processes without swap, and the total memory of the system, from Linux. |
@@ -29,9 +31,9 @@ This first test measures the execution time and the memory of three speech-to-te
 
 ## Results
 
-The data comes from SMILE artifact pack-flatsat-4023_1795030341: the run directory downlinked from the EM, the system journal of the run, and the transcripts scored on the ground.
+The data comes from the SMILE artifact of the EM session of 2026-11-18: the run directory downlinked from the EM, the system journal of the run, and the transcripts scored on the ground.
 
-| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Mayday detected |
+| Configuration | Exit | Run time | Model load | STT time, both clips | RTF | Peak memory (VmHWM) | Mayday detected |
 |---|---|---|---|---|---|---|---|
 | `zipformer-small-int8` | 0 | 35 s | 18.4 s | 14.7 s | 1.68 | 119 MiB | 2/2 |
 | `parakeet-110m-int8` | 0 | 35 s | 17.1 s | 16.4 s | 1.87 | 207 MiB | 2/2 |
@@ -39,9 +41,9 @@ The data comes from SMILE artifact pack-flatsat-4023_1795030341: the run directo
 | `parakeet-0.6b-v2-int8` | 0 | 112 s | 45.6 s | 64.1 s | 7.32 | 729 MiB | 2/2 |
 | `parakeet-0.6b-v2-int8-t2` | 0 | 89 s | 47.4 s | 40.0 s | 4.58 | 729 MiB | 2/2 |
 
-The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8` cuts the audio into 10 s windows and uses one CPU core. `-w5` cuts the audio into 5 s windows, which needs less memory on long clips. `-t2` uses 10 s windows and both CPU cores. Both clips of this test are shorter than 5 s, so each clip is one window with either window length, and `-w5` does the same work as the 10 s config. Each model loads once, before its first clip.
+The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8` cuts the audio into 10 s windows and uses one CPU core. `-w5` cuts the audio into 5 s windows, which needs less memory on long clips. `-t2` uses 10 s windows and both CPU cores. Both clips of this test are shorter than 5 s, so each clip is one window with either window length, and `-w5` does the same work as the 10 s config. Each configuration loads its model once, before its first clip.
 
-| Model | Clip | Length | STT time | RTF | Mayday detected | Transcript on board |
+| Configuration | Clip | Length | STT time | RTF | Mayday detected | Transcript on board |
 |---|---|---|---|---|---|---|
 | `zipformer-small-int8` | `37977-bainbridge-skiff` | 4.4 s | 7.4 s | 1.67 | Yes | MAY DAY MAY DAY MAY DAY |
 | `zipformer-small-int8` | `56367-netarts-pwc` | 4.3 s | 7.3 s | 1.69 | Yes | MAY DAY MAY DAY MAY DAY JETS HERE DOWN |
@@ -56,13 +58,13 @@ The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8`
 
 The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five configurations exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary for these two clips. No warnings or errors in the logs.
 
-MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB (VmHWM). MemAvailable at the start minus this peak gives a margin of 238 MiB. The lowest MemAvailable measured during the run was 256 MiB. On the same two clips, the emulator peaks were 768 MiB to 775 MiB, QEMU included. Thus the emulator peaks were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
+MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB (VmHWM). MemAvailable at the start minus this peak gives a margin of 238 MiB. The lowest MemAvailable measured during the run was 256 MiB. On the same two clips, the emulator peaks were 768 MiB to 775 MiB, QEMU included. Thus the emulator peaks were conservative. Each configuration released its model before the next configuration started, so no two models were in memory at the same time.
 
 Against the emulator, the model load is the part that is slowest on the EM: 17 s to 47 s, 2.4 to 3.9 times slower than on the emulator. On these short clips, the model load is 40% of the run time of Parakeet 0.6B v2 with one thread, and 53% with two threads. With 10 s windows and one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3 on the EM, 7.2 on the emulator). On the EM, the 5 s and 10 s windows have the same speed (RTF 7.35 and 7.32), because each clip is shorter than 5 s and is one window with both. On the emulator, the run of the 5 s windows was slower (RTF 11.7), but it also transcribed one window per clip. Thus the window length does not cause this difference. Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
 
-A second thread drew the ten report cards on board, in approximately 1 s each, and in 1.9 s for one card of the two-thread model. The card thread draws a card while the main thread transcribes the next clip or releases the model.
+A second thread drew the ten report cards on board, in approximately 1 s each, and in 1.9 s for one card of the two-thread configuration. The card thread draws a card while the main thread transcribes the next clip or releases the model.
 
-With these RTFs and model load times, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
+With these RTFs and model load times, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 configuration, and 64 min for the two-thread configuration. This is an estimate from two 4 s clips.
 
 ## Figures
 
@@ -70,7 +72,7 @@ With these RTFs and model load times, the 830 s of audio of all 13 clips give a 
 
 ![Run time per model](distress-00001-run-time.png)
 
-![Peak memory per model](distress-00001-peak-memory.png)
+![Peak memory per configuration](distress-00001-peak-memory.png)
 
 ![Speed per clip](distress-00001-rtf.png)
 
@@ -78,7 +80,7 @@ With these RTFs and model load times, the 830 s of audio of all 13 clips give a 
 
 ## Report Cards Made on Board
 
-| Model | `37977-bainbridge-skiff` | `56367-netarts-pwc` |
+| Configuration | `37977-bainbridge-skiff` | `56367-netarts-pwc` |
 |---|---|---|
 | `zipformer-small-int8` | ![zipformer-small-int8, 37977-bainbridge-skiff](distress-00001/zipformer-small-int8/37977-bainbridge-skiff/report_card.png) | ![zipformer-small-int8, 56367-netarts-pwc](distress-00001/zipformer-small-int8/56367-netarts-pwc/report_card.png) |
 | `parakeet-110m-int8` | ![parakeet-110m-int8, 37977-bainbridge-skiff](distress-00001/parakeet-110m-int8/37977-bainbridge-skiff/report_card.png) | ![parakeet-110m-int8, 56367-netarts-pwc](distress-00001/parakeet-110m-int8/56367-netarts-pwc/report_card.png) |
