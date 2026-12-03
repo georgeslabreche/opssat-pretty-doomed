@@ -1,0 +1,2 @@
+model	exit	seconds
+parakeet-110m-int8	0	1585

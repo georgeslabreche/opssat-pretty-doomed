@@ -1,0 +1,17 @@
+wake_word_exact=3
+wake_word_exact_matches=MAYDAY,MAYDAY,MAYDAY
+wake_word_approx=0
+wake_word_approx_matches=
+command_MAYDAY_exact=3
+command_MAYDAY_exact_matches=MAYDAY,MAYDAY,MAYDAY
+command_MAYDAY_approx=0
+command_MAYDAY_approx_matches=
+command_TAKING_ON_WATER_exact=1
+command_TAKING_ON_WATER_exact_matches=TAKING ON WATER
+command_TAKING_ON_WATER_approx=0
+command_TAKING_ON_WATER_approx_matches=
+total_points=14
+total_points_exact=14
+total_points_approx=0
+audio_rms_raw=0.1936
+audio_peak_raw=1.0000

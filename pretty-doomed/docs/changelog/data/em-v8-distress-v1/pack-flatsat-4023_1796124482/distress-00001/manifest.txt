@@ -1,0 +1,21 @@
+run: distress-00001
+start_utc: 2026-12-01 10:05:49
+version: 8-distress-v1
+models: parakeet-0.6b-v2-int8-t2
+clips: /home/exp/clips
+clip_names: all
+timeout_s: 0
+uname: Linux exp-4023 4.9.0 #7 SMP Fri Nov 12 13:21:34 UTC 2021 armv7l Linux
+MemTotal:        1027320 kB
+MemAvailable:     992080 kB
+SwapTotal:             0 kB
+disk_kb: overlay               26278140  12223504  12675104  49% /home/exp
+sha256:
+00e664d1e0d88f3664f140b081496d8229e96845fbc0292503bac85e424e1715  pretty-doomed
+574bc59c777339ae763ba162f3c2dfe57a06d2d129b325b10c8ce744e7e92d4a  run
+ba8838e4a15ce9eef1f4dc24380a0994d5790160099299f5d5cbe5bc859f9152  run.cfg
+1bbb1e2d2ed85741d780faec54179e6713d27694fc107363421fd512edb2a442  config.distress.parakeet-0.6b-v2-int8-t2.cfg
+12b5ac742a909dacf81bb96e132a1520582ad266b105f518659b7105bc6f3a41  config.distress.parakeet-0.6b-v2-int8-w5.cfg
+19ddc764c71799eec6f28d253290685c32ea7688f095d1b2fad00e5005e09ba2  config.distress.parakeet-0.6b-v2-int8.cfg
+5e39f5ef61a5bdcef8a7211087a2f0aede315fd857e0cbfddb4e865abd765e16  config.distress.parakeet-110m-int8.cfg
+4ffe4e54dcc7ae42a9c78174bcce3b4e035232265730e04dda63aab7b09e5144  config.distress.zipformer-small-int8.cfg

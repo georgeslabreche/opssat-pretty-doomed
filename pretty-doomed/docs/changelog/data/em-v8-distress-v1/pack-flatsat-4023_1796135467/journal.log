@@ -1,0 +1,26 @@
+-- Logs begin at Sat 2026-11-28 04:27:10 UTC, end at Tue 2026-12-01 14:31:07 UTC. --
+Dec 01 12:47:31 sepp systemd[1]: Starting Experiment 4023...
+Dec 01 12:47:31 sepp spawn[19525]: starting experiment 4023
+Dec 01 12:47:31 sepp systemd[1]: Started Experiment 4023.
+Dec 01 12:48:12 sepp spawn[19525]: === parakeet-0.6b-v2-int8 ===
+Dec 01 14:31:06 sepp spawn[19525]: Distress run distress-00001: 8-distress-v1
+Dec 01 14:31:06 sepp spawn[19525]: clips: all
+Dec 01 14:31:06 sepp spawn[19525]: config                     exit  wall_s   load_s clips  audio_s     stt_s     rtf  peak_mib detected
+Dec 01 14:31:06 sepp spawn[19525]: parakeet-0.6b-v2-int8         0    6174     42.3    13    829.9    6127.6   7.383       803    12/13
+Dec 01 14:31:06 sepp spawn[19525]: STT time per clip (s):
+Dec 01 14:31:06 sepp spawn[19525]: clip                          audio_s      parakeet-0.6b-v2-int8
+Dec 01 14:31:06 sepp spawn[19525]: 34749-imagination              131.37                     969.03
+Dec 01 14:31:06 sepp spawn[19525]: 35098-midnite-sun-relay         54.73                     402.24
+Dec 01 14:31:06 sepp spawn[19525]: 35135-double-time               50.99                     378.95
+Dec 01 14:31:06 sepp spawn[19525]: 35628-miss-yalanda               5.43                      40.74
+Dec 01 14:31:06 sepp spawn[19525]: 37977-bainbridge-skiff           4.44                      32.70
+Dec 01 14:31:06 sepp spawn[19525]: 41096-kupreanof                 10.58                      79.88
+Dec 01 14:31:06 sepp spawn[19525]: 44865-galveston-capsize         31.35                     232.98
+Dec 01 14:31:06 sepp spawn[19525]: 46250-star-king                227.23                    1681.70
+Dec 01 14:31:06 sepp spawn[19525]: 46887-surfside-fire             14.68                     109.75
+Dec 01 14:31:06 sepp spawn[19525]: 48097-oahu-sailboat             35.79                     264.73
+Dec 01 14:31:06 sepp spawn[19525]: 53901-captain-billy-haver      240.08                    1763.08
+Dec 01 14:31:06 sepp spawn[19525]: 56367-netarts-pwc                4.31                      32.00
+Dec 01 14:31:06 sepp spawn[19525]: 87205-molokai                   18.94                     139.80
+Dec 01 14:31:06 sepp spawn[19525]: Done: /home/exp/toGround/distress-00001
+Dec 01 14:31:06 sepp systemd-machined[1500]: Machine exp-4023 terminated.

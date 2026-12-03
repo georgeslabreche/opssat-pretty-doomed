@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/46887-surfside-fire.wav
+Transcription: Mayday, Mayday, Mayday, Mayday. Vessel in distress. This is Coast Guard Sector Houston Galvis. And what is your position in nature of distress over? Yes, sir. We're about five or about five. six nautical miles off the three Port Teddies and we're on fire.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 4 [MAYDAY, MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [FIRE]:
+    Exact: 1 [FIRE]
+    Approximate: 2 [FIVE, FIVE]
+  Command [MAYDAY]:
+    Exact: 4 [MAYDAY, MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+
+Total points: 20 (exact=18, approx=2)
+
+Result: COMMAND DETECTED (operation=detect)

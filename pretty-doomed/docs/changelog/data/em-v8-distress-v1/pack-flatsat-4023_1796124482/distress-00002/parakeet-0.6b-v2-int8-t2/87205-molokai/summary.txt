@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/87205-molokai.wav
+Transcription: Mayday, Mayday, Mayday. This is Bethlehem Host sinking Ilio Point, Morokai. This is I'm I'm thinking Israel Morokai Hi Ho Hi Ho
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [SINKING]:
+    Exact: 1 [SINKING]
+    Approximate: 0 []
+
+Total points: 14 (exact=14, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

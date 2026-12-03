@@ -1,0 +1,16 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/44865-galveston-capsize.wav
+Transcription: Mayday, Mayday, Mayday. I'm your divestor. On the 17th Boston Railway. Um have a gathering day. Um I'm sorry, y'all. I'm 200 yards, I'm 15. Yeah.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+
+Total points: 12 (exact=12, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

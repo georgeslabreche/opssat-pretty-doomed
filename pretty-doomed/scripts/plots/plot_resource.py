@@ -20,13 +20,22 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
 
+import plot_theme
+
+# Set by --theme in main(). A theme can replace the phase colors below.
+THEME = plot_theme.THEMES["default"]
+
+
+def phase_color(phase):
+    return THEME["phases"].get(phase, PHASE_COLORS.get(phase, "#CCCCCC"))
+
 # ---------------------------------------------------------------------------
 # Phase detection (shared with plot_log_timeline.py)
 # ---------------------------------------------------------------------------
 PHASE_PATTERNS = [
     ("STT Model Load", re.compile(r"Loading STT model")),
     ("STT Model Load", re.compile(r"STT model loaded")),
-    ("STT Model Load", re.compile(r"Encoder:|Decoder:|Joiner:|Tokens:")),
+    ("STT Model Load", re.compile(r"Encoder:|Decoder:|Joiner:|Tokens:|Model type:")),
     ("SDR Config",     re.compile(r"AD9361(?! hardware FIR disabled)")),
     ("SDR Init",       re.compile(r"=== Capture \d+/\d+ ===")),
     ("SDR Init",       re.compile(r"Configuring SDR|SDR Capture:|SC16 replay(?! OK)|Building flowgraph")),
@@ -38,14 +47,15 @@ PHASE_PATTERNS = [
     ("Artifacts",      re.compile(r"IQ diag:|IQ RMS:|IQ zeros:|IQ metrics:|Spectrogram:|Constellation:|PSD:")),
     ("DSP Filter",     re.compile(r"Filtering \(GNU Radio\)")),   # legacy logs (pre-v7)
     ("Resample",       re.compile(r"Resampling to")),
-    ("STT Inference",  re.compile(r"Transcribing \(|STT time:")),
+    ("STT Inference",  re.compile(r"Transcribing \(|STT time:|\d+ windows of [\d.]+ s")),
     # Detection runs on the STT thread; "Command detected! Launching DOOM" is
     # the exec thread announcing the launch, so it belongs to the DOOM phase.
-    ("Detection",      re.compile(r"Detecting command|Wake word:|Command \[|Force-triggering")),
+    ("Detection",      re.compile(r"Detecting command|Wake word:|Command \[|Force-triggering|operation=detect")),
     ("DOOM",           re.compile(r"Command detected|Running DOOM demo:|Completed demo:")),
     # "SC16 replay" lines match SDR Init above (first match wins); these are
     # the postcard/exec-stage lines (input path, keep/delete cleanup).
     ("Postcard",       re.compile(r"Generating postcard|Postcard:|Frame:|SC16:|SC16 deleted|SC16 kept")),
+    ("Report Card",    re.compile(r"Report card: ")),   # distress report card (#142), own thread
 ]
 
 PHASE_COLORS = {
@@ -64,11 +74,12 @@ PHASE_COLORS = {
     "Detection":      "#b15928",  # brown
     "DOOM":           "#6a3d9a",  # dark purple
     "Postcard":       "#cab2d6",  # light purple (paired with DOOM)
+    "Report Card":    "#1b9e77",  # green-teal (distress report card, #142)
 }
 
 PHASE_ORDER = ["STT Model Load", "SDR Config", "SDR Init", "SDR Capture", "SDR Teardown",
                "Narrowing", "Normalize", "Dispatch", "Artifacts", "DSP Filter", "Resample",
-               "STT Inference", "Detection", "DOOM", "Postcard"]
+               "STT Inference", "Detection", "DOOM", "Postcard", "Report Card"]
 
 LOG_RE = re.compile(
     r"\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})\]"
@@ -270,6 +281,41 @@ def parse_resource_csv(csv_path):
             prev = (c0_active, c0_total, c1_active, c1_total)
     return data
 
+def distress_log_offset(log_files, csv_path):
+    """Seconds from the first resource.csv sample to the first log line (distress runs)."""
+    first_log = None
+    for p in log_files:
+        for line in open(p, errors="replace"):
+            m = LOG_RE.match(line.strip("\x00\n\r"))
+            if m:
+                ts = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S.%f")
+                first_log = ts if first_log is None else min(first_log, ts)
+                break
+    with open(csv_path) as f:
+        row = next(csv.DictReader(f), None)
+    if first_log is None or row is None:
+        return 0.0
+    return (first_log - datetime.strptime(row["timestamp"], "%Y-%m-%d %H:%M:%S")).total_seconds()
+
+
+def parse_process_csv(path, resource_csv):
+    """Memory of the pretty-doomed process (process.csv of the distress run script) as % of MemTotal, or None."""
+    if not os.path.exists(path):
+        return None
+    with open(resource_csv) as f:
+        row = next(csv.DictReader(f), None)
+    total = int(row["mem_total_kb"]) if row else 0
+    data = {"epoch": [], "rss_pct": []}
+    with open(path) as f:
+        for r in csv.DictReader(f):
+            try:
+                data["epoch"].append(int(r["epoch"]))
+                data["rss_pct"].append(100.0 * int(r["vm_rss_kb"]) / total if total else 0)
+            except (KeyError, ValueError):
+                continue
+    return data if data["epoch"] else None
+
+
 # ---------------------------------------------------------------------------
 # Combined plot
 # ---------------------------------------------------------------------------
@@ -299,10 +345,10 @@ def plot_resource_only(run_dir, output_path, title, x_max=None):
     fig.suptitle(title, fontsize=14, fontweight="bold", y=0.98)
 
     # --- CPU usage ---
-    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color="#E74C3C")
-    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color="#F39C12")
-    ax_cpu.plot(t_res, res["cpu0"], color="#E74C3C", linewidth=1.3, label="CPU0", alpha=0.9)
-    ax_cpu.plot(t_res, res["cpu1"], color="#F39C12", linewidth=1.3, label="CPU1", alpha=0.9)
+    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color=THEME["cpu"][0])
+    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color=THEME["cpu"][1])
+    ax_cpu.plot(t_res, res["cpu0"], color=THEME["cpu"][0], linewidth=1.3, label="CPU0", alpha=0.9)
+    ax_cpu.plot(t_res, res["cpu1"], color=THEME["cpu"][1], linewidth=1.3, label="CPU1", alpha=0.9)
     ax_cpu.set_ylabel("CPU Usage (%)", fontsize=10)
     ax_cpu.set_ylim(0, 110)
     ax_cpu.set_xlim(-0.5, t_max + 0.5)
@@ -311,8 +357,8 @@ def plot_resource_only(run_dir, output_path, title, x_max=None):
     ax_cpu.grid(True, alpha=0.3)
 
     # --- Memory ---
-    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color="#8B0000")
-    ax_mem.plot(t_res, res["mem_pct"], color="#8B0000", linewidth=1.3, label="Memory Used")
+    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color=THEME["mem"])
+    ax_mem.plot(t_res, res["mem_pct"], color=THEME["mem"], linewidth=1.3, label="Memory Used")
     ax_mem.set_ylabel("Memory (%)", fontsize=10)
     ax_mem.set_xlabel("Time (seconds)", fontsize=10)
     ax_mem.set_ylim(0, max(max(res["mem_pct"]) * 1.5, 30))
@@ -346,8 +392,23 @@ def plot_combined(run_dir, output_path, title, x_max=None):
         cap_log = cap / "run.log"
         if cap_log.exists():
             log_files.append(str(cap_log))
+    # Distress run (#142): one process and one log per config, in <config>/.
+    # Each thread row gets the name of its config.
+    config_logs = [] if log_files else sorted(Path(run_dir).glob("*/pretty-doomed.log"))
+    log_files += [str(p) for p in config_logs]
+    tid_config = {}
+    for log in config_logs:
+        for line in open(log, errors="replace"):
+            m = LOG_RE.match(line.strip("\x00\n\r"))
+            if m:
+                tid_config.setdefault(int(m.group(3)), log.parent.name)
 
     entries = parse_log(log_files) if log_files else []
+    if config_logs and entries:
+        # The logs start after the run script has started resource.csv (it
+        # writes the manifest first): shift the log times onto the resource axis.
+        entries = [(t + distress_log_offset(log_files, csv_path), cpu, tid, ph, msg)
+                   for t, cpu, tid, ph, msg in entries]
     entries = annotate_capture_numbers(entries)
     spans = build_phase_spans(entries)
 
@@ -362,6 +423,8 @@ def plot_combined(run_dir, output_path, title, x_max=None):
         cpus = [e[1] for e in entries if e[2] == tid]
         main_cpu = max(set(cpus), key=cpus.count)
         tid_labels[tid] = f"CPU{main_cpu} / Thread {tid}"
+        if tid in tid_config:
+            tid_labels[tid] += f"  [{tid_config[tid]}]"
 
     # Move capture #N from bar labels to thread labels where possible
     spans, tid_labels = relocate_capture_labels(spans, tid_labels)
@@ -383,13 +446,13 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     fig.suptitle(title, fontsize=14, fontweight="bold", y=0.98)
 
     # --- Gantt timeline ---
-    LABEL_PHASES = {"STT Model Load", "SDR Config", "SDR Init", "SDR Capture", "STT Inference", "DOOM", "Postcard"}
+    LABEL_PHASES = {"STT Model Load", "SDR Config", "SDR Init", "SDR Capture", "STT Inference", "DOOM", "Postcard", "Report Card"}
     bar_height = 0.55
     # Opaque bars, longest first: stretched minimum-width slivers can overlap
     # real spans, and translucent overlaps would blend into colors that exist
     # in no legend entry. Drawing longest-first keeps slivers visible on top.
     for phase, tid, ts, te in sorted(spans, key=lambda s: s[3] - s[2], reverse=True):
-        color = PHASE_COLORS.get(phase_base(phase), "#CCCCCC")
+        color = phase_color(phase_base(phase))
         # Minimum visible width so millisecond spans (e.g. Detection) do not
         # vanish. This stretches them past their true end: a bar this narrow
         # marks where a phase happened, not how long it ran or what it overlaps.
@@ -403,13 +466,18 @@ def plot_combined(run_dir, output_path, title, x_max=None):
             secs = te - ts
             bar_frac = secs / t_max if t_max > 0 else 0
             mid = (ts + te) / 2
-            if bar_frac > 0.04:
+            # A label that does not fit its bar is cut by the clip and reads as
+            # wrong text, so a narrow bar gets only its duration or no label.
+            if bar_frac > 0.08:
                 label = f"{phase}\n{secs:.1f}s"
-            else:
+            elif bar_frac > 0.03:
                 label = f"{secs:.1f}s"
-            ax_gantt.text(mid, y, label, ha="center", va="center",
-                          fontsize=6, fontweight="bold", color="white",
-                          clip_on=True, alpha=0.9)
+            else:
+                label = None
+            if label:
+                ax_gantt.text(mid, y, label, ha="center", va="center",
+                              fontsize=6, fontweight="bold", color="white",
+                              clip_on=True, alpha=0.9)
 
     # CPU migration markers
     prev_cpu = {}
@@ -427,10 +495,10 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     ax_gantt.set_xlim(-0.5, t_max + 0.5)
 
     # --- CPU usage ---
-    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color="#E74C3C")
-    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color="#F39C12")
-    ax_cpu.plot(t_res, res["cpu0"], color="#E74C3C", linewidth=1.3, label="CPU0", alpha=0.9)
-    ax_cpu.plot(t_res, res["cpu1"], color="#F39C12", linewidth=1.3, label="CPU1", alpha=0.9)
+    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color=THEME["cpu"][0])
+    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color=THEME["cpu"][1])
+    ax_cpu.plot(t_res, res["cpu0"], color=THEME["cpu"][0], linewidth=1.3, label="CPU0", alpha=0.9)
+    ax_cpu.plot(t_res, res["cpu1"], color=THEME["cpu"][1], linewidth=1.3, label="CPU1", alpha=0.9)
     ax_cpu.set_ylabel("CPU Usage (%)", fontsize=10)
     ax_cpu.set_ylim(0, 110)
     ax_cpu.legend(loc="upper left", bbox_to_anchor=(1.01, 0.85),
@@ -438,11 +506,15 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     ax_cpu.grid(True, alpha=0.3)
 
     # --- Memory ---
-    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color="#8B0000")
-    ax_mem.plot(t_res, res["mem_pct"], color="#8B0000", linewidth=1.3, label="Memory Used")
+    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color=THEME["mem"])
+    ax_mem.plot(t_res, res["mem_pct"], color=THEME["mem"], linewidth=1.3, label="Memory Used")
+    proc = parse_process_csv(os.path.join(run_dir, "process.csv"), csv_path)
+    if proc:
+        ax_mem.plot([e - t0_res for e in proc["epoch"]], proc["rss_pct"], color=THEME["proc"],
+                    linewidth=1.3, label="pretty-doomed\n(VmRSS)")
     ax_mem.set_ylabel("Memory (%)", fontsize=10)
     ax_mem.set_xlabel("Time (seconds)", fontsize=10)
-    ax_mem.set_ylim(0, max(max(res["mem_pct"]) * 1.5, 30))
+    ax_mem.set_ylim(0, max(max(res["mem_pct"] + (proc["rss_pct"] if proc else [])) * 1.5, 30))
     ax_mem.legend(loc="upper left", bbox_to_anchor=(1.01, 0.85),
                   fontsize=8, framealpha=0.9)
     ax_mem.grid(True, alpha=0.3)
@@ -452,7 +524,7 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     handles = []
     for phase in PHASE_ORDER:
         if phase in seen_bases:
-            handles.append(mpatches.Patch(color=PHASE_COLORS[phase], label=phase))
+            handles.append(mpatches.Patch(color=phase_color(phase), label=phase))
     if handles:
         ax_gantt.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1),
                         fontsize=7.5, framealpha=0.9)
@@ -478,7 +550,12 @@ def main():
     parser.add_argument("--input-dir",
                         help="Directory containing run-* dirs (default: toGround/)")
     parser.add_argument("--output-dir", help="Output directory for plots")
+    parser.add_argument("--title", help="figure title of a single run (default: the run directory name)")
+    parser.add_argument("--theme", default="default", choices=plot_theme.NAMES,
+                        help="color theme (plot_theme.py, default: default)")
     args = parser.parse_args()
+    global THEME
+    THEME = plot_theme.get(args.theme)
 
     if args.batch:
         toground = Path(args.input_dir) if args.input_dir else Path("toGround")
@@ -533,7 +610,7 @@ def main():
         out_dir = Path(args.output_dir) if args.output_dir else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         name = os.path.basename(args.run_dir)
-        title = RUN_TITLES.get(name, name)
+        title = args.title or RUN_TITLES.get(name, name)
         plot_fn = plot_resource_only if args.resource_only else plot_combined
         suffix = "-resource.png" if args.resource_only else "-timeline-and-resource.png"
         out_path = out_dir / f"{name}{suffix}"

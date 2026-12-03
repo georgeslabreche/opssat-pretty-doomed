@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/35135-double-time.wav
+Transcription: Mayday Mayday may double time we're just coming into the channels. We're taking on quite a bit of water if there's anybody out there. pull this in for a little bit. We're coming on about sixteen gallons coming into the narrows and valdies just a double time. Double time this is Carter. Roger understands you're in the narrow values are taking water. I didn't get how much water you're taking on. Do you have a GPS position over? There's a GPS position. Anchored. is coming up we're about a mile south of the Narrow so I'll get you to record definite recording. Full time this is Coach Director Anchorage. How many persons on board your vessel over here on the vessel?
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 2 [MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 2 [MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [SOS]:
+    Exact: 0 []
+    Approximate: 1 [SO]
+
+Total points: 9 (exact=8, approx=1)
+
+Result: COMMAND DETECTED (operation=detect)

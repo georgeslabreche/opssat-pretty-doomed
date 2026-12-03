@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/87205-molokai.wav
+Transcription: Mary, Mary, Mary, this is Bethlehem Host sinking. Point Morukai May Mayday May This is I'm I'm thinking he's
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 1 [MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 1 [MAYDAY]
+    Approximate: 0 []
+  Command [SINKING]:
+    Exact: 1 [SINKING]
+    Approximate: 0 []
+
+Total points: 6 (exact=6, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/35628-miss-yalanda.wav
+Transcription: Mayday, mayday, maybe this is a fishing vessel Michigan. We're breaching the hole. We're going down.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 2 [MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [GOING DOWN]:
+    Exact: 1 [GOING DOWN]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 2 [MAYDAY, MAYDAY]
+    Approximate: 0 []
+
+Total points: 10 (exact=10, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

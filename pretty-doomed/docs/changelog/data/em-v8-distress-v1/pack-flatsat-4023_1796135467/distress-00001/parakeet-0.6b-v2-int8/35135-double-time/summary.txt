@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/35135-double-time.wav
+Transcription: Mayday, mayday, mayday. This is a double time. We're just coming into the channels. We're taking on quite a bit of water. If there's anybody out there that can. Pull us in for a little bit. We're coming on about 16 gallons a minute, but coming into the narrows and valdes, just double time. Double time, this is Coast Research. Anchorage, Roger. I understand you're in the narrows of the valdes. You're taking on water. I didn't get how much water you're taking on. Do you have a GPS position over? I have a GPS position. You're kind of anchorage. She is coming up. We're about a mile south of the Narrows. I'll get you a definite recording.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [TAKING ON WATER]:
+    Exact: 1 [TAKING ON WATER]
+    Approximate: 0 []
+
+Total points: 14 (exact=14, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)
