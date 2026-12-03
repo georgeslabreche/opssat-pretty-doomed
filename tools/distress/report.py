@@ -218,7 +218,7 @@ def plot_run_time(configs, path):
     save(fig, path)
 
 
-def plot_accuracy(rows, label, ground_label, n_clips, path):
+def plot_accuracy(rows, label, ground_label, n_clips, path, title="Accuracy: this run and the ground binary"):
     """Ship-side WER and recall per model: this run against the ground binary."""
     names = [r["config"] for r in rows]
     fig, (ax_wer, ax_rec) = new_figure(2, 1.2 + 0.9 * len(names))
@@ -243,7 +243,7 @@ def plot_accuracy(rows, label, ground_label, n_clips, path):
         ax.grid(axis="y", visible=False)
     handles, labels = ax_wer.get_legend_handles_labels()
     ax_wer.legend(handles, labels, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, fontsize=7, frameon=False)
-    ax_wer.set_title("Accuracy: this run and the ground binary", loc="left", fontsize=10, color=INK)
+    ax_wer.set_title(title, loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     save(fig, path)
 
@@ -284,6 +284,44 @@ def to_float(value):
         return None
 
 
+def read_run(run_dir):
+    """Read a run directory: the manifest, the resource data, and the data of each model."""
+    manifest = read_manifest(os.path.join(run_dir, "manifest.txt"))
+    exits = {r["model"]: r for r in read_tsv(os.path.join(run_dir, "exit.txt"))}
+    res = read_resource(os.path.join(run_dir, "resource.csv"))
+    if not res["t"]:
+        sys.exit("resource.csv has no samples.")
+
+    configs = {}
+    for name in manifest.get("models", "").split() or list(exits):
+        model_dir = os.path.join(run_dir, name)
+        log = os.path.join(model_dir, "pretty-doomed.log")
+        if not os.path.exists(log):
+            continue
+        stt = read_tsv(os.path.join(model_dir, "stt.tsv"))[0] if os.path.exists(os.path.join(model_dir, "stt.tsv")) else {}
+        timing = read_tsv(os.path.join(model_dir, "timing.tsv")) if os.path.exists(os.path.join(model_dir, "timing.tsv")) else []
+        span = log_span(log)
+        with open(log, encoding="utf-8", errors="replace") as f:
+            card_ms = [int(m.group(1)) for m in re.finditer(r"Report card: \S+ \((\d+) ms\)", f.read())]
+        peak_kb = to_float(stt.get("peak_rss_kb"))
+        mem_in_span = [a for t, a in zip(res["t"], res["avail"]) if span and span[0] <= t <= span[1]]
+        configs[name] = {
+            "exit": exits.get(name, {}).get("exit", ""),
+            "seconds": to_float(exits.get(name, {}).get("seconds")),
+            "load_s": (to_float(stt.get("load_ms")) or 0) / 1000,
+            "peak_mib": peak_kb / 1024 if peak_kb else None,
+            "min_avail": min(mem_in_span) if mem_in_span else None,
+            "window_s": stt.get("window_s", ""),
+            "card_ms": f"{statistics.median(card_ms):.0f} ms" if card_ms else "",
+            "decoding": stt.get("decoding", ""),
+            "clips": [{"clip": r["clip"], "audio_s": float(r["audio_s"]), "stt_s": float(r["stt_s"]),
+                       "rtf": float(r["rtf"]), "detected": r["detected"]} for r in timing],
+        }
+    if not configs:
+        sys.exit(f"No config output in {run_dir}.")
+    return manifest, res, configs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("run_dir", help="toGround/distress-NNNNN directory")
@@ -303,41 +341,7 @@ def main():
 
     out = args.out or os.path.join(paths.REPORTS, args.label)
     os.makedirs(out, exist_ok=True)
-    manifest = read_manifest(os.path.join(args.run_dir, "manifest.txt"))
-    exits = {r["model"]: r for r in read_tsv(os.path.join(args.run_dir, "exit.txt"))}
-    res = read_resource(os.path.join(args.run_dir, "resource.csv"))
-    if not res["t"]:
-        sys.exit("resource.csv has no samples.")
-
-    configs, spans = {}, {}
-    for name in manifest.get("models", "").split() or list(exits):
-        model_dir = os.path.join(args.run_dir, name)
-        log = os.path.join(model_dir, "pretty-doomed.log")
-        if not os.path.exists(log):
-            continue
-        stt = read_tsv(os.path.join(model_dir, "stt.tsv"))[0] if os.path.exists(os.path.join(model_dir, "stt.tsv")) else {}
-        timing = read_tsv(os.path.join(model_dir, "timing.tsv")) if os.path.exists(os.path.join(model_dir, "timing.tsv")) else []
-        span = log_span(log)
-        with open(log, encoding="utf-8", errors="replace") as f:
-            card_ms = [int(m.group(1)) for m in re.finditer(r"Report card: \S+ \((\d+) ms\)", f.read())]
-        if span:
-            spans[name] = span
-        peak_kb = to_float(stt.get("peak_rss_kb"))
-        mem_in_span = [a for t, a in zip(res["t"], res["avail"]) if span and span[0] <= t <= span[1]]
-        configs[name] = {
-            "exit": exits.get(name, {}).get("exit", ""),
-            "seconds": to_float(exits.get(name, {}).get("seconds")),
-            "load_s": (to_float(stt.get("load_ms")) or 0) / 1000,
-            "peak_mib": peak_kb / 1024 if peak_kb else None,
-            "min_avail": min(mem_in_span) if mem_in_span else None,
-            "window_s": stt.get("window_s", ""),
-            "card_ms": f"{statistics.median(card_ms):.0f} ms" if card_ms else "",
-            "decoding": stt.get("decoding", ""),
-            "clips": [{"clip": r["clip"], "audio_s": float(r["audio_s"]), "stt_s": float(r["stt_s"]),
-                       "rtf": float(r["rtf"]), "detected": r["detected"]} for r in timing],
-        }
-    if not configs:
-        sys.exit("No config output in the run directory.")
+    manifest, res, configs = read_run(args.run_dir)
 
     if args.free_from:
         history = mem_headroom.idle_free(args.free_from)

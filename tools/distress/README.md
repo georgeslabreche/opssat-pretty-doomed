@@ -155,3 +155,17 @@ python3 score.py --results $P/results
 python3 report.py $P/distress-00001 --label em --results $P/results --out <scratch dir>
 for f in timeline-and-resource run_time peak_memory rtf accuracy; do cp "<scratch dir>/$f.png" "$P/distress-00001-${f//_/-}.png"; done
 ```
+
+For the full runs on all 13 clips, each model ran in its own EM session. Each session keeps only the figure `distress-NNNNN-timeline-and-resource.png`. The comparative figures of all the models are in `em-v8-distress-v1/comparison/`. To make them, do these steps:
+
+1. Import each session into one results directory.
+2. Score the results directory.
+3. Run `compare_em.py` on the run directories.
+
+```sh
+D=../../pretty-doomed/docs/changelog/data/em-v8-distress-v1; C=$D/comparison
+mkdir -p $C/results && cp -r ../../pretty-doomed/docs/distress/results/binary-* $C/results/
+for r in <run dirs>; do python3 import_em.py $r --label em --machine "EM (OPS-SAT PRETTY SEPP flatsat)" --results $C/results; done
+python3 score.py --results $C/results
+python3 compare_em.py <run dirs> --results $C/results --out $C
+```
