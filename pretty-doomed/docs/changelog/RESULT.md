@@ -93,7 +93,7 @@ The model exited 0, transcribed all 13 clips (830 s of audio), and drew 13 repor
 
 The estimate from session 1 was 24 min for this model (model load plus RTF 1.68 times 830 s of audio). The run took 23.7 min, and the RTF was 1.68 to 1.73 on all clips, from 4 s to 240 s (1.685 for all the clips together). For Zipformer small, the clip length has a small effect on the RTF. The first model started 5 s after the start of the run, against 48 s in session 1, because the manifest hashes the model files of the selected models only.
 
-The peak memory was 170 MiB, against 119 MiB in session 1, because the long clips fill the 10 s windows. MemAvailable at the start was 967 MiB and the lowest free memory during the run was 804 MiB.
+The peak memory was 170 MiB, against 119 MiB in session 1. The peak increases with the clip length: most of the increase is at the first long clip (131 s), and the peak increases again at the 227 s and 240 s clips. MemAvailable at the start was 967 MiB and the lowest free memory during the run was 804 MiB.
 
 Against the ground binary (`binary-zipformer-small-int8`), 10 of 13 transcripts differ in a few words. The ship-side WER is 0.739 against 0.734, and the ship-side recall is 4/13 against 5/13: on the ground, the Miss Yalanda clip has the phrase "going down", and on ARM32 it does not. The transcripts of all the models differ slightly between ARM32 and the ground machine. For Zipformer small, one of these differences removes the phrase "going down" from the Miss Yalanda clip. The SEPP emulator reproduces the EM exactly, so it is the reference for the on-board results.
 

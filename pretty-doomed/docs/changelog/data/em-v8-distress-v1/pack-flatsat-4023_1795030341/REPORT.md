@@ -6,7 +6,7 @@ date: "EM session of 2026-11-18"
 
 ## Purpose
 
-This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each configuration transcribed the two shortest recorded US Coast Guard distress calls. The program then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
+This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each configuration transcribed the two shortest of the 13 recorded US Coast Guard distress calls of the test set. The program then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
 
 ## Abbreviations
 
