@@ -157,7 +157,7 @@ P=../../pretty-doomed/docs/changelog/data/em-v8-distress-v1/pack-flatsat-4023_17
 mkdir -p $P/results && cp -r ../../pretty-doomed/docs/distress/results/binary-* $P/results/
 python3 import_em.py $P/distress-00001 --label em --machine "EM (OPS-SAT PRETTY SEPP flatsat)" --results $P/results
 python3 score.py --results $P/results
-python3 report.py $P/distress-00001 --label em --results $P/results --out <scratch dir> --theme tanagra
+python3 report.py $P/distress-00001 --label em --results $P/results --out <scratch dir> --theme tanagra --figure-title "EM session of 2026-11-18"
 for f in timeline-and-resource run_time peak_memory rtf accuracy; do cp "<scratch dir>/$f.png" "$P/distress-00001-${f//_/-}.png"; done
 ```
 
