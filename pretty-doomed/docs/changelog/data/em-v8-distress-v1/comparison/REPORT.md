@@ -6,7 +6,7 @@ date: "EM sessions of 2026-11-25 to 2026-12-02"
 
 ## Purpose
 
-This test measures what the PRETTY payload computer can do with on-board voice recognition. Three speech-to-text models, in five configurations, transcribed 13 recorded US Coast Guard distress calls on the OPS-SAT Engineering Model (EM). The binary then searched each transcript for distress phrases.
+This test measures what the PRETTY payload computer can do with on-board voice recognition. Three speech-to-text models, in five configurations, transcribed 13 recorded US Coast Guard distress calls on the OPS-SAT Engineering Model (EM). The program then searched each transcript for distress phrases.
 
 ## Abbreviations
 
@@ -21,13 +21,13 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
 | Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground with the scoring rules of this evaluation. It is not the on-board detection. |
-| On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches: a word that differs by one letter, with the same first letter. |
-| "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
+| On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches: each word of a phrase can differ from the phrase word by one letter, with the same first letter. |
+| "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the ground scoring, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
 | VESSEL, OTHER | In the transcript examples, the speaker labels of the vessel in distress and of any other station, for example a vessel that relays the call. |
 | Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
 | Peak memory | The largest resident memory of the process, from Linux (VmHWM). |
-| Ground computer | The same program and models, run on a ground machine for the comparison. |
+| Ground computer | The same source code, configurations, and models, built for and run on a ground machine, for the comparison. Its transcripts are not identical to the EM transcripts. |
 | SEPP emulator | An emulation of the ARM32 SEPP on a ground machine (QEMU). |
 | MiB | Mebibyte, 2^20 bytes. |
 
@@ -49,7 +49,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 13/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 12/13 | 10/13 |
 
-For Zipformer small, Parakeet 110M, and the 5 s windows, the on-board detection is higher than the recall, mainly because it also accepts approximate matches. For Parakeet 0.6B v2 with 10 s windows, with one or two threads, the two are equal. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and three of the five extra detections of Zipformer small. The other two also contain distress phrases from the speech of the Coast Guard, which the ship-side recall leaves out. In Star King, these are the exact phrases "help" and "listing", together with false approximate matches such as "five". In Oahu sailboat, it is "goin down", an approximate match of the "going down" that the Coast Guard says.
+For Zipformer small, Parakeet 110M, and the 5 s windows, the on-board detection is higher than the recall, mainly because it also accepts approximate matches. For Parakeet 0.6B v2 with 10 s windows, with one or two threads, the two are equal. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and three of the five extra detections of Zipformer small. The other two also contain distress phrases from the speech of the Coast Guard, which the ship-side recall leaves out. In Star King, these are the exact phrases "help" and "listing", and "pon pawn", an approximate match of the "pan pan" that the Coast Guard says, together with false approximate matches such as "five". In Oahu sailboat, it is "goin down", an approximate match of the "going down" that the Coast Guard says.
 
 The EM clock stepped back approximately 60 s during the two-thread run. The run time in the table adds this step back. By the EM clock, the run time was 59.4 min.
 
@@ -57,7 +57,7 @@ The EM clock stepped back approximately 60 s during the two-thread run. The run 
 
 - All five configurations ran on all 13 clips without an error.
 - Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
-- The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
+- The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. Its peak memory is 4.7 times the peak memory of Zipformer small.
 - With one STT thread, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.
 - The 5 s windows use 35.5 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
@@ -89,7 +89,7 @@ The errors in the label of each model are the wrong, missing, and extra words. T
 
 ### Captain Billy Haver: the distress call
 
-The vessel calls "mayday" three times, and the Coast Guard asks for the position. Parakeet 0.6B v2 keeps two of the three "mayday" words, so the scorer finds the distress call. Parakeet 110M loses all three, and the scorer finds no distress phrase in its ship-side transcript. Zipformer small writes other words for almost all of the excerpt.
+The vessel calls "mayday" three times, and the Coast Guard asks for the position. Parakeet 0.6B v2 keeps two of the three "mayday" words, so the ground scoring finds the distress call. Parakeet 110M loses all three, and the ground scoring finds no distress phrase in its ship-side transcript. Zipformer small writes other words for almost all of the excerpt.
 
 <div class="diff"><p><strong>Reference</strong> (words 168 to 203 of 397):</p><p class="transcript"><b>OTHER:</b> one six go ahead <b>VESSEL:</b> mayday mayday mayday <b>USCG:</b> vessel in distress coast guard sector southeast on channel sixteen what is your position and nature of distress <b>OTHER:</b> hey guy what do ya got <b>VESSEL:</b> fishing vessel captain billy haver</p></div>
 
