@@ -20,6 +20,15 @@ import os
 
 import report
 
+# Names of the configurations in the figures, as in the tables of the report.
+DISPLAY = {
+    "zipformer-small-int8": "Zipformer small",
+    "parakeet-110m-int8": "Parakeet 110M",
+    "parakeet-0.6b-v2-int8": "Parakeet 0.6B v2",
+    "parakeet-0.6b-v2-int8-w5": "Parakeet 0.6B v2, 5 s windows",
+    "parakeet-0.6b-v2-int8-t2": "Parakeet 0.6B v2, two threads",
+}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -41,8 +50,8 @@ def main():
         for name, c in run_configs.items():
             if name in configs:
                 raise SystemExit(f"Model {name} is in more than one run directory.")
-            configs[name] = c
-    free_ref = (min(free_at_start), "lowest MemAvailable at start")
+            configs[DISPLAY.get(name, name)] = dict(c, config=name)
+    free_ref = (min(free_at_start), "MemAvailable at start,\nlowest of the sessions")
 
     report.plot_peak_memory(configs, free_ref, os.path.join(args.out, "peak_memory.png"))
     report.plot_run_time(configs, os.path.join(args.out, "run_time.png"))
@@ -51,12 +60,12 @@ def main():
     per_clip = report.read_tsv(os.path.join(args.results, "per_clip.tsv"))
     clips = {x["clip"] for c in configs.values() for x in c["clips"]}
     rows = []
-    for name in configs:
-        run = report.subset_scores(per_clip, f"{args.label}-{name}", clips)
-        ground = report.subset_scores(per_clip, f"{args.ground_label}-{name}", clips)
+    for name, c in configs.items():
+        run = report.subset_scores(per_clip, f"{args.label}-{c['config']}", clips)
+        ground = report.subset_scores(per_clip, f"{args.ground_label}-{c['config']}", clips)
         rows.append({"config": name, "wer": (run["wer"], ground["wer"]), "recall": (run["recall"], ground["recall"])})
-    report.plot_accuracy(rows, args.label, args.ground_label, len(clips), os.path.join(args.out, "accuracy.png"),
-                         title="Accuracy: the EM and the ground binary")
+    report.plot_accuracy(rows, "EM", "Ground computer", len(clips), os.path.join(args.out, "accuracy.png"),
+                         title="Accuracy: the EM and the ground computer")
     print(f"Figures: {args.out}")
 
 
