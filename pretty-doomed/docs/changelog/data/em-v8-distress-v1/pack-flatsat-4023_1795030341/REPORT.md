@@ -20,7 +20,7 @@ This first test measures the execution time and the memory of three speech-to-te
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
 | Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. |
-| Ground binary | The same program and models, run on a ground computer, for the comparison. |
+| Ground binary | The same source code, configurations, and models, built for and run on a ground computer, for the comparison. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
 | VmHWM | The peak memory of a process, from Linux. |
 | MemAvailable, MemTotal | The memory that the system can give to processes without swap, and the total memory of the system, from Linux. |
