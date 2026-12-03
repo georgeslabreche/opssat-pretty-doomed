@@ -209,6 +209,9 @@ h3 {{ font-size: 10.5pt; font-weight: bold; color: {GOLD_INK}; margin: 6mm 0 2mm
 p {{ margin: 0 0 3mm; text-align: justify; }}
 ul, ol {{ margin: 0 0 3mm; padding-left: 6mm; }}
 li {{ margin-bottom: 1mm; text-align: justify; }}
+/* A list that follows a heading stays in one piece, so a heading never has one item alone at the foot of a page. */
+h2 + ul, h2 + ol, h3 + ul, h3 + ol {{ page-break-inside: avoid; }}
+li {{ page-break-inside: avoid; }}
 li::marker {{ color: {GOLD_INK}; }}
 a {{ color: {GOLD_INK}; text-decoration: none; }}
 code {{ font-family: 'DejaVu Sans Mono', monospace; font-size: 0.9em; }}
