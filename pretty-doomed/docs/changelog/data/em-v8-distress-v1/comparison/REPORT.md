@@ -1,12 +1,12 @@
 ---
 title: "On-Board Distress Call Detection on"
-subtitle: "EM test report. Comparison of five speech-to-text models on 13 distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
+subtitle: "EM test report. Comparison of three speech-to-text models, in five configurations, on 13 distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
 date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
 
 ## Purpose
 
-This test measures what the PRETTY payload computer can do with on-board voice recognition. Five speech-to-text models transcribed 13 recorded US Coast Guard distress calls on the OPS-SAT Engineering Model (EM). The binary then searched each transcript for distress phrases.
+This test measures what the PRETTY payload computer can do with on-board voice recognition. Three speech-to-text models, in five configurations, transcribed 13 recorded US Coast Guard distress calls on the OPS-SAT Engineering Model (EM). The binary then searched each transcript for distress phrases.
 
 ## Abbreviations
 
@@ -47,14 +47,14 @@ The EM clock stepped back 59 s during the two-thread run. The run time includes 
 
 ## Findings
 
-- All five models ran on all 13 clips without an error.
-- Accuracy increases with the model size. Parakeet 0.6B v2 finds a distress phrase in 12 of 13 clips, Parakeet 110M in 10, and Zipformer small in 4.
+- All five configurations ran on all 13 clips without an error.
+- Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
 - On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.
 - The 5 s windows use 35 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
 - No model is real time on the EM. The fastest model needs 1.7 s for each second of audio.
-- The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground computer, the WER difference is less than 0.02. The recall is the same, except for Zipformer small: 4 clips on the EM and 5 on the ground computer.
+- The EM transcripts are byte-identical to the SEPP emulator for all five configurations. Against the ground computer, the WER difference is less than 0.02. The recall is the same, except for Zipformer small: 4 clips on the EM and 5 on the ground computer.
 
 ## Figures
 
@@ -84,7 +84,7 @@ The vessel calls "mayday" three times, and the Coast Guard asks for the position
 
 ### Star King: the position
 
-The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, both Parakeet models write the coordinates with one wrong word, and Zipformer small leaves out "forty six". Parakeet 0.6B v2 has the fewest errors in the excerpt: 5 of 40. Thus the models can also give the information in the call, not only the detection.
+The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, both Parakeet models write the coordinates with one wrong word, and Zipformer small leaves out "forty six". Parakeet 0.6B v2 has the fewest errors in the excerpt: 5 of 40. Thus the Parakeet models can also give the information in the call, not only the detection.
 
 <div class="diff"><p><strong>Reference</strong> (words 1 to 40 of 534):</p><p class="transcript"><b>VESSEL:</b> mayday may <b>USCG:</b> vessel in distress this is the coast guard channel sixteen what is your position and nature of distress over <b>VESSEL:</b> we are forty six sixteen point seven five one twenty four zero seven point nine zero we&#x27;re in immediate</p></div>
 

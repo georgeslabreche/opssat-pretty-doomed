@@ -6,7 +6,7 @@ For previous EM results, see [V3_TO_V4.md](V3_TO_V4.md) (v4) and [V2_TO_V3.md](V
 
 ## Distress v1 Verification
 
-EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five models on the two shortest clips, for the execution times on the EM hardware. Sessions 2 to 6 run all 13 clips in chunks, one model per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
+EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five configurations on the two shortest clips, for the execution times on the EM hardware. Sessions 2 to 6 run all 13 clips in chunks, one model per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
 
 ### Session 1 (clean pass)
 
@@ -35,7 +35,7 @@ The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8`
 | `parakeet-0.6b-v2-int8-t2` | `37977-bainbridge-skiff` | 4.4 s | 19.6 s | 4.42 | Yes | Mayday, Mayday, Mayday. |
 | `parakeet-0.6b-v2-int8-t2` | `56367-netarts-pwc` | 4.3 s | 20.4 s | 4.73 | Yes | Mayday, meday, melee. Shut skier down. |
 
-The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five models exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary for these two clips. No warnings or errors in the logs.
+The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five configurations exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary for these two clips. No warnings or errors in the logs.
 
 MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest MemAvailable during the run was 256 MiB. On the same two clips, the emulator peaks were 768 MiB to 775 MiB, QEMU included. Thus the emulator peaks were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
 
@@ -217,15 +217,15 @@ Data from SMILE artifact [`pack-flatsat-4023_1796207271`](data/em-v8-distress-v1
 | `56367-netarts-pwc` | 4.3 s | 32.0 s | 7.43 | Yes | Yes |
 | `87205-molokai` | 18.9 s | 137.8 s | 7.28 | Yes | Yes |
 
-The model exited 0, transcribed all 13 clips, and drew 13 report cards (median 1111 ms each). No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. The estimate was 102 min. MemAvailable at the start was 970 MiB and the lowest free memory during the run was 208 MiB. The 5 s windows use 36 MiB less than the 10 s windows.
+The model exited 0, transcribed all 13 clips, and drew 13 report cards (median 1111 ms each). No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. The estimate was 102 min. MemAvailable at the start was 970 MiB and the lowest free memory during the run was 208 MiB. The 5 s windows use 35 MiB less than the 10 s windows.
 
 The on-board detection gave a detection for all 13 clips. On `34749-imagination`, the detection is an approximate match of "SO" to the command SOS. This is not a distress phrase. The ground scorer gives a ship-side recall of 12/13, the same as the 10 s windows. The ship-side WER is 0.358 against 0.377 on the ground. It is higher than with 10 s windows (0.264). A 5 s window has more words cut at its edges than a 10 s window.
 
 ![Distress v1 EM session 6](data/em-v8-distress-v1/pack-flatsat-4023_1796207271/distress-00001-timeline-and-resource.png)
 
-### Comparison of the five models
+### Comparison of the five configurations
 
-The table has all five models on all 13 clips (830 s of audio). Each model ran in its own EM session. The scores are from `score.py` on the EM transcripts of all the sessions, in [`comparison/results/`](data/em-v8-distress-v1/comparison/results/). The figures are from `tools/distress/compare_em.py`.
+The table has all five configurations on all 13 clips (830 s of audio). Each model ran in its own EM session. The scores are from `score.py` on the EM transcripts of all the sessions, in [`comparison/results/`](data/em-v8-distress-v1/comparison/results/). The figures are from `tools/distress/compare_em.py`.
 
 | Model | Model size | Run time | RTF | Peak memory | Lowest free memory | Ship-side WER | Ship-side recall | "Mayday" in transcript |
 |---|---|---|---|---|---|---|---|---|
@@ -237,12 +237,12 @@ The table has all five models on all 13 clips (830 s of audio). Each model ran i
 
 The ship-side recall is from the ground scorer (`tools/distress/score.py`), not from the on-board detection. "Mayday" in transcript counts the clips with "mayday" or "may day" in the EM transcript, all speakers. The reference of 12 of the 13 clips has "mayday".
 
-- Accuracy increases with the model size. Parakeet 0.6B v2 finds a distress phrase in 12 of 13 clips, Parakeet 110M in 10, and Zipformer small in 4.
+- Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
 - On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher. The two threads use both cores.
 - No model is real time on the EM. The fastest RTF is 1.685, so the EM needs 1.7 s for each second of audio.
-- The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground binary, the WER difference is less than 0.02. The recall difference is one clip or less.
+- The EM transcripts are byte-identical to the SEPP emulator for all five configurations. Against the ground binary, the WER difference is less than 0.02. The recall difference is one clip or less.
 
 ![Peak memory per model](data/em-v8-distress-v1/comparison/peak_memory.png)
 
@@ -254,7 +254,7 @@ The ship-side recall is from the ground scorer (`tools/distress/score.py`), not 
 
 ### Verdict
 
-**The distress package runs on the EM.** All five models ran on all 13 clips without an error. The run times agree with the estimates from session 1 within 6%. Parakeet 0.6B v2 fits in the EM memory with approximately 164 MiB free. For all five models, the EM gives the same transcripts as the SEPP emulator. With two threads, Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips at an RTF of 4.3. With one thread, Parakeet 110M has a ship-side recall of 10 of 13 clips at an RTF of 1.9.
+**The distress package runs on the EM.** All five configurations ran on all 13 clips without an error. The run times agree with the estimates from session 1 within 6%. Parakeet 0.6B v2 fits in the EM memory with approximately 164 MiB free. For all five configurations, the EM gives the same transcripts as the SEPP emulator. With two threads, Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips at an RTF of 4.3. With one thread, Parakeet 110M has a ship-side recall of 10 of 13 clips at an RTF of 1.9.
 
 ## v8 Verification
 

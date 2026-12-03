@@ -1,12 +1,12 @@
 ---
 title: "On-Board Distress Call Detection on"
-subtitle: "EM test report. First test: five speech-to-text models on two distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
+subtitle: "EM test report. First test: three speech-to-text models, in five configurations, on two distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
 date: "EM session of 2026-11-18"
 ---
 
 ## Purpose
 
-This first test measures the execution time and the memory of five speech-to-text models on the OPS-SAT Engineering Model (EM). Each model transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
+This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each model transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
 
 ## Abbreviations
 
@@ -53,7 +53,7 @@ The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8`
 | `parakeet-0.6b-v2-int8-t2` | `37977-bainbridge-skiff` | 4.4 s | 19.6 s | 4.42 | Yes | Mayday, Mayday, Mayday. |
 | `parakeet-0.6b-v2-int8-t2` | `56367-netarts-pwc` | 4.3 s | 20.4 s | 4.73 | Yes | Mayday, meday, melee. Shut skier down. |
 
-The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five models exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary for these two clips. No warnings or errors in the logs.
+The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five configurations exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary for these two clips. No warnings or errors in the logs.
 
 MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest MemAvailable during the run was 256 MiB. On the same two clips, the emulator peaks were 768 MiB to 775 MiB, QEMU included. Thus the emulator peaks were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
 
@@ -87,4 +87,4 @@ With these RTFs, the 830 s of audio of all 13 clips give a full run of approxima
 
 ## Conclusion
 
-All five models run on the EM and detect a distress phrase in both calls. On these two short calls, Parakeet 0.6B v2 fits in memory: the lowest MemAvailable during the run was 256 MiB. The execution times give an estimate of approximately 5.3 h for all five models on all 13 calls.
+All five configurations run on the EM and detect a distress phrase in both calls. On these two short calls, Parakeet 0.6B v2 fits in memory: the lowest MemAvailable during the run was 256 MiB. The execution times give an estimate of approximately 5.3 h for all five configurations on all 13 calls.

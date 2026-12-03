@@ -2,13 +2,13 @@
 
 **PRs**: [#153](https://github.com/georgeslabreche/opssat-pretty-doomed/pull/153) (EM package for the distress call evaluation). Ticket: [#142](https://github.com/georgeslabreche/opssat-pretty-doomed/issues/142).
 
-v8-distress-v1 is an EM-only package that shows a practical use of on-board voice recognition: the detection of maritime distress calls in recorded radio audio. It runs the v8 binary in directory mode on real US Coast Guard distress calls, with five speech-to-text models, and it does not use the SDR. The flight `config.cfg` and `variants.cfg` do not change, and there is no FM run.
+v8-distress-v1 is an EM-only package that shows a practical use of on-board voice recognition: the detection of maritime distress calls in recorded radio audio. It runs the v8 binary in directory mode on real US Coast Guard distress calls, with three speech-to-text models in five configurations, and it does not use the SDR. The flight `config.cfg` and `variants.cfg` do not change, and there is no FM run.
 
 ## Distress Package
 
 **Observation**: The v8 package has one STT model (Zipformer small) and the DOOM flow. The distress evaluation needs larger models, a clip set, and one process per model, so that the memory and the time of each model are measured separately.
 
-**Change**: A self-contained package, `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz`, with the layout of the DOOM package: `./run` at the root, `libs/`, the binary, the models, the clips, and `toGround/`. It includes the v8 Zipformer model at its v8 path, so the package runs on an EM that was cleared. `run.cfg` selects the models and the clips, as comma-separated lists. An empty list selects all. The shipped `run.cfg` selects all five models and the two shortest clips:
+**Change**: A self-contained package, `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz`, with the layout of the DOOM package: `./run` at the root, `libs/`, the binary, the models, the clips, and `toGround/`. It includes the v8 Zipformer model at its v8 path, so the package runs on an EM that was cleared. `run.cfg` selects the models and the clips, as comma-separated lists. An empty list selects all. The shipped `run.cfg` selects all five configurations and the two shortest clips:
 
 | Model | Config | Notes |
 |---|---|---|
@@ -22,7 +22,7 @@ The binary uses sherpa-onnx 1.13.8. With the Parakeet models, sherpa-onnx 1.12.2
 
 ## Model Release and Overlap Guard
 
-**Observation**: Parakeet 0.6B v2 needs approximately 730 MiB on ARM32. The EM has approximately 965 MiB free. Two models in memory at the same time do not fit.
+**Observation**: Parakeet 0.6B v2 needs approximately 730 MiB on ARM32 on short clips, and up to 808 MiB on long clips. The EM has approximately 965 MiB free. Two models in memory at the same time do not fit.
 
 **Change**: Each model runs in its own process. After the last clip, the binary releases the model, logs its VmRSS, and writes `stt.done`. The run script starts the next model only after `stt.done` and when the VmRSS of the previous process is less than 200 MiB. The report cards of the previous model can still be in progress.
 
@@ -50,4 +50,4 @@ The binary uses sherpa-onnx 1.13.8. With the Parakeet models, sherpa-onnx 1.12.2
 
 ## Verification
 
-**Verification**: Unit tests cover the report card data (`test_report_card.cpp`), the `report_card` key, the detect summary, and the process memory parse (`make test`, green). With the flight `config.cfg`, the transcriptions, the scores, and the summaries of 18 samples are byte-identical to v8, so the DOOM flow does not change. On the SEPP emulator (ARM32 under QEMU, user `exp`), Zipformer small, Parakeet 110M, and Parakeet 0.6B v2 (10 s and 5 s windows) complete all 13 clips, the Parakeet 0.6B v2 configs also with a 1 GB memory limit. On the EM, all five models ran on the two shortest clips and detected Mayday in both. Then each model ran on all 13 clips in its own session. A patch changed `run.cfg` only. All five runs exited 0, and the transcripts are byte-identical to the emulator. Parakeet 0.6B v2 peaked at 808 MiB, with approximately 164 MiB free. The ship-side recall of Parakeet 0.6B v2 is 12 of 13 clips, of Parakeet 110M 10, and of Zipformer small 4. Details in [RESULT.md](RESULT.md).
+**Verification**: Unit tests cover the report card data (`test_report_card.cpp`), the `report_card` key, the detect summary, and the process memory parse (`make test`, green). With the flight `config.cfg`, the transcriptions, the scores, and the summaries of 18 samples are byte-identical to v8, so the DOOM flow does not change. On the SEPP emulator (ARM32 under QEMU, user `exp`), Zipformer small, Parakeet 110M, and Parakeet 0.6B v2 (10 s and 5 s windows) complete all 13 clips, the Parakeet 0.6B v2 configs also with a 1 GB memory limit. On the EM, all five configurations ran on the two shortest clips and detected Mayday in both. Then each model ran on all 13 clips in its own session. A patch changed `run.cfg` only. All five runs exited 0, and the transcripts are byte-identical to the emulator. Parakeet 0.6B v2 peaked at 808 MiB, with approximately 164 MiB free. The ship-side recall of Parakeet 0.6B v2 is 12 of 13 clips, of Parakeet 110M 10, and of Zipformer small 4. Details in [RESULT.md](RESULT.md).

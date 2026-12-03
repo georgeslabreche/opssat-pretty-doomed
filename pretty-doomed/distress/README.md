@@ -58,7 +58,7 @@ sha256sum -c MANIFEST.sha256
 | `models` | Configs to run, in order, comma-separated: `config.distress.<name>.cfg`. | All five, in the order of the table above. |
 | `clips` | Clips to run, by name, comma-separated: `clips/<name>.wav`. | All 13 clips. |
 
-The package comes with all five configs and the two shortest clips, `clips=37977-bainbridge-skiff,56367-netarts-pwc`: 4.0 s of "Mayday, Mayday, Mayday" and 4.3 s of "Mayday, mayday, mayday. Jet skier down.", which every model detects on the ground. Run this first test before the full run. It shows in minutes that each config loads its model, transcribes more than one clip, detects, writes its report cards, and fits in memory. Most of its time is the five model loads. Expected result: exit code 0 for each config in `exit.txt`, `detected` = `yes` for both clips in each `timing.tsv`, and two `report_card.png` per config.
+The package comes with all five configs and the two shortest clips, `clips=37977-bainbridge-skiff,56367-netarts-pwc`: 4.4 s of "Mayday, Mayday, Mayday" and 4.3 s of "Mayday, mayday, mayday. Jet skier down.", which every model detects on the ground. Run this first test before the full run. It shows in minutes that each config loads its model, transcribes more than one clip, detects, writes its report cards, and fits in memory. Most of its time is the five model loads. Expected result: exit code 0 for each config in `exit.txt`, `detected` = `yes` for both clips in each `timing.tsv`, and two `report_card.png` per config.
 
 For the full run, leave `clips=` empty. The estimated run time on the EM is 4 to 8 hours for all five configs on the 13 clips. Most of it is the three Parakeet 0.6B v2 configs.
 

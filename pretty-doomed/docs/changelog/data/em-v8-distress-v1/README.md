@@ -2,7 +2,7 @@
 
 This directory has the data of the distress EM sessions. One subdirectory has the data of one SMILE pack.
 
-**Final report**: [`comparison/OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf`](comparison/OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf). It compares the five models on all 13 clips, with transcript examples and a spectrogram example. Its source is [`comparison/REPORT.md`](comparison/REPORT.md).
+**Final report**: [`comparison/OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf`](comparison/OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf). It compares the five configurations on all 13 clips, with transcript examples and a spectrogram example. Its source is [`comparison/REPORT.md`](comparison/REPORT.md).
 
 The report of each session is in [RESULT.md](../../RESULT.md), section "Distress v1 Verification".
 
@@ -33,7 +33,7 @@ Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-pe
 
 ## Comparison
 
-[`comparison/`](comparison/) has the figures of all five models on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs. `comparison/REPORT.md` is the source of the final report, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the final report in PDF. `tools/report/build_pdf.py` makes the PDFs.
+[`comparison/`](comparison/) has the figures of all five configurations on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs. `comparison/REPORT.md` is the source of the final report, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the final report in PDF. `tools/report/build_pdf.py` makes the PDFs.
 
 - `peak_memory.png`: the peak memory of each model.
 - `run_time.png`: the run time of each model.
