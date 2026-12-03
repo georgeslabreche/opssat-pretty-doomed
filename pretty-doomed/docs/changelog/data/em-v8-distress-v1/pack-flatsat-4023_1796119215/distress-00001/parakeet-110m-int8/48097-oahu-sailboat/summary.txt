@@ -1,0 +1,16 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/48097-oahu-sailboat.wav
+Transcription: Which one right now I'm actually gonna go down here Sharley about eight miles off diamond. Vessel calling in. This is the Coast Guard. Roger, copy your swamp right now and you're gonna be going down shortly over. Roger, that's the We got some we're not sure if we're gonna go all the way down by any potential we're about we're going down Sunday Ronda we got But if this is on board it can't give you my GPS right at this point.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 0 []
+    Approximate: 0 []
+  Command [GOING DOWN]:
+    Exact: 2 [GOING DOWN, GOING DOWN]
+    Approximate: 0 []
+
+Total points: 4 (exact=4, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

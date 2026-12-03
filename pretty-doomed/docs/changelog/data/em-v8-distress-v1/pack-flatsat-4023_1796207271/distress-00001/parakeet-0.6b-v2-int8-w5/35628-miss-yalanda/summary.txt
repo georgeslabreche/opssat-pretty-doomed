@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/35628-miss-yalanda.wav
+Transcription: Mayday, Mayday, Mayday. This is a fishing vessel Miss Yolana. We have breached in a hull. We're going down.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [GOING DOWN]:
+    Exact: 1 [GOING DOWN]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+
+Total points: 14 (exact=14, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

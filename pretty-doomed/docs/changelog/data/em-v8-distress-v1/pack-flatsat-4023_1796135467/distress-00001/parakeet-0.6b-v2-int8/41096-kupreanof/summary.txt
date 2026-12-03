@@ -1,0 +1,19 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/41096-kupreanof.wav
+Transcription: Mayday, Mayday, Mayday. This is the Cooper Knock, Cooperna. We are taking on water over the stern and can. See that?
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 3 [MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [TAKING ON WATER]:
+    Exact: 1 [TAKING ON WATER]
+    Approximate: 0 []
+
+Total points: 14 (exact=14, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

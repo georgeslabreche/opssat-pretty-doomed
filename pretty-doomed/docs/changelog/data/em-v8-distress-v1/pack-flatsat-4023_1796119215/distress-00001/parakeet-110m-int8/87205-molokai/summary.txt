@@ -1,0 +1,16 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/87205-molokai.wav
+Transcription: May this is Bethlehon sinking Illo Point Mokai May This is I'm thinking is that Mokay.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 0 []
+    Approximate: 0 []
+  Command [SINKING]:
+    Exact: 1 [SINKING]
+    Approximate: 0 []
+
+Total points: 2 (exact=2, approx=0)
+
+Result: COMMAND DETECTED (operation=detect)

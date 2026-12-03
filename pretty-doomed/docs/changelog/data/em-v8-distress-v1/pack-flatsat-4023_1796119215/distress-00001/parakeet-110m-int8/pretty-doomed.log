@@ -1,0 +1,235 @@
+[2026-12-01 09:33:50.647][c0/t99] === PRETTY DOOMed v8-distress-v1 ===
+[2026-12-01 09:33:50.650][c0/t99] Loading config: /home/exp/config.distress.parakeet-110m-int8.cfg
+[2026-12-01 09:33:50.657][c0/t99] Directory input mode: 13 WAV file(s) in /home/exp/clips
+[2026-12-01 09:33:50.657][c0/t99] Loading STT model...
+[2026-12-01 09:33:50.657][c0/t99]   Encoder: models/parakeet-110m-int8/encoder.int8.onnx (128040 KB)
+[2026-12-01 09:33:50.658][c0/t99]   Decoder: models/parakeet-110m-int8/decoder.int8.onnx (3863 KB)
+[2026-12-01 09:33:50.658][c0/t99]   Joiner:  models/parakeet-110m-int8/joiner.int8.onnx (1378 KB)
+[2026-12-01 09:33:50.658][c0/t99]   Tokens:  models/parakeet-110m-int8/tokens.txt
+[2026-12-01 09:33:50.658][c0/t99]   Model type: nemo_transducer
+[2026-12-01 09:34:07.583][c1/t99] STT model loaded (16925 ms)
+[2026-12-01 09:34:07.584][c1/t99] --- Processing: /home/exp/clips/34749-imagination.wav ---
+[2026-12-01 09:34:07.584][c1/t99] Reading audio: /home/exp/clips/34749-imagination.wav
+[2026-12-01 09:34:07.669][c1/t99]   16000 Hz, 2101917 samples (131.37s)
+[2026-12-01 09:34:07.705][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:34:07.741][c1/t99]   2101917 samples, DSP time: 0.0s
+[2026-12-01 09:34:07.742][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:34:07.742][c1/t99]   14 windows of 10 s
+[2026-12-01 09:38:14.440][c1/t99]   STT time: 246.6s
+[2026-12-01 09:38:14.441][c1/t99]   Transcription: US coast guard, US coast guard Bolding this place. US coast guard, US coast guard. That's one of the stress, this is Coast Guard Sector Mark. me over, what is your position? Lady lady. That's on the shock, that's on the shock. This is Cost Backer My Position I turn the shot over. seventy five degrees fifty two, seven seven nine, seven seven nine, degrees fifty six. the nature of your shop. We take your fingers already. That's one distress this Coast Guard said for I mean, say again your nature of distress over. stress remind me captain. What is the name of your vessel and how many people on board over? Plus one distress is pretty card such a minus. It is the nature of your distress folk. We got this full order. We think we're captured. How many people are on board? good children. That sounds just a secondary Radi Captain. Has everybody put on their last jacket to you? cut beyond. So this is a case for an actual position. How fast is the water coming all over? Okay, thank you.
+[2026-12-01 09:38:14.441][c1/t99] Detecting command...
+[2026-12-01 09:38:14.445][c1/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 09:38:14.445][c1/t99]   Command [FIRE]: 1 (exact=0, approx=1)
+[2026-12-01 09:38:14.445][c1/t99]   Command [SOS]: 1 (exact=0, approx=1)
+[2026-12-01 09:38:14.450][c1/t99] Command detected (operation=detect)
+[2026-12-01 09:38:14.450][c0/t362] Report card: 34749-imagination
+[2026-12-01 09:38:14.451][c1/t99] --- Processing: /home/exp/clips/35098-midnite-sun-relay.wav ---
+[2026-12-01 09:38:14.451][c1/t99] Reading audio: /home/exp/clips/35098-midnite-sun-relay.wav
+[2026-12-01 09:38:14.493][c1/t99]   16000 Hz, 875625 samples (54.7266s)
+[2026-12-01 09:38:14.509][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:38:14.526][c1/t99]   875625 samples, DSP time: 0.0s
+[2026-12-01 09:38:14.526][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:38:14.526][c1/t99]   6 windows of 10 s
+[2026-12-01 09:38:15.591][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/34749-imagination/report_card.png (1140 ms)
+[2026-12-01 09:38:15.591][c0/t362] Report card worker idle
+[2026-12-01 09:39:57.289][c0/t99]   STT time: 102.7s
+[2026-12-01 09:39:57.289][c0/t99]   Transcription: Mayday Mayday this is a sea warrior that position five eight two one seven three one five three zero zero three seven. We have a boat on the beach. The midnight sun is on the beach. That's an aircake. That's one that stresses the United States Coast Guard Sector Anchorage. How many persons onboard the vessel over? There are five people. people aboard that vessel. They're grounded and our unseen weather right now is forty five north north, west wind. combined sealing twelve approximately eighteen feet.
+[2026-12-01 09:39:57.289][c0/t99] Detecting command...
+[2026-12-01 09:39:57.292][c0/t99]   Wake word: 2 (exact=2, approx=0)
+[2026-12-01 09:39:57.292][c0/t99]   Command [GROUNDED]: 1 (exact=1, approx=0)
+[2026-12-01 09:39:57.292][c0/t99]   Command [MAYDAY]: 2 (exact=2, approx=0)
+[2026-12-01 09:39:57.292][c0/t99]   Command [FIRE]: 4 (exact=0, approx=4)
+[2026-12-01 09:39:57.296][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:39:57.296][c0/t362] Report card: 35098-midnite-sun-relay
+[2026-12-01 09:39:57.306][c0/t99] --- Processing: /home/exp/clips/35135-double-time.wav ---
+[2026-12-01 09:39:57.306][c0/t99] Reading audio: /home/exp/clips/35135-double-time.wav
+[2026-12-01 09:39:57.343][c1/t99]   16000 Hz, 815856 samples (50.991s)
+[2026-12-01 09:39:57.359][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:39:57.374][c1/t99]   815856 samples, DSP time: 0.0s
+[2026-12-01 09:39:57.374][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:39:57.374][c1/t99]   6 windows of 10 s
+[2026-12-01 09:39:58.379][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/35098-midnite-sun-relay/report_card.png (1083 ms)
+[2026-12-01 09:39:58.380][c0/t362] Report card worker idle
+[2026-12-01 09:41:34.805][c1/t99]   STT time: 97.4s
+[2026-12-01 09:41:34.805][c1/t99]   Transcription: Mayday Mayday may double time we're just coming into the channels. We're taking on quite a bit of water if there's anybody out there. pull this in for a little bit. We're coming on about sixteen gallons coming into the narrows and valdies just a double time. Double time this is Carter. Roger understands you're in the narrow values are taking water. I didn't get how much water you're taking on. Do you have a GPS position over? There's a GPS position. Anchored. is coming up we're about a mile south of the Narrow so I'll get you to record definite recording. Full time this is Coach Director Anchorage. How many persons on board your vessel over here on the vessel?
+[2026-12-01 09:41:34.806][c1/t99] Detecting command...
+[2026-12-01 09:41:34.808][c1/t99]   Wake word: 2 (exact=2, approx=0)
+[2026-12-01 09:41:34.808][c1/t99]   Command [MAYDAY]: 2 (exact=2, approx=0)
+[2026-12-01 09:41:34.808][c1/t99]   Command [SOS]: 1 (exact=0, approx=1)
+[2026-12-01 09:41:34.811][c1/t99] Command detected (operation=detect)
+[2026-12-01 09:41:34.811][c0/t362] Report card: 35135-double-time
+[2026-12-01 09:41:34.812][c1/t99] --- Processing: /home/exp/clips/35628-miss-yalanda.wav ---
+[2026-12-01 09:41:34.812][c1/t99] Reading audio: /home/exp/clips/35628-miss-yalanda.wav
+[2026-12-01 09:41:34.817][c1/t99]   16000 Hz, 86936 samples (5.4335s)
+[2026-12-01 09:41:34.819][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:41:34.821][c1/t99]   86936 samples, DSP time: 0.0s
+[2026-12-01 09:41:34.821][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:41:35.897][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/35135-double-time/report_card.png (1085 ms)
+[2026-12-01 09:41:35.897][c0/t362] Report card worker idle
+[2026-12-01 09:41:45.412][c0/t99]   STT time: 10.5s
+[2026-12-01 09:41:45.412][c0/t99]   Transcription: Mayday, mayday, maybe this is a fishing vessel Michigan. We're breaching the hole. We're going down.
+[2026-12-01 09:41:45.412][c0/t99] Detecting command...
+[2026-12-01 09:41:45.413][c0/t99]   Wake word: 2 (exact=2, approx=0)
+[2026-12-01 09:41:45.413][c0/t99]   Command [GOING DOWN]: 1 (exact=1, approx=0)
+[2026-12-01 09:41:45.413][c0/t99]   Command [MAYDAY]: 2 (exact=2, approx=0)
+[2026-12-01 09:41:45.414][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:41:45.414][c0/t362] Report card: 35628-miss-yalanda
+[2026-12-01 09:41:45.416][c1/t99] --- Processing: /home/exp/clips/37977-bainbridge-skiff.wav ---
+[2026-12-01 09:41:45.416][c1/t99] Reading audio: /home/exp/clips/37977-bainbridge-skiff.wav
+[2026-12-01 09:41:45.419][c1/t99]   16000 Hz, 71053 samples (4.44081s)
+[2026-12-01 09:41:45.421][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:41:45.423][c1/t99]   71053 samples, DSP time: 0.0s
+[2026-12-01 09:41:45.423][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:41:46.467][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/35628-miss-yalanda/report_card.png (1052 ms)
+[2026-12-01 09:41:46.467][c0/t362] Report card worker idle
+[2026-12-01 09:41:53.755][c1/t99]   STT time: 8.3s
+[2026-12-01 09:41:53.755][c1/t99]   Transcription: Mayday, mayday May day.
+[2026-12-01 09:41:53.758][c1/t99] Detecting command...
+[2026-12-01 09:41:53.758][c1/t99]   Wake word: 2 (exact=2, approx=0)
+[2026-12-01 09:41:53.759][c1/t99]   Command [MAY DAY]: 1 (exact=1, approx=0)
+[2026-12-01 09:41:53.759][c1/t99]   Command [MAYDAY]: 2 (exact=2, approx=0)
+[2026-12-01 09:41:53.760][c1/t99] Command detected (operation=detect)
+[2026-12-01 09:41:53.760][c0/t362] Report card: 37977-bainbridge-skiff
+[2026-12-01 09:41:53.761][c1/t99] --- Processing: /home/exp/clips/41096-kupreanof.wav ---
+[2026-12-01 09:41:53.761][c1/t99] Reading audio: /home/exp/clips/41096-kupreanof.wav
+[2026-12-01 09:41:53.770][c1/t99]   16000 Hz, 169274 samples (10.5796s)
+[2026-12-01 09:41:53.774][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:41:53.778][c1/t99]   169274 samples, DSP time: 0.0s
+[2026-12-01 09:41:53.778][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:41:53.778][c1/t99]   2 windows of 10 s
+[2026-12-01 09:41:54.784][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/37977-bainbridge-skiff/report_card.png (1023 ms)
+[2026-12-01 09:41:54.784][c0/t362] Report card worker idle
+[2026-12-01 09:42:14.089][c1/t99]   STT time: 20.3s
+[2026-12-01 09:42:14.089][c1/t99]   Transcription: Mayday, mayday, mayday, this is the Kooper Kooper. We are taking on water over the stern and camp. Share that.
+[2026-12-01 09:42:14.090][c1/t99] Detecting command...
+[2026-12-01 09:42:14.090][c1/t99]   Wake word: 3 (exact=3, approx=0)
+[2026-12-01 09:42:14.090][c1/t99]   Command [MAYDAY]: 3 (exact=3, approx=0)
+[2026-12-01 09:42:14.090][c1/t99]   Command [TAKING ON WATER]: 1 (exact=1, approx=0)
+[2026-12-01 09:42:14.092][c1/t99] Command detected (operation=detect)
+[2026-12-01 09:42:14.092][c0/t362] Report card: 41096-kupreanof
+[2026-12-01 09:42:14.092][c1/t99] --- Processing: /home/exp/clips/44865-galveston-capsize.wav ---
+[2026-12-01 09:42:14.092][c1/t99] Reading audio: /home/exp/clips/44865-galveston-capsize.wav
+[2026-12-01 09:42:14.115][c1/t99]   16000 Hz, 501551 samples (31.3469s)
+[2026-12-01 09:42:14.124][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:42:14.133][c1/t99]   501551 samples, DSP time: 0.0s
+[2026-12-01 09:42:14.134][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:42:14.134][c1/t99]   4 windows of 10 s
+[2026-12-01 09:42:15.210][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/41096-kupreanof/report_card.png (1117 ms)
+[2026-12-01 09:42:15.210][c0/t362] Report card worker idle
+[2026-12-01 09:43:12.725][c1/t99]   STT time: 58.5s
+[2026-12-01 09:43:12.725][c1/t99]   Transcription: a mount of light found by the time. I drive some day. I'm sorry about being a job on the pain guard today more than you have.
+[2026-12-01 09:43:12.725][c1/t99] Detecting command...
+[2026-12-01 09:43:12.726][c1/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 09:43:12.728][c1/t99] No command detected.
+[2026-12-01 09:43:12.728][c0/t362] Report card: 44865-galveston-capsize
+[2026-12-01 09:43:12.729][c1/t99] --- Processing: /home/exp/clips/46250-star-king.wav ---
+[2026-12-01 09:43:12.729][c1/t99] Reading audio: /home/exp/clips/46250-star-king.wav
+[2026-12-01 09:43:12.882][c1/t99]   16000 Hz, 3635712 samples (227.232s)
+[2026-12-01 09:43:12.944][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:43:13.007][c1/t99]   3635712 samples, DSP time: 0.0s
+[2026-12-01 09:43:13.007][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:43:13.007][c1/t99]   23 windows of 10 s
+[2026-12-01 09:43:13.813][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/44865-galveston-capsize/report_card.png (1085 ms)
+[2026-12-01 09:43:13.814][c0/t362] Report card worker idle
+[2026-12-01 09:50:23.118][c0/t99]   STT time: 430.1s
+[2026-12-01 09:50:23.118][c0/t99]   Transcription: Meeting this one to stress this is the Coast Guard on Channel sixteen. What is your position and nature of the stress over? six, sixteen point seven five one twenty four zero seven point nine zero. We're in a mediate distress. by coming back. Roger, Captain, any person on board your vessel and what is the distress? What's going on? Vessel and indistress. This is the Coast Guard. How many persons are on board your vessel over? We have five. Roger, Captain Fire, Personal Onboard and what is the nature of this dress? And what is the description of your vessel? Vessel in distress, this is the Coast Guard. Captain, what is the nature of your distress? And please describe your vessel over. We're fifty. Captain Like. are fifty six foot steel vessel. What is the description of your distress over? Yeah, we got a hard starboard list. We just started lifting hard, went all the way over. Engine, no power. I see some light here. I need someone Roger, Captain, are you taken on water over? Roger, Roger, taking on water. forty sixteen. It's later today. We just turned around coming back you there. I think I see it right. little way the way. Yeah, okay, we're forty six seven forty eight. one point four eight point three one down here. That's not taking all water. Have you put on all your life jackets or survivors? jackets over. Vessel taken on water, this is the Coast Guard Captain. Have you donned your life jackets or survival suits over? to the vessel that is turning around to go help the vessel that is taken on water is to the Coast Guard on one hundred sixty. Yes, I was fishing about later in a Yeah, we're forty six, seventeen seventy three and we're headed out way. Not sure which boat it is. It's quite vicious. Roger Fishing Vessel, lady Renee. I got your position manager and how long will take you to get there? I've got some ten minutes. Fish and vessel later is the Coast Guard Roger Captain, keep updated. I'm going to keep making callouts to this vessel. Break a vessel that is taking on water. Vessel is taking on water so the coast guard once. Can you repeat the readings where the oato is thinking taken on water. Could you repeat that reading? Pon Pawn, Pon Pon, Pon Pon, all stations, all stations. This is Coast Guard Sector Columbia River. Coast Guard sector Climate at time zero four fifty one local twelve fifty one Grades in the meantime the Coast Guard received a report of a fifty six foot vessel listing hardest starboard possibly taken on water with five persons on board and last possible position four, six, one, six decimal two seven five north by one two four zero seven decimal nine zero west.
+[2026-12-01 09:50:23.118][c0/t99] Detecting command...
+[2026-12-01 09:50:23.126][c0/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 09:50:23.126][c0/t99]   Command [FIRE]: 5 (exact=1, approx=4)
+[2026-12-01 09:50:23.126][c0/t99]   Command [HELP]: 1 (exact=1, approx=0)
+[2026-12-01 09:50:23.126][c0/t99]   Command [LISTING]: 2 (exact=1, approx=1)
+[2026-12-01 09:50:23.126][c0/t99]   Command [TAKING ON WATER]: 3 (exact=3, approx=0)
+[2026-12-01 09:50:23.126][c0/t99]   Command [AGROUND]: 2 (exact=0, approx=2)
+[2026-12-01 09:50:23.126][c0/t99]   Command [PAN PAN]: 5 (exact=0, approx=5)
+[2026-12-01 09:50:23.126][c0/t99]   Command [SOS]: 1 (exact=0, approx=1)
+[2026-12-01 09:50:23.135][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:50:23.136][c0/t362] Report card: 46250-star-king
+[2026-12-01 09:50:23.146][c1/t99] --- Processing: /home/exp/clips/46887-surfside-fire.wav ---
+[2026-12-01 09:50:23.146][c1/t99] Reading audio: /home/exp/clips/46887-surfside-fire.wav
+[2026-12-01 09:50:23.159][c1/t99]   16000 Hz, 234893 samples (14.6808s)
+[2026-12-01 09:50:23.164][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:50:23.169][c1/t99]   234893 samples, DSP time: 0.0s
+[2026-12-01 09:50:23.169][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:50:23.169][c1/t99]   2 windows of 10 s
+[2026-12-01 09:50:24.331][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/46250-star-king/report_card.png (1194 ms)
+[2026-12-01 09:50:24.331][c0/t362] Report card worker idle
+[2026-12-01 09:50:51.581][c1/t99]   STT time: 28.4s
+[2026-12-01 09:50:51.582][c1/t99]   Transcription: Mayday May. The vessel in distress. This is Coast Guard Sector Houston Galveston. What is your position in nature of distress over? Yes or about the pivots or about. six nautical miles off the free port ten we're on fire.
+[2026-12-01 09:50:51.582][c1/t99] Detecting command...
+[2026-12-01 09:50:51.583][c1/t99]   Wake word: 1 (exact=1, approx=0)
+[2026-12-01 09:50:51.583][c1/t99]   Command [FIRE]: 1 (exact=1, approx=0)
+[2026-12-01 09:50:51.583][c1/t99]   Command [MAYDAY]: 1 (exact=1, approx=0)
+[2026-12-01 09:50:51.584][c1/t99] Command detected (operation=detect)
+[2026-12-01 09:50:51.585][c0/t362] Report card: 46887-surfside-fire
+[2026-12-01 09:50:51.585][c1/t99] --- Processing: /home/exp/clips/48097-oahu-sailboat.wav ---
+[2026-12-01 09:50:51.585][c1/t99] Reading audio: /home/exp/clips/48097-oahu-sailboat.wav
+[2026-12-01 09:50:51.611][c1/t99]   16000 Hz, 572604 samples (35.7878s)
+[2026-12-01 09:50:51.622][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:50:51.632][c1/t99]   572604 samples, DSP time: 0.0s
+[2026-12-01 09:50:51.632][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:50:51.632][c1/t99]   4 windows of 10 s
+[2026-12-01 09:50:52.700][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/46887-surfside-fire/report_card.png (1115 ms)
+[2026-12-01 09:50:52.700][c0/t362] Report card worker idle
+[2026-12-01 09:51:59.680][c0/t99]   STT time: 68.0s
+[2026-12-01 09:51:59.680][c0/t99]   Transcription: Which one right now I'm actually gonna go down here Sharley about eight miles off diamond. Vessel calling in. This is the Coast Guard. Roger, copy your swamp right now and you're gonna be going down shortly over. Roger, that's the We got some we're not sure if we're gonna go all the way down by any potential we're about we're going down Sunday Ronda we got But if this is on board it can't give you my GPS right at this point.
+[2026-12-01 09:51:59.680][c0/t99] Detecting command...
+[2026-12-01 09:51:59.682][c0/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 09:51:59.682][c0/t99]   Command [GOING DOWN]: 2 (exact=2, approx=0)
+[2026-12-01 09:51:59.684][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:51:59.684][c0/t362] Report card: 48097-oahu-sailboat
+[2026-12-01 09:51:59.686][c1/t99] --- Processing: /home/exp/clips/53901-captain-billy-haver.wav ---
+[2026-12-01 09:51:59.686][c1/t99] Reading audio: /home/exp/clips/53901-captain-billy-haver.wav
+[2026-12-01 09:51:59.848][c1/t99]   16000 Hz, 3841344 samples (240.084s)
+[2026-12-01 09:51:59.914][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:51:59.980][c1/t99]   3841344 samples, DSP time: 0.0s
+[2026-12-01 09:51:59.980][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:51:59.980][c1/t99]   24 windows of 10 s
+[2026-12-01 09:52:00.774][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/48097-oahu-sailboat/report_card.png (1089 ms)
+[2026-12-01 09:52:00.774][c0/t362] Report card worker idle
+[2026-12-01 09:59:29.316][c0/t99]   STT time: 449.3s
+[2026-12-01 09:59:29.316][c0/t99]   Transcription: Captain Belair for the gold. portfolio. Special Congress of this twenty fifteen. Secretal and Coca our sector southeast on channel sixteen. Anybody hear me? Can anybody hear me? Best of calling coast cards like your southeast channel sixteen. Go ahead Captain. Battle, Captain here, can anybody hear me? Yes. Yeah and clear. come in or do the code work. Captain Captain, go ahead. This is the call card. Fishing vessel calling the Coast Guard. The coast flying. Captain Billy, hey very pick me up. Sounds like this long from forty three months fifty nine. forty seven months. Captain Billy Hager, this is the Merc Kensington, channel one six. Go ahead. Maybe I'm so distressed after these unconscious. What is your position in such distress? What do you got? Mecca may heard anybody here. Bethlehem Assurance cross contactors have sun channel sixteen waiter position aid of assurance. We have a man gone crazy here on the board. Man, my position is forty decimal twenty four north zero six nine west twenty seven. nine decimal twenty seven wet anymore. forty, twenty four north, zero, six, twenty seven and wet how many persons are on board at all. We have one man I can do. I don't know if he's dead or whatever. But one of the group members when Grace and he started hitting people in the head with a hammer. I got three men that's injured right now one I can't wake them up. he's dead or not. But I got the man that's on top on the he's on that on the ring right now he's on the ring now he's already cut the antenna or something off. Captain, Roger the copy on all. Can you get a description of your vessel? The lamp and the color.
+[2026-12-01 09:59:29.317][c0/t99] Detecting command...
+[2026-12-01 09:59:29.323][c0/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 09:59:29.323][c0/t99]   Command [SOS]: 1 (exact=0, approx=1)
+[2026-12-01 09:59:29.332][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:59:29.333][c0/t362] Report card: 53901-captain-billy-haver
+[2026-12-01 09:59:29.336][c1/t99] --- Processing: /home/exp/clips/56367-netarts-pwc.wav ---
+[2026-12-01 09:59:29.336][c1/t99] Reading audio: /home/exp/clips/56367-netarts-pwc.wav
+[2026-12-01 09:59:29.341][c1/t99]   16000 Hz, 68963 samples (4.31019s)
+[2026-12-01 09:59:29.342][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:59:29.344][c1/t99]   68963 samples, DSP time: 0.0s
+[2026-12-01 09:59:29.344][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:59:30.529][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/53901-captain-billy-haver/report_card.png (1196 ms)
+[2026-12-01 09:59:30.529][c0/t362] Report card worker idle
+[2026-12-01 09:59:37.534][c0/t99]   STT time: 8.1s
+[2026-12-01 09:59:37.534][c0/t99]   Transcription: Mayday Mayday May get down.
+[2026-12-01 09:59:37.534][c0/t99] Detecting command...
+[2026-12-01 09:59:37.535][c0/t99]   Wake word: 2 (exact=2, approx=0)
+[2026-12-01 09:59:37.535][c0/t99]   Command [MAYDAY]: 2 (exact=2, approx=0)
+[2026-12-01 09:59:37.536][c0/t99] Command detected (operation=detect)
+[2026-12-01 09:59:37.536][c0/t362] Report card: 56367-netarts-pwc
+[2026-12-01 09:59:37.546][c1/t99] --- Processing: /home/exp/clips/87205-molokai.wav ---
+[2026-12-01 09:59:37.546][c1/t99] Reading audio: /home/exp/clips/87205-molokai.wav
+[2026-12-01 09:59:37.559][c1/t99]   16000 Hz, 302976 samples (18.936s)
+[2026-12-01 09:59:37.565][c1/t99] Resampling to 16 kHz...
+[2026-12-01 09:59:37.570][c1/t99]   302976 samples, DSP time: 0.0s
+[2026-12-01 09:59:37.571][c1/t99] Transcribing (greedy_search)...
+[2026-12-01 09:59:37.571][c1/t99]   2 windows of 10 s
+[2026-12-01 09:59:38.541][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/56367-netarts-pwc/report_card.png (1005 ms)
+[2026-12-01 09:59:38.541][c0/t362] Report card worker idle
+[2026-12-01 10:00:13.445][c1/t99]   STT time: 35.8s
+[2026-12-01 10:00:13.445][c1/t99]   Transcription: May this is Bethlehon sinking Illo Point Mokai May This is I'm thinking is that Mokay.
+[2026-12-01 10:00:13.446][c1/t99] Detecting command...
+[2026-12-01 10:00:13.446][c1/t99]   Wake word: 0 (exact=0, approx=0)
+[2026-12-01 10:00:13.447][c1/t99]   Command [SINKING]: 1 (exact=1, approx=0)
+[2026-12-01 10:00:13.448][c1/t99] Command detected (operation=detect)
+[2026-12-01 10:00:13.448][c0/t362] Report card: 87205-molokai
+[2026-12-01 10:00:13.448][c1/t99] Unloading STT model...
+[2026-12-01 10:00:13.624][c1/t99] STT model unloaded
+[2026-12-01 10:00:13.624][c1/t99] STT model released, VmRSS 41652 kB
+[2026-12-01 10:00:14.506][c0/t362] Report card: /home/exp/toGround/distress-00001/parakeet-110m-int8/87205-molokai/report_card.png (1057 ms)
+[2026-12-01 10:00:14.506][c0/t362] Report card worker idle
+[2026-12-01 10:00:14.507][c1/t99] Report cards: 13 written
+[2026-12-01 10:00:14.508][c1/t99] Peak memory (VmHWM): 280144 kB
+[2026-12-01 10:00:14.508][c1/t99] Total time: 1583.8s
+[2026-12-01 10:00:14.508][c1/t99] === Done ===

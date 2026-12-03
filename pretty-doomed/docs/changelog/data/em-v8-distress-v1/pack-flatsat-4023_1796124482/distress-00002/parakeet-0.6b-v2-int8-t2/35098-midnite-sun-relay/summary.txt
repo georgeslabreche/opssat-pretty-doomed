@@ -1,0 +1,22 @@
+=== PRETTY DOOMed Summary ===
+
+Input: /home/exp/clips/35098-midnite-sun-relay.wav
+Transcription: Mayday, Mayday, Mayday. Mayday, Mayday, Mayday. This is a Sea Warriors at uh position five eight two one. We have a boat on the beach. The midnight sun is on the beach. That's an outcake! Vessel in distress, this is the United States Coast Guard Sector Anchorage. How many persons are on board the vessel, Oliver? There are five people. People aboard that vessel. They are grounded, and our on-seen weather right now is 45 knots northwest wind. Combined sea and swell approximately eighteen feet.
+
+Detection:
+  Wake word (MAYDAY):
+    Exact: 6 [MAYDAY, MAYDAY, MAYDAY, MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [GROUNDED]:
+    Exact: 1 [GROUNDED]
+    Approximate: 0 []
+  Command [MAYDAY]:
+    Exact: 6 [MAYDAY, MAYDAY, MAYDAY, MAYDAY, MAYDAY, MAYDAY]
+    Approximate: 0 []
+  Command [FIRE]:
+    Exact: 0 []
+    Approximate: 2 [FIVE, FIVE]
+
+Total points: 28 (exact=26, approx=2)
+
+Result: COMMAND DETECTED (operation=detect)

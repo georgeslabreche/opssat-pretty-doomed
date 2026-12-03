@@ -6,7 +6,7 @@ For previous EM results, see [V3_TO_V4.md](V3_TO_V4.md) (v4) and [V2_TO_V3.md](V
 
 ## Distress v1 Verification
 
-EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five models on the two shortest clips, for the execution times on the EM hardware. The full run on all 13 clips follows in chunks, one model per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
+EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five models on the two shortest clips, for the execution times on the EM hardware. Sessions 2 to 6 run all 13 clips in chunks, one model per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
 
 ### Session 1 (clean pass)
 
@@ -101,11 +101,158 @@ Thread timeline, per-core CPU, and memory, with the memory of the pretty-doomed 
 
 ![Distress v1 EM session 2](data/em-v8-distress-v1/pack-flatsat-4023_1795593207/distress-00001-timeline-and-resource.png)
 
-The 13 report cards drawn on board are in `distress-00001/zipformer-small-int8/<clip>/report_card.png`. The comparative figures follow when all the chunks are done.
+The 13 report cards drawn on board are in `distress-00001/zipformer-small-int8/<clip>/report_card.png`. The comparative figures are in the comparison below.
+
+### Session 3 (chunk 2: Parakeet 110M, all 13 clips, clean pass)
+
+Data from SMILE artifact [`pack-flatsat-4023_1796119215`](data/em-v8-distress-v1/pack-flatsat-4023_1796119215/): the downlinked `distress-00001/` directory, the systemd journal of the run (`journal.log`), and the scored results (`results/`). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk2.tar.gz` sets `models=parakeet-110m-int8` and `clips=` (all 13 clips). The session ran on 2026-12-01, 09:33:39 to 10:00:14 UTC.
+
+| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
+|---|---|---|---|---|---|---|---|
+| `parakeet-110m-int8` | 0 | 1585 s (26.4 min) | 16.9 s | 1564.7 s | 1.885 | 274 MiB | 12/13 |
+
+| Clip | Length | STT time | RTF | Distress detected on board | "Mayday" in transcript |
+|---|---|---|---|---|---|
+| `34749-imagination` | 131.4 s | 246.7 s | 1.88 | Yes | No |
+| `35098-midnite-sun-relay` | 54.7 s | 102.8 s | 1.88 | Yes | Yes |
+| `35135-double-time` | 51.0 s | 97.4 s | 1.91 | Yes | Yes |
+| `35628-miss-yalanda` | 5.4 s | 10.6 s | 1.95 | Yes | Yes |
+| `37977-bainbridge-skiff` | 4.4 s | 8.3 s | 1.88 | Yes | Yes |
+| `41096-kupreanof` | 10.6 s | 20.3 s | 1.92 | Yes | Yes |
+| `44865-galveston-capsize` | 31.4 s | 58.6 s | 1.87 | No | No |
+| `46250-star-king` | 227.2 s | 430.1 s | 1.89 | Yes | No |
+| `46887-surfside-fire` | 14.7 s | 28.4 s | 1.94 | Yes | Yes |
+| `48097-oahu-sailboat` | 35.8 s | 68.0 s | 1.90 | Yes | No |
+| `53901-captain-billy-haver` | 240.1 s | 449.3 s | 1.87 | Yes | No |
+| `56367-netarts-pwc` | 4.3 s | 8.2 s | 1.90 | Yes | Yes |
+| `87205-molokai` | 18.9 s | 35.9 s | 1.89 | Yes | No |
+
+The model exited 0, transcribed all 13 clips, and drew 13 report cards (median 1085 ms each). No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. The on-board detection found 12 of 13 clips. Parakeet 110M wrote "Mayday" in 7 of 13 transcripts. The estimate was 26 min. MemAvailable at the start was 970 MiB and the lowest free memory during the run was 708 MiB.
+
+Against the ground binary, 9 of 13 transcripts differ in a few words. The ship-side WER is 0.423 against 0.426, and the ship-side recall is 10/13 on the EM and on the ground.
+
+![Distress v1 EM session 3](data/em-v8-distress-v1/pack-flatsat-4023_1796119215/distress-00001-timeline-and-resource.png)
+
+### Session 4 (chunk 3: Parakeet 0.6B v2 with two threads, all 13 clips, clean pass)
+
+Data from SMILE artifact [`pack-flatsat-4023_1796124482`](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk3.tar.gz` sets `models=parakeet-0.6b-v2-int8-t2` and `clips=`. The first start at 10:05:49 UTC wrote only `distress-00001/manifest.txt` and did not continue. The complete run is `distress-00002/`, on 2026-12-01, 10:28:00 to 11:28:01 UTC. The journal has the complete run only.
+
+| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
+|---|---|---|---|---|---|---|---|
+| `parakeet-0.6b-v2-int8-t2` | 0 | 3561 s (59.4 min) | 46.6 s | 3569.9 s | 4.301 | 808 MiB | 12/13 |
+
+| Clip | Length | STT time | RTF | Distress detected on board | "Mayday" in transcript |
+|---|---|---|---|---|---|
+| `34749-imagination` | 131.4 s | 557.1 s | 4.24 | No | No |
+| `35098-midnite-sun-relay` | 54.7 s | 234.5 s | 4.28 | Yes | Yes |
+| `35135-double-time` | 51.0 s | 220.1 s | 4.32 | Yes | Yes |
+| `35628-miss-yalanda` | 5.4 s | 25.7 s | 4.73 | Yes | Yes |
+| `37977-bainbridge-skiff` | 4.4 s | 20.8 s | 4.68 | Yes | Yes |
+| `41096-kupreanof` | 10.6 s | 47.5 s | 4.49 | Yes | Yes |
+| `44865-galveston-capsize` | 31.4 s | 135.4 s | 4.32 | Yes | Yes |
+| `46250-star-king` | 227.2 s | 975.4 s | 4.29 | Yes | No |
+| `46887-surfside-fire` | 14.7 s | 66.0 s | 4.50 | Yes | Yes |
+| `48097-oahu-sailboat` | 35.8 s | 155.5 s | 4.35 | Yes | No |
+| `53901-captain-billy-haver` | 240.1 s | 1026.1 s | 4.27 | Yes | Yes |
+| `56367-netarts-pwc` | 4.3 s | 21.3 s | 4.93 | Yes | Yes |
+| `87205-molokai` | 18.9 s | 84.5 s | 4.46 | Yes | Yes |
+
+The model exited 0, transcribed all 13 clips, and drew 13 report cards. No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. They are also byte-identical to the one-thread run of session 5. Thus the second thread changes the speed only. The estimate was 64 min. MemAvailable at the start was 970 MiB and the lowest free memory during the run was 163 MiB.
+
+The median report card time was 1734 ms, against 1122 ms with one thread. The two STT threads use both cores, so the report card thread must share them.
+
+![Distress v1 EM session 4](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/distress-00002-timeline-and-resource.png)
+
+### Session 5 (chunk 4: Parakeet 0.6B v2, 10 s windows, all 13 clips, clean pass)
+
+Data from SMILE artifact [`pack-flatsat-4023_1796135467`](data/em-v8-distress-v1/pack-flatsat-4023_1796135467/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk4.tar.gz` sets `models=parakeet-0.6b-v2-int8` and `clips=`. The session ran on 2026-12-01, 12:47:32 to 14:31:05 UTC.
+
+| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
+|---|---|---|---|---|---|---|---|
+| `parakeet-0.6b-v2-int8` | 0 | 6174 s (102.9 min) | 42.3 s | 6127.6 s | 7.383 | 803 MiB | 12/13 |
+
+| Clip | Length | STT time | RTF | Distress detected on board | "Mayday" in transcript |
+|---|---|---|---|---|---|
+| `34749-imagination` | 131.4 s | 969.0 s | 7.38 | No | No |
+| `35098-midnite-sun-relay` | 54.7 s | 402.2 s | 7.35 | Yes | Yes |
+| `35135-double-time` | 51.0 s | 378.9 s | 7.43 | Yes | Yes |
+| `35628-miss-yalanda` | 5.4 s | 40.7 s | 7.50 | Yes | Yes |
+| `37977-bainbridge-skiff` | 4.4 s | 32.7 s | 7.36 | Yes | Yes |
+| `41096-kupreanof` | 10.6 s | 79.9 s | 7.55 | Yes | Yes |
+| `44865-galveston-capsize` | 31.4 s | 233.0 s | 7.43 | Yes | Yes |
+| `46250-star-king` | 227.2 s | 1681.7 s | 7.40 | Yes | No |
+| `46887-surfside-fire` | 14.7 s | 109.8 s | 7.48 | Yes | Yes |
+| `48097-oahu-sailboat` | 35.8 s | 264.7 s | 7.40 | Yes | No |
+| `53901-captain-billy-haver` | 240.1 s | 1763.1 s | 7.34 | Yes | Yes |
+| `56367-netarts-pwc` | 4.3 s | 32.0 s | 7.42 | Yes | Yes |
+| `87205-molokai` | 18.9 s | 139.8 s | 7.38 | Yes | Yes |
+
+The model exited 0, transcribed all 13 clips, and drew 13 report cards (median 1122 ms each). No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. Parakeet 0.6B v2 wrote "Mayday" in 10 of 13 transcripts. The estimate was 102 min. MemAvailable at the start was 968 MiB and the lowest free memory during the run was 163 MiB. This is the smallest margin of all the runs. The EM has no swap (SwapTotal is 0), and the run did not stop.
+
+Against the ground binary, 11 of 13 transcripts differ in a few words, and the two shortest clips are identical. The ship-side WER is 0.264 against 0.272, and the ship-side recall is 12/13 on the EM and on the ground.
+
+![Distress v1 EM session 5](data/em-v8-distress-v1/pack-flatsat-4023_1796135467/distress-00001-timeline-and-resource.png)
+
+### Session 6 (chunk 5: Parakeet 0.6B v2, 5 s windows, all 13 clips, clean pass)
+
+Data from SMILE artifact [`pack-flatsat-4023_1796207271`](data/em-v8-distress-v1/pack-flatsat-4023_1796207271/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk5.tar.gz` sets `models=parakeet-0.6b-v2-int8-w5` and `clips=`. The session ran on 2026-12-02, 08:46:17 to 10:27:49 UTC.
+
+| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
+|---|---|---|---|---|---|---|---|
+| `parakeet-0.6b-v2-int8-w5` | 0 | 6053 s (100.9 min) | 44.5 s | 6004.8 s | 7.235 | 767 MiB | 13/13 |
+
+| Clip | Length | STT time | RTF | Distress detected on board | "Mayday" in transcript |
+|---|---|---|---|---|---|
+| `34749-imagination` | 131.4 s | 945.9 s | 7.20 | Yes | No |
+| `35098-midnite-sun-relay` | 54.7 s | 395.4 s | 7.22 | Yes | Yes |
+| `35135-double-time` | 51.0 s | 371.7 s | 7.29 | Yes | Yes |
+| `35628-miss-yalanda` | 5.4 s | 36.9 s | 6.80 | Yes | Yes |
+| `37977-bainbridge-skiff` | 4.4 s | 32.4 s | 7.30 | Yes | Yes |
+| `41096-kupreanof` | 10.6 s | 78.2 s | 7.39 | Yes | Yes |
+| `44865-galveston-capsize` | 31.4 s | 226.8 s | 7.24 | Yes | Yes |
+| `46250-star-king` | 227.2 s | 1645.7 s | 7.24 | Yes | No |
+| `46887-surfside-fire` | 14.7 s | 107.8 s | 7.34 | Yes | Yes |
+| `48097-oahu-sailboat` | 35.8 s | 261.0 s | 7.29 | Yes | No |
+| `53901-captain-billy-haver` | 240.1 s | 1733.3 s | 7.22 | Yes | Yes |
+| `56367-netarts-pwc` | 4.3 s | 32.0 s | 7.43 | Yes | Yes |
+| `87205-molokai` | 18.9 s | 137.8 s | 7.28 | Yes | Yes |
+
+The model exited 0, transcribed all 13 clips, and drew 13 report cards (median 1111 ms each). No warnings or errors in the log. The 13 transcripts are byte-identical to a SEPP emulator run of the same patch. The estimate was 102 min. MemAvailable at the start was 970 MiB and the lowest free memory during the run was 208 MiB. The 5 s windows use 36 MiB less than the 10 s windows.
+
+The on-board detection gave a detection for all 13 clips. On `34749-imagination`, the detection is an approximate match of "SO" to the command SOS. This is not a distress phrase. The ground scorer gives a ship-side recall of 12/13, the same as the 10 s windows. The ship-side WER is 0.358 against 0.377 on the ground. It is higher than with 10 s windows (0.264). A 5 s window has more words cut at its edges than a 10 s window.
+
+![Distress v1 EM session 6](data/em-v8-distress-v1/pack-flatsat-4023_1796207271/distress-00001-timeline-and-resource.png)
+
+### Comparison of the five models
+
+The table has all five models on all 13 clips (830 s of audio). Each model ran in its own EM session. The scores are from `score.py` on the EM transcripts of all the sessions, in [`comparison/results/`](data/em-v8-distress-v1/comparison/results/). The figures are from `tools/distress/compare_em.py`.
+
+| Model | Model size | Run time | RTF | Peak memory | Lowest free memory | Ship-side WER | Ship-side recall | "Mayday" in transcript |
+|---|---|---|---|---|---|---|---|---|
+| `zipformer-small-int8` | 27 MB | 23.7 min | 1.685 | 170 MiB | 804 MiB | 0.739 | 4/13 | 4/13 |
+| `parakeet-110m-int8` | 130 MB | 26.4 min | 1.885 | 274 MiB | 708 MiB | 0.423 | 10/13 | 7/13 |
+| `parakeet-0.6b-v2-int8` | 631 MB | 102.9 min | 7.383 | 803 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
+| `parakeet-0.6b-v2-int8-w5` | 631 MB | 100.9 min | 7.235 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
+| `parakeet-0.6b-v2-int8-t2` | 631 MB | 59.4 min | 4.301 | 808 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
+
+- Accuracy increases with the model size. Parakeet 0.6B v2 finds a distress phrase in 12 of 13 clips, Parakeet 110M in 10, and Zipformer small in 4.
+- The cost also increases with the model size. With one thread, Parakeet 0.6B v2 is 4.3 times slower than Zipformer small. It uses 4.7 times more memory.
+- On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
+- With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts and the memory do not change. The two threads use both cores.
+- No model is real time on the EM. The fastest RTF is 1.685, so the EM needs 1.7 s for each second of audio.
+- The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground binary, the WER difference is less than 0.02. The recall difference is one clip or less.
+
+![Peak memory per model](data/em-v8-distress-v1/comparison/peak_memory.png)
+
+![Run time per model](data/em-v8-distress-v1/comparison/run_time.png)
+
+![Speed per clip](data/em-v8-distress-v1/comparison/rtf.png)
+
+![Accuracy: the EM and the ground binary](data/em-v8-distress-v1/comparison/accuracy.png)
 
 ### Verdict
 
-**The distress package runs on the EM.** All five models, Parakeet 0.6B v2 included, fit in the EM memory with a margin of 238 MiB, and they give the same transcripts as the emulator and the ground binary. On all 13 clips, Zipformer small ran in 23.7 min with an RTF of 1.685, as estimated, and gave the same transcripts as the emulator. The next chunks are Parakeet 110M (approximately 26 min), Parakeet 0.6B v2 with two threads (approximately 64 min), and the two one-thread Parakeet 0.6B v2 configs (approximately 102 min each).
+**The distress package runs on the EM.** All five models ran on all 13 clips without an error. The run times agree with the estimates from session 1 within 8%. Parakeet 0.6B v2 fits in the EM memory with at least 163 MiB free. For all five models, the EM gives the same transcripts as the SEPP emulator. With two threads, Parakeet 0.6B v2 detects a distress phrase in 12 of 13 clips at an RTF of 4.3. With one thread, Parakeet 110M detects 10 of 13 clips at an RTF of 1.9.
 
 ## v8 Verification
 
