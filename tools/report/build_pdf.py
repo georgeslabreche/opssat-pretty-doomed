@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Render a Markdown report of the experiment as a Tanagra Space PDF.
 
-The Markdown file is the source. Its front matter gives the cover. The cover
-adds "ESA's OPS-SAT PRETTY" after the title:
+The Markdown file is the source. Its front matter gives the cover. When the
+title ends with "ESA's OPS-SAT PRETTY", the cover sets it on its own line:
 
     ---
-    title: "On-Board Distress Call Detection on"
+    title: "On-Board Distress Call Detection on ESA's OPS-SAT PRETTY"
     subtitle: "EM test report. Comparison of five models."
     date: "EM sessions of 2026-11-25 to 2026-12-02"
     ---
@@ -78,6 +78,13 @@ def split_source(text: str, name: str) -> tuple[dict[str, str], str]:
     return meta, body[start:]
 
 
+def cover_title(title: str) -> str:
+    """The cover title, with the mission name on its own line in the accent color when the title ends with it."""
+    if title.endswith(MISSION):
+        return f'{title[:-len(MISSION)].rstrip()}<br><span>{MISSION}</span>'
+    return title
+
+
 def purpose_as_note(body: str) -> str:
     """Set the Purpose section as the note box that opens the report."""
     match = re.search(r'<h2>Purpose</h2>\s*(.*?)(?=<h2>)', body, re.S)
@@ -119,14 +126,14 @@ def main() -> int:
     contact = '<br>'.join(CONTACT)
 
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>{meta['title']} {MISSION}</title><meta name="author" content="{CONTACT[1]}">
+<title>{meta['title']}</title><meta name="author" content="{CONTACT[1]}">
 <style>{font_faces()}{STYLE}</style></head><body>
 <section class="cover">
   <div class="cover-brand"><img src="{light}" alt=""><span>Tanagra Space</span></div>
   <div class="cover-partners"><img class="esa" src="{esa}" alt="ESA"><img class="patch" src="{patch}" alt="OPS-SAT PRETTY"></div>
   <div class="cover-rule"></div>
   <div class="cover-code">{CODE}</div>
-  <h1 class="cover-title">{meta['title']}<br><span>{MISSION}</span></h1>
+  <h1 class="cover-title">{cover_title(meta['title'])}</h1>
   <div class="cover-accent"></div>
   <div class="cover-kind">{meta['subtitle']}</div>
   <div class="cover-foot">

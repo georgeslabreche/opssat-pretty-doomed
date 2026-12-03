@@ -197,7 +197,7 @@ Against the ground binary, 11 of 13 transcripts differ in a few words, and the t
 
 ### Session 6 (chunk 5: Parakeet 0.6B v2, 5 s windows, all 13 clips, clean pass)
 
-Data from SMILE artifact [`pack-flatsat-4023_1796207271`](data/em-v8-distress-v1/pack-flatsat-4023_1796207271/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk5.tar.gz` sets `models=parakeet-0.6b-v2-int8-w5` and `clips=`. The session ran on 2026-12-02, 08:46:17 to 10:27:50 UTC.
+Data from SMILE artifact [`pack-flatsat-4023_1796207271`](data/em-v8-distress-v1/pack-flatsat-4023_1796207271/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk5.tar.gz` sets `models=parakeet-0.6b-v2-int8-w5` and `clips=`. The session ran on 2026-12-02, 08:46:17 to 10:27:50 UTC. This session ran on a newer build of the EM kernel (4.9.0 #7 of 2026-12-01). Sessions 1 to 5 ran on the build of 2021-11-12, so the kernel also changed between sessions 5 and 6.
 
 | Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
 |---|---|---|---|---|---|---|---|
@@ -239,7 +239,7 @@ The table has all five configurations on all 13 clips (830 s of audio). Each con
 
 The ship-side recall is from the ground scorer (`tools/distress/score.py`), not from the on-board detection. "Mayday" in transcript counts the clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday".
 
-- Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
+- In this test, accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. Its peak memory is 4.7 times the peak memory of Zipformer small.
 - With one STT thread, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher. The two threads use both cores.

@@ -1,12 +1,12 @@
 ---
-title: "On-Board Distress Call Detection on"
+title: "On-Board Distress Call Detection on ESA's OPS-SAT PRETTY"
 subtitle: "EM test report. First test: three speech-to-text models, in five configurations, on two distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
 date: "EM session of 2026-11-18"
 ---
 
 ## Purpose
 
-This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each configuration transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
+This first test measures the execution time and the memory of three speech-to-text models, in five configurations, on the OPS-SAT Engineering Model (EM). Each configuration transcribed the two shortest recorded US Coast Guard distress calls. The program then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
 
 ## Abbreviations
 
@@ -19,7 +19,8 @@ This first test measures the execution time and the memory of three speech-to-te
 | Distress phrase | A word or words of a fixed list that a vessel in distress says: "mayday", "pan pan", "SOS", "help", the types of distress (for example "fire", "flooding", "sinking", "aground", "man overboard"), "taking on water", and "going down". "Mayday" is one distress phrase of the list. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
-| Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. |
+| Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. The model transcripts have no speakers: each model word takes the speaker of the reference word that it aligns with. |
+| Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground, out of the clips scored: here 2 of 2. |
 | Ground binary | The same source code, configurations, and models, built for and run on a ground computer, for the comparison. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
 | VmHWM | The peak memory of a process, from Linux. |

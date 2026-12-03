@@ -1,5 +1,5 @@
 ---
-title: "On-Board Distress Call Detection on"
+title: "On-Board Distress Call Detection on ESA's OPS-SAT PRETTY"
 subtitle: "EM test report. Comparison of three speech-to-text models, in five configurations, on 13 distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
 date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
@@ -19,7 +19,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | STT window | One part of the audio that the model transcribes at a time, here 10 s or 5 s. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. The table gives the RTF of all 13 clips together. The speed figure gives the RTF of each clip and the median. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
-| Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
+| Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. The model transcripts have no speakers: each model word takes the speaker of the reference word that it aligns with. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground with the scoring rules of this evaluation. It is not the on-board detection. |
 | On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches: each word of a phrase can differ from the phrase word by one letter, with the same first letter. |
 | "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the ground scoring, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
@@ -56,7 +56,7 @@ The EM clock stepped back approximately 60 s during the two-thread run. The run 
 ## Findings
 
 - All five configurations ran on all 13 clips without an error.
-- Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
+- In this test, accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. Its peak memory is 4.7 times the peak memory of Zipformer small.
 - With one STT thread, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.

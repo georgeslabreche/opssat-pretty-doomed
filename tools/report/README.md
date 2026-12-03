@@ -10,11 +10,11 @@ The build needs Python 3 with `markdown` and `weasyprint`.
 python3 build_pdf.py <report.md> <report.pdf>
 ```
 
-The Markdown file starts with front matter. The cover adds "ESA's OPS-SAT PRETTY" after the title.
+The Markdown file starts with front matter. When the title ends with "ESA's OPS-SAT PRETTY", the cover sets it on its own line, in the accent color.
 
 ```yaml
 ---
-title: "On-Board Distress Call Detection on"
+title: "On-Board Distress Call Detection on ESA's OPS-SAT PRETTY"
 subtitle: "EM test report. Comparison of three speech-to-text models in five configurations."
 date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
