@@ -161,6 +161,8 @@ The model exited 0, transcribed all 13 clips, and drew 13 report cards. No warni
 
 The median report card time was 1734 ms, against 1122 ms with one thread. The two STT threads use both cores, so the report card thread must share them.
 
+The timeline uses the EM clock, which stepped back approximately 60 s at 11:27:16. Thus the last three STT bars are too short, and the time axis ends at approximately 3560 s instead of 3620 s. The STT times in the table are correct.
+
 ![Distress v1 EM session 4](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/distress-00002-timeline-and-resource.png)
 
 ### Session 5 (chunk 4: Parakeet 0.6B v2, 10 s windows, all 13 clips, clean pass)

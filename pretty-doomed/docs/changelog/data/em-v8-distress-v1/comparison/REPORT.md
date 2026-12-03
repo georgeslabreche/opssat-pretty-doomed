@@ -21,10 +21,13 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
 | Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground with the scoring rules of this evaluation. It is not the on-board detection. |
-| On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches. |
+| On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches: a word that differs by one letter, with the same first letter. |
 | "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
 | Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
+| Peak memory | The largest resident memory of the process, from Linux (VmHWM). |
+| Ground computer | The same program and models, run on a ground machine for the comparison. |
+| SEPP emulator | An emulation of the ARM32 SEPP on a ground machine (QEMU). |
 | MiB | Mebibyte, 2^20 bytes. |
 
 ## Test
@@ -32,7 +35,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 - Hardware: the EM, ARM32 dual-core SEPP, 1003 MiB of memory, no swap.
 - Clips: 13 recorded distress calls, 830 s of audio in total, from 4 s to 240 s.
 - Models: Zipformer small (the v8 flight model), Parakeet 110M, and Parakeet 0.6B v2. Parakeet 0.6B v2 ran in three configurations: 10 s windows, 5 s windows, and 10 s windows with two threads.
-- Sessions: one EM session per configuration. A patch with only `run.cfg` selected the configuration.
+- Sessions: one EM session per configuration. Between the sessions, a patch changed only the selection of the configuration. The program, the run script, and the configuration files are the same in all the sessions. In the two-thread session, the first start stopped after it wrote its manifest, and the second start completed.
 - Kernel: the session of the 5 s windows ran on a newer build of the EM kernel (4.9.0 #7 of 2026-12-01). The other sessions ran on the build of 2021-11-12.
 
 ## Results
@@ -45,7 +48,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 13/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 12/13 | 10/13 |
 
-The on-board detection is higher than the recall, because it uses the speech of all the speakers, the Coast Guard included, and it also accepts approximate matches. For example, the 13/13 of the 5 s windows includes an approximate match of "SO" to "SOS".
+The on-board detection is higher than the recall, mainly because it also accepts approximate matches. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and four of the five extra detections of Zipformer small. The fifth comes from "help" and "listing" in speech that is not ship-side.
 
 The EM clock stepped back approximately 60 s during the two-thread run. The run time in the table adds this step back. By the EM clock, the run time was 59.4 min.
 
@@ -115,4 +118,4 @@ The figure shows the spectrogram of the Captain Billy Haver clip and the on-boar
 
 ## Conclusion
 
-The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with approximately 164 MiB free. With two threads, its ship-side recall is 12 of 13 calls, at 4.3 times real time. For a result nearer to real time, Parakeet 110M has a ship-side recall of 10 of 13 calls at 1.9 times real time, on one core.
+The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with approximately 164 MiB free. With two threads, its ship-side recall is 12 of 13 calls, with 4.3 s of processing for each second of audio. For a result nearer to real time, Parakeet 110M has a ship-side recall of 10 of 13 calls with 1.9 s for each second of audio, on one core.

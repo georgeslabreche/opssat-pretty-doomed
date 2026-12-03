@@ -28,7 +28,12 @@ Ground truth and model comparison for the distress call evaluation (issue #142).
 | `report.py` | Report of one EM or emulator run, with figures: the thread timeline with per-core CPU and memory (`plot_resource.py`, the figure of the DOOM runs), peak memory, the report cards made on board, speed, and accuracy. Writes `reports/<label>/`. |
 | `mem_headroom.py` | Free memory of the SEPP in past EM and flight runs, and the margin of each distress config. Writes the tables of `results/MEMORY.md`. |
 | Output directory | [`pretty-doomed/docs/distress/`](../../pretty-doomed/docs/distress/): `results/` (model outputs and scores) and `reports/` (emulator run reports). The scripts write there by default. Only source code and input data are in `tools/distress/`. |
-| `tests/` | Unit tests for `scoring.py`. |
+| `runtime.py` | Run time of a model with the clock steps of the EM added back. Python standard library only. |
+| `compare_em.py` | Comparison figures of the EM runs: peak memory, run time, speed per clip, and accuracy. |
+| `transcript_diff.py` | Word diff of the EM transcripts against the reference, for the transcript examples of the report. |
+| `plot_spectrogram.py` | Spectrogram of a clip with the on-board result of each STT window. |
+| `paths.py` | The output paths of the tools. |
+| `tests/` | Unit tests for `scoring.py`, `import_em.py`, and `runtime.py`. |
 
 ## Clips
 
@@ -119,7 +124,7 @@ A phrase matches a run of whole words in the normalized model output. Only "mayd
 
 A model word gets the speaker of the reference word that it aligns with. An extra model word gets the speaker of the reference word before it. This is the same rule as for the WER.
 
-`transcribe.py` cuts each clip into 10 s windows (`--window`), because the Parakeet models do not accept long audio, and because the memory of Parakeet 0.6B v2 grows with the window length. The EM has about 990 MB free. The window length is set by this memory limit, not by the scores. `window_sweep.sh` records the scores for other window lengths. It uses one thread, as on the flight. The Zipformer models use `modified_beam_search`, as on the flight, and the Parakeet models use `greedy_search`. The real-time factor and the memory are from the machine that runs the script, not from the payload computer.
+`transcribe.py` cuts each clip into 10 s windows (`--window`), because the Parakeet models do not accept long audio, and because the memory of Parakeet 0.6B v2 grows with the window length. The EM has about 965 MiB free (MemAvailable 939 MiB to 970 MiB). The window length is set by this memory limit, not by the scores. `window_sweep.sh` records the scores for other window lengths. It uses one thread, as on the flight. The Zipformer models use `modified_beam_search`, as on the flight, and the Parakeet models use `greedy_search`. The real-time factor and the memory are from the machine that runs the script, not from the payload computer.
 
 The flight binary uses sherpa-onnx 1.12.21. There is no Python package of that version for all platforms, so `requirements.txt` pins 1.13.8. The test of the flight binary itself is issue #148.
 
@@ -129,7 +134,7 @@ The EM package (`pretty-doomed/distress/`) runs the pretty-doomed binary, not `t
 
 The binary must use sherpa-onnx 1.13.5 or later. With the Parakeet models, sherpa-onnx 1.12.21 (the v8 version) to 1.13.4 gives an empty text for some windows. For example, the first two 30 s windows of the Star King clip give no text, and the WER of Parakeet 0.6B v2 goes from 0.32 to 0.59. The Zipformer models are not affected.
 
-`results/emu-<model>` and `results/emu1g-<model>` are runs of the EM package on the SEPP emulator (ARM32 under QEMU, see `pretty-doomed/docs/TESTING.md`). `emu1g` has a 1 GB memory limit, the memory of the EM. All configs complete all 13 clips. The peak memory of Parakeet 0.6B v2 is 869 MB with 10 s windows and 821 MB with 5 s windows, with the memory of QEMU included, against 1401 MB and 1307 MB on arm64. Thus the 10 s config fits the EM. The WER and the recall on ARM32 are approximately the same as on arm64. The run times of the emulator are not the EM run times.
+`results/emu-<model>` and `results/emu1g-<model>` are runs of the EM package on the SEPP emulator (ARM32 under QEMU, see `pretty-doomed/docs/TESTING.md`). `emu1g` has a 1 GB memory limit, the memory of the EM. All configs complete all 13 clips. The peak memory of Parakeet 0.6B v2 is 869 MiB with 10 s windows and 821 MiB with 5 s windows, with the memory of QEMU included, against 1401 MiB and 1307 MiB on arm64. Thus the 10 s config fits the EM. The WER and the recall on ARM32 are approximately the same as on arm64. The run times of the emulator are not the EM run times.
 
 The free memory of the SEPP (MemAvailable at the start of a run) is 939 MiB to 970 MiB in 18 EM runs and 964 MiB to 968 MiB in 7 flight runs (`results/MEMORY.md`, from `mem_headroom.py`). MemTotal is 1003 MiB on both. With the emulator peak of a pre-release binary (869 MiB), the margin of Parakeet 0.6B v2 with 10 s windows is 70 MiB to 100 MiB, and with 5 s windows 118 MiB to 149 MiB. A trivial process under QEMU uses 7 MiB, so the emulator peaks are close to the peaks on the SEPP.
 

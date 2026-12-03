@@ -114,7 +114,7 @@ Exit codes in `exit.txt`:
 
 ## Ground analysis
 
-The EM runs are recorded as all the EM runs of the experiment: a section in [`docs/changelog/RESULT.md`](../docs/changelog/RESULT.md), with the downlinked data, the scores, and the figures in `docs/changelog/data/em-v8-distress-v1/<SMILE pack>/`. The commands that make the scores and the figures are in [`tools/distress/README.md`](../../tools/distress/README.md), section "EM runs". The figures are the thread timeline with per-core CPU and memory (the figure of the DOOM runs), the run time per model, the peak memory per model, the speed per clip, and the accuracy against the ground binary. The report cards are in `distress-NNNNN/<model>/<clip>/report_card.png`.
+The EM runs are recorded as all the EM runs of the experiment: a section in [`docs/changelog/RESULT.md`](../docs/changelog/RESULT.md), with the downlinked data, the scores, and the figures in `docs/changelog/data/em-v8-distress-v1/<SMILE pack>/`. The commands that make the scores and the figures are in [`tools/distress/README.md`](../../tools/distress/README.md), section "EM runs". Each pack has the thread timeline with per-core CPU and memory (the figure of the DOOM runs). Session 1 also has the run time, peak memory, speed, and accuracy figures of its two clips. The comparison figures of the full runs are in `docs/changelog/data/em-v8-distress-v1/comparison/`. The report cards are in `distress-NNNNN/<model>/<clip>/report_card.png`.
 
 ## Build
 

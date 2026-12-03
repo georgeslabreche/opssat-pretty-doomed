@@ -68,7 +68,9 @@ With these RTFs and model load times, the 830 s of audio of all 13 clips give a 
 
 ## Figures
 
-![Distress v1 EM session 1](distress-00001-timeline-and-resource.png)
+The first figure shows the threads, the use of each CPU core, and the memory, over the run. Time 0 is the start of the first configuration, 48 s after the start of the run. Each configuration has two rows: its main thread, which loads the model and transcribes the clips, and its report card thread. The CPU label of a row is the core that the thread used most. The threads are not fixed to a core, and the two-thread configuration uses both cores (see the CPU panel). In the memory panel, "pretty-doomed (VmRSS)" is the memory of the experiment process.
+
+![Threads, CPU, and memory of EM session 1](distress-00001-timeline-and-resource.png)
 
 ![Run time per model](distress-00001-run-time.png)
 
