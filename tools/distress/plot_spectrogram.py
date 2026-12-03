@@ -135,9 +135,10 @@ def main():
     ax_win.tick_params(colors=theme["ink_2"], labelsize=8)
     ax_win.set_xlim(0, audio_s)
     ax_win.set_xlabel(f"Time (s). One box per {args.window:g} s STT window.", color=theme["ink_2"], fontsize=8)
-    handles = [mpatches.Patch(color=EXACT_COLOR, label="Distress phrase"),
-               mpatches.Patch(color=NEAR_COLOR, label="Near match only"),
-               mpatches.Patch(color=theme["grid"], label="No match")]
+    # The legend lists only the window results that the clip has.
+    handles = [mpatches.Patch(color=color, label=label) for hit, color, label in (
+        ("exact", EXACT_COLOR, "Distress phrase"), ("near", NEAR_COLOR, "Near match only"),
+        (None, theme["grid"], "No match")) if hit in windows]
     ax_win.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, -1.6), ncol=3, fontsize=7, frameon=False)
     fig.savefig(args.out, dpi=150, bbox_inches="tight", facecolor=theme["surface"])
     hits = [i for i, h in enumerate(windows) if h]
