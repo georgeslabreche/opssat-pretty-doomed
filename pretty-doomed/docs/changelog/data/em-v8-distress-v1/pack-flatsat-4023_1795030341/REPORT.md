@@ -28,7 +28,7 @@ This first test measures the execution time and the memory of three speech-to-te
 
 ## Results
 
-Data from SMILE artifact `pack-flatsat-4023_1795030341`: the downlinked `distress-00001/` directory, the systemd journal of the run (`journal.log`), and the scored results (`results/`).
+The data comes from SMILE artifact pack-flatsat-4023_1795030341: the run directory downlinked from the EM, the system journal of the run, and the transcripts scored on the ground.
 
 | Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Mayday detected |
 |---|---|---|---|---|---|---|---|

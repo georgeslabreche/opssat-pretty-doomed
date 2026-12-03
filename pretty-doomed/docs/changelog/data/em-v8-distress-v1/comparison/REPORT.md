@@ -19,7 +19,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. The table gives the RTF of all 13 clips together. The speed figure gives the RTF of each clip and the median. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
 | Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
-| Recall | The number of clips with a distress phrase in the ship-side transcript, from the ground scorer `tools/distress/score.py`. It is not the on-board detection. |
+| Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground with the scoring rules of this evaluation. It is not the on-board detection. |
 | "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
 | Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
@@ -68,7 +68,12 @@ The EM clock stepped back approximately 60 s during the two-thread run. The run 
 
 ## Transcript Examples
 
-The examples compare the EM transcripts of three models with the reference transcript. The words are normalized as for the WER: lower case, no punctuation, and digits as words. A <del>struck-out</del> word is a reference word that the model did not write. An <ins>underlined</ins> word is a word that the model wrote instead, or an extra word. `tools/distress/transcript_diff.py` makes the examples.
+The examples compare the EM transcripts of three models with the reference transcript. The words are normalized as for the WER: lower case, no punctuation, and digits as words. Each model transcript is aligned with the reference transcript word by word. Read the marks as follows:
+
+- A word without a mark is correct: the model wrote the reference word.
+- A word that is <del>struck out</del> is in the reference, but not in the model transcript.
+- An <ins>underlined</ins> word is in the model transcript, but not in the reference.
+- A wrong word shows as the two together: <del>coast</del> <ins>coastal</ins> means that the model wrote "coastal" where the reference has "coast". A struck-out word alone is a word that the model missed. An underlined word alone is an extra word.
 
 ### Captain Billy Haver: the distress call
 
@@ -96,7 +101,7 @@ The call starts with a cut-off "Mayday, may". No model writes it. After the Coas
 
 ## Spectrogram Example
 
-The report card of each clip shows the spectrogram of the clip and the result of each STT window. The figure below is the same panel, drawn on the ground with `tools/distress/plot_spectrogram.py` from the clip and the on-board report card of Parakeet 0.6B v2. The window from 150 s to 160 s contains the "mayday" calls of the excerpt above.
+The report card of each clip shows the spectrogram of the clip and the result of each STT window. The figure below is the same panel, drawn on the ground from the clip, with the window results of the on-board report card of Parakeet 0.6B v2. The window from 150 s to 160 s contains the "mayday" calls of the excerpt above.
 
 ![Spectrogram of 53901-captain-billy-haver with the on-board STT windows](spectrogram-53901-captain-billy-haver.png)
 
