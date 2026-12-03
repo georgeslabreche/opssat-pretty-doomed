@@ -145,14 +145,14 @@ The free memory of the SEPP (MemAvailable at the start of a run) is 939 MiB to 9
 
 The EM runs are recorded as all the EM runs of the experiment: the report is a section of [`pretty-doomed/docs/changelog/RESULT.md`](../../pretty-doomed/docs/changelog/RESULT.md), and the data and the figures are in `pretty-doomed/docs/changelog/data/em-v8-distress-v1/<SMILE pack>/`. The data directory has the downlinked `distress-NNNNN/` directory, the systemd journal of the run (`journal.log`), the scored results (`results/`, with copies of the ground `binary-*` runs), and the figures `distress-NNNNN-*.png`. The report cards are in `distress-NNNNN/<model>/<clip>/report_card.png`.
 
-To make the scores and the figures of an EM run (here the first run, `pack-flatsat-4023_1795030341`):
+To make the scores and the figures of an EM run (here the first run, `pack-flatsat-4023_1795030341`). The EM figures use `--theme tanagra`, the colors of the report PDFs. The themes are in `pretty-doomed/scripts/plots/plot_theme.py`:
 
 ```sh
 P=../../pretty-doomed/docs/changelog/data/em-v8-distress-v1/pack-flatsat-4023_1795030341
 mkdir -p $P/results && cp -r ../../pretty-doomed/docs/distress/results/binary-* $P/results/
 python3 import_em.py $P/distress-00001 --label em --machine "EM (OPS-SAT PRETTY SEPP flatsat)" --results $P/results
 python3 score.py --results $P/results
-python3 report.py $P/distress-00001 --label em --results $P/results --out <scratch dir>
+python3 report.py $P/distress-00001 --label em --results $P/results --out <scratch dir> --theme tanagra
 for f in timeline-and-resource run_time peak_memory rtf accuracy; do cp "<scratch dir>/$f.png" "$P/distress-00001-${f//_/-}.png"; done
 ```
 
@@ -167,5 +167,5 @@ D=../../pretty-doomed/docs/changelog/data/em-v8-distress-v1; C=$D/comparison
 mkdir -p $C/results && cp -r ../../pretty-doomed/docs/distress/results/binary-* $C/results/
 for r in <run dirs>; do python3 import_em.py $r --label em --machine "EM (OPS-SAT PRETTY SEPP flatsat)" --results $C/results; done
 python3 score.py --results $C/results
-python3 compare_em.py <run dirs> --results $C/results --out $C
+python3 compare_em.py <run dirs> --results $C/results --out $C --theme tanagra
 ```

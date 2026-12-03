@@ -42,14 +42,23 @@ import mem_headroom  # noqa: E402
 import paths  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PLOTS = os.path.join(HERE, "..", "..", "pretty-doomed", "scripts", "plots")
+sys.path.insert(0, PLOTS)
+import plot_theme  # noqa: E402
 
-# Reference palette of the dataviz method: categorical slots 1-4, fixed order.
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-INK_2 = "#52514e"
-GRID = "#e4e3df"
-BAND = "#f0efec"
+THEME_NAME = "default"
+
+
+def set_theme(name):
+    """Use the colors of a plot_theme.py theme in the figures of this module."""
+    global THEME_NAME, SERIES, SURFACE, INK, INK_2, GRID
+    theme = plot_theme.get(name)
+    THEME_NAME = name
+    SERIES, SURFACE, INK, INK_2 = theme["series"], theme["surface"], theme["ink"], theme["ink_2"]
+    GRID = theme["grid"]
+
+
+set_theme(THEME_NAME)
 
 LOG_TS = re.compile(r"^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})")
 TS_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -133,8 +142,8 @@ def save(fig, path):
 
 def plot_timeline_and_resource(run_dir, out_dir):
     """Thread timeline with per-core CPU and memory: plot_resource.py, the figure of the DOOM runs."""
-    script = os.path.join(HERE, "..", "..", "pretty-doomed", "scripts", "plots", "plot_resource.py")
-    done = subprocess.run([sys.executable, script, run_dir, "--output-dir", out_dir],
+    script = os.path.join(PLOTS, "plot_resource.py")
+    done = subprocess.run([sys.executable, script, run_dir, "--output-dir", out_dir, "--theme", THEME_NAME],
                           capture_output=True, text=True)
     produced = os.path.join(out_dir, os.path.basename(os.path.normpath(run_dir)) + "-timeline-and-resource.png")
     target = os.path.join(out_dir, "timeline-and-resource.png")
@@ -337,7 +346,10 @@ def main():
                         help="use the median idle free memory of the past runs of this machine (mem_headroom.py) as "
                              "the reference, not MemAvailable at the start of this run. Use it for an emulator run, "
                              "where resource.csv shows the Docker VM and not the EM")
+    parser.add_argument("--theme", default="default", choices=plot_theme.NAMES,
+                        help="color theme of the figures (pretty-doomed/scripts/plots/plot_theme.py, default: default)")
     args = parser.parse_args()
+    set_theme(args.theme)
 
     out = args.out or os.path.join(paths.REPORTS, args.label)
     os.makedirs(out, exist_ok=True)

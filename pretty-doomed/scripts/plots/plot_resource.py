@@ -20,6 +20,15 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
 
+import plot_theme
+
+# Set by --theme in main(). A theme can replace the phase colors below.
+THEME = plot_theme.THEMES["default"]
+
+
+def phase_color(phase):
+    return THEME["phases"].get(phase, PHASE_COLORS.get(phase, "#CCCCCC"))
+
 # ---------------------------------------------------------------------------
 # Phase detection (shared with plot_log_timeline.py)
 # ---------------------------------------------------------------------------
@@ -336,10 +345,10 @@ def plot_resource_only(run_dir, output_path, title, x_max=None):
     fig.suptitle(title, fontsize=14, fontweight="bold", y=0.98)
 
     # --- CPU usage ---
-    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color="#E74C3C")
-    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color="#F39C12")
-    ax_cpu.plot(t_res, res["cpu0"], color="#E74C3C", linewidth=1.3, label="CPU0", alpha=0.9)
-    ax_cpu.plot(t_res, res["cpu1"], color="#F39C12", linewidth=1.3, label="CPU1", alpha=0.9)
+    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color=THEME["cpu"][0])
+    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color=THEME["cpu"][1])
+    ax_cpu.plot(t_res, res["cpu0"], color=THEME["cpu"][0], linewidth=1.3, label="CPU0", alpha=0.9)
+    ax_cpu.plot(t_res, res["cpu1"], color=THEME["cpu"][1], linewidth=1.3, label="CPU1", alpha=0.9)
     ax_cpu.set_ylabel("CPU Usage (%)", fontsize=10)
     ax_cpu.set_ylim(0, 110)
     ax_cpu.set_xlim(-0.5, t_max + 0.5)
@@ -348,8 +357,8 @@ def plot_resource_only(run_dir, output_path, title, x_max=None):
     ax_cpu.grid(True, alpha=0.3)
 
     # --- Memory ---
-    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color="#8B0000")
-    ax_mem.plot(t_res, res["mem_pct"], color="#8B0000", linewidth=1.3, label="Memory Used")
+    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color=THEME["mem"])
+    ax_mem.plot(t_res, res["mem_pct"], color=THEME["mem"], linewidth=1.3, label="Memory Used")
     ax_mem.set_ylabel("Memory (%)", fontsize=10)
     ax_mem.set_xlabel("Time (seconds)", fontsize=10)
     ax_mem.set_ylim(0, max(max(res["mem_pct"]) * 1.5, 30))
@@ -443,7 +452,7 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     # real spans, and translucent overlaps would blend into colors that exist
     # in no legend entry. Drawing longest-first keeps slivers visible on top.
     for phase, tid, ts, te in sorted(spans, key=lambda s: s[3] - s[2], reverse=True):
-        color = PHASE_COLORS.get(phase_base(phase), "#CCCCCC")
+        color = phase_color(phase_base(phase))
         # Minimum visible width so millisecond spans (e.g. Detection) do not
         # vanish. This stretches them past their true end: a bar this narrow
         # marks where a phase happened, not how long it ran or what it overlaps.
@@ -481,10 +490,10 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     ax_gantt.set_xlim(-0.5, t_max + 0.5)
 
     # --- CPU usage ---
-    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color="#E74C3C")
-    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color="#F39C12")
-    ax_cpu.plot(t_res, res["cpu0"], color="#E74C3C", linewidth=1.3, label="CPU0", alpha=0.9)
-    ax_cpu.plot(t_res, res["cpu1"], color="#F39C12", linewidth=1.3, label="CPU1", alpha=0.9)
+    ax_cpu.fill_between(t_res, res["cpu0"], alpha=0.3, color=THEME["cpu"][0])
+    ax_cpu.fill_between(t_res, res["cpu1"], alpha=0.3, color=THEME["cpu"][1])
+    ax_cpu.plot(t_res, res["cpu0"], color=THEME["cpu"][0], linewidth=1.3, label="CPU0", alpha=0.9)
+    ax_cpu.plot(t_res, res["cpu1"], color=THEME["cpu"][1], linewidth=1.3, label="CPU1", alpha=0.9)
     ax_cpu.set_ylabel("CPU Usage (%)", fontsize=10)
     ax_cpu.set_ylim(0, 110)
     ax_cpu.legend(loc="upper left", bbox_to_anchor=(1.01, 0.85),
@@ -492,11 +501,11 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     ax_cpu.grid(True, alpha=0.3)
 
     # --- Memory ---
-    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color="#8B0000")
-    ax_mem.plot(t_res, res["mem_pct"], color="#8B0000", linewidth=1.3, label="Memory Used")
+    ax_mem.fill_between(t_res, res["mem_pct"], alpha=0.3, color=THEME["mem"])
+    ax_mem.plot(t_res, res["mem_pct"], color=THEME["mem"], linewidth=1.3, label="Memory Used")
     proc = parse_process_csv(os.path.join(run_dir, "process.csv"), csv_path)
     if proc:
-        ax_mem.plot([e - t0_res for e in proc["epoch"]], proc["rss_pct"], color="#1b9e77",
+        ax_mem.plot([e - t0_res for e in proc["epoch"]], proc["rss_pct"], color=THEME["proc"],
                     linewidth=1.3, label="pretty-doomed\n(VmRSS)")
     ax_mem.set_ylabel("Memory (%)", fontsize=10)
     ax_mem.set_xlabel("Time (seconds)", fontsize=10)
@@ -510,7 +519,7 @@ def plot_combined(run_dir, output_path, title, x_max=None):
     handles = []
     for phase in PHASE_ORDER:
         if phase in seen_bases:
-            handles.append(mpatches.Patch(color=PHASE_COLORS[phase], label=phase))
+            handles.append(mpatches.Patch(color=phase_color(phase), label=phase))
     if handles:
         ax_gantt.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1),
                         fontsize=7.5, framealpha=0.9)
@@ -536,7 +545,11 @@ def main():
     parser.add_argument("--input-dir",
                         help="Directory containing run-* dirs (default: toGround/)")
     parser.add_argument("--output-dir", help="Output directory for plots")
+    parser.add_argument("--theme", default="default", choices=plot_theme.NAMES,
+                        help="color theme (plot_theme.py, default: default)")
     args = parser.parse_args()
+    global THEME
+    THEME = plot_theme.get(args.theme)
 
     if args.batch:
         toground = Path(args.input_dir) if args.input_dir else Path("toGround")

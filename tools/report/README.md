@@ -20,7 +20,7 @@ date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
 ```
 
-Image paths are relative to the Markdown file. The PDF embeds the images, the brand marks, and the fonts.
+Image paths are relative to the Markdown file. The PDF embeds the images, the brand marks, and the fonts. To match the figures to the PDF, make them with `--theme tanagra` (`plot_resource.py`, `tools/distress/report.py`, and `tools/distress/compare_em.py`).
 
 ## Reports
 

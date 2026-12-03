@@ -12,7 +12,7 @@ score.py, and writes one figure of each type with all the models:
 
 Usage (from tools/distress), after import_em.py of each run into one results
 directory and score.py on that directory:
-  python3 compare_em.py <run_dir> [<run_dir> ...] --results <dir> --out <dir>
+  python3 compare_em.py <run_dir> [<run_dir> ...] --results <dir> --out <dir> [--theme tanagra]
 """
 
 import argparse
@@ -28,7 +28,10 @@ def main():
     parser.add_argument("--ground-label", default="binary", help="label of the ground baseline (default: binary)")
     parser.add_argument("--results", required=True, help="results directory with per_clip.tsv of score.py")
     parser.add_argument("--out", required=True, help="output directory")
+    parser.add_argument("--theme", default="default", choices=report.plot_theme.NAMES,
+                        help="color theme of the figures (pretty-doomed/scripts/plots/plot_theme.py, default: default)")
     args = parser.parse_args()
+    report.set_theme(args.theme)
 
     os.makedirs(args.out, exist_ok=True)
     configs, free_at_start = {}, []
