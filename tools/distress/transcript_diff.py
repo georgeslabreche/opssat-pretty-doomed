@@ -98,7 +98,8 @@ def main():
         ops = excerpt_ops(scoring.align(ref.words, hyp), start, end)
         text, errors = render(ops, ref.words, hyp)
         found = sum(1 for op, i, _ in ops if op == "match" and ref.words[i] == scoring.MAYDAY)
-        detail = f"{errors} errors in {end - start} reference words, {found}/{maydays} maydays found"
+        noun = "mayday" if maydays == 1 else "maydays"
+        detail = f"{errors} errors in {end - start} reference words, {found}/{maydays} {noun} found"
         print(block(NAMES.get(model, model), detail, text))
 
 
