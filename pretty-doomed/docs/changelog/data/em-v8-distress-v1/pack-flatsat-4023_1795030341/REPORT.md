@@ -61,7 +61,7 @@ Against the emulator, the model load is the part that is slowest on the EM: 17 s
 
 A second thread drew the ten report cards on board, in approximately 1 s each, and in 1.9 s for one card of the two-thread model. The card thread draws a card while the main thread transcribes the next clip or releases the model.
 
-With these RTFs, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
+With these RTFs and model load times, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
 
 ## Figures
 

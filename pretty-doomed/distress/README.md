@@ -31,7 +31,7 @@ An EM package that transcribes 13 real distress calls with three speech-to-text 
 
 The first four configs use one STT thread, so that the model comparison has the same conditions as the ground comparison. With one STT thread, the second SEPP core is almost idle: only the report card thread uses it. `parakeet-0.6b-v2-int8-t2` uses two STT threads, so both cores transcribe. It shows the speed of the SEPP with both cores. On the EM and on the ground, its transcripts are byte-identical to the one-thread config for all 13 clips. The three Parakeet 0.6B v2 configs use the same model files.
 
-The peak memory of Parakeet 0.6B v2 on the ground (arm64, VmHWM) is 0.87 GB to 1.39 GB for one clip, and 1.3 GB (5 s) to 1.4 GB (10 s) for all 13 clips. On the SEPP emulator (ARM32) the peak is 869 MiB (10 s) and 821 MiB (5 s). In past runs, the free memory (MemAvailable) at the start of a run is 939 MiB to 970 MiB on the EM and 964 MiB to 968 MiB in flight (see [`docs/distress/results/MEMORY.md`](../docs/distress/results/MEMORY.md)). From the emulator peaks, the margin of the 10 s config was only 70 MiB to 100 MiB, and Parakeet 0.6B v2 can run out of memory if other processes use memory. On the EM, Parakeet 0.6B v2 peaked at 803 MiB (10 s) and 808 MiB (two threads) on all 13 clips, and the lowest MemAvailable was 164 MiB. Each config runs in its own process, so a config that runs out of memory does not stop the other configs. The clips that are done before the failure stay in `timing.tsv`.
+The peak memory of Parakeet 0.6B v2 on the ground (arm64, VmHWM) is 0.87 GB to 1.39 GB for one clip, and 1.3 GB (5 s) to 1.4 GB (10 s) for all 13 clips. On the SEPP emulator (ARM32) the peak is 869 MiB (10 s) and 821 MiB (5 s). In past runs, the free memory (MemAvailable) at the start of a run is 939 MiB to 970 MiB on the EM before the distress package and 964 MiB to 968 MiB in flight (see [`docs/distress/results/MEMORY.md`](../docs/distress/results/MEMORY.md)). From the emulator peaks, the margin of the 10 s config was only 70 MiB to 100 MiB, and Parakeet 0.6B v2 can run out of memory if other processes use memory. On the EM, Parakeet 0.6B v2 peaked at 803 MiB (10 s) and 808 MiB (two threads) on all 13 clips, and the lowest MemAvailable was 164 MiB. Each config runs in its own process, so a config that runs out of memory does not stop the other configs. The clips that are done before the failure stay in `timing.tsv`.
 
 The binary uses sherpa-onnx 1.13.8, the version of the ground comparison. With the Parakeet models, sherpa-onnx 1.12.21 to 1.13.4 gives an empty text for some windows. 1.13.5 is the first version without this fault.
 
@@ -60,7 +60,7 @@ sha256sum -c MANIFEST.sha256
 
 The package comes with all five configs and the two shortest clips, `clips=37977-bainbridge-skiff,56367-netarts-pwc`: 4.4 s of "Mayday, Mayday, Mayday" and 4.3 s of "Mayday, mayday, mayday. Jet skier down.", which every model detects on the ground. Run this first test before the full run. It shows in minutes that each config loads its model, transcribes more than one clip, detects, writes its report cards, and fits in memory. Most of its time is the five model loads. Expected result: exit code 0 for each config in `exit.txt`, `detected` = `yes` for both clips in each `timing.tsv`, and two `report_card.png` per config.
 
-For the full run, leave `clips=` empty. The estimated run time on the EM is 4 to 8 hours for all five configs on the 13 clips. Most of it is the three Parakeet 0.6B v2 configs.
+For the full run, leave `clips=` empty. On the EM, all five configs on the 13 clips took approximately 5.2 h, in five separate sessions. Most of it is the three Parakeet 0.6B v2 configs.
 
 Optional environment variables, which override `run.cfg`:
 
@@ -81,7 +81,7 @@ Each config has `report_card=true`. The binary draws one PNG per clip on board, 
 - The exact matches (MATCHED) and the approximate matches with the words that were heard (NEAR).
 - A transcript excerpt around the matches.
 
-A separate thread draws the cards while the main thread transcribes the next clip, so the STT time of a clip does not include a card. After the last clip, the process frees its model and writes `stt.done`, and then draws its last cards. `run` starts the next config at `stt.done` when the memory of the previous process is below 200 MiB, so the next model load does not wait for the last cards, and two models are never in memory at the same time. The log lines of the cards (`Report card:`) have the thread ID of that thread. A card is approximately 100 kB to 250 kB, so 65 cards are approximately 13 MB.
+A separate thread draws the cards while the main thread transcribes the next clip, so the STT time of a clip does not include a card. After the last clip, the process frees its model and writes `stt.done`, and then draws its last cards. `run` starts the next config at `stt.done` when the memory of the previous process is below 200 MiB, so the next model load does not wait for the last cards, and two models are never in memory at the same time. The log lines of the cards (`Report card:`) have the thread ID of that thread. A card is approximately 115 kB to 270 kB, so 65 cards are approximately 13 MB.
 
 ## Output
 

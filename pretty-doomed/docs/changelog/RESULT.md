@@ -43,7 +43,7 @@ Against the emulator, the model load is the part that is slowest on the EM: 17 s
 
 A second thread drew the ten report cards on board, in approximately 1 s each, and in 1.9 s for one card of the two-thread model. The card thread draws a card while the main thread transcribes the next clip or releases the model.
 
-With these RTFs, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
+With these RTFs and model load times, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
 
 ![Distress v1 EM session 1](data/em-v8-distress-v1/pack-flatsat-4023_1795030341/distress-00001-timeline-and-resource.png)
 
@@ -95,7 +95,7 @@ The estimate from session 1 was 24 min for this model (model load plus RTF 1.68 
 
 The peak memory was 170 MiB, against 119 MiB in session 1, because the long clips fill the 10 s windows. MemAvailable at the start was 967 MiB and the lowest free memory during the run was 804 MiB.
 
-Against the ground binary (`binary-zipformer-small-int8`), 10 of 13 transcripts differ in a few words. The ship-side WER is 0.739 against 0.734, and the ship-side recall is 4/13 against 5/13: on the ground, the Miss Yalanda clip has the phrase "going down", and on ARM32 it does not. The beam search of Zipformer small is sensitive to small numeric differences between ARM32 and the ground machine. The SEPP emulator reproduces the EM exactly, so it is the reference for the on-board results.
+Against the ground binary (`binary-zipformer-small-int8`), 10 of 13 transcripts differ in a few words. The ship-side WER is 0.739 against 0.734, and the ship-side recall is 4/13 against 5/13: on the ground, the Miss Yalanda clip has the phrase "going down", and on ARM32 it does not. The transcripts of all the models differ slightly between ARM32 and the ground machine. For Zipformer small, one of these differences removes the phrase "going down" from the Miss Yalanda clip. The SEPP emulator reproduces the EM exactly, so it is the reference for the on-board results.
 
 Thread timeline, per-core CPU, and memory, with the memory of the pretty-doomed process:
 
@@ -135,7 +135,7 @@ Against the ground binary, 9 of 13 transcripts differ in a few words. The ship-s
 
 ### Session 4 (chunk 3: Parakeet 0.6B v2 with two threads, all 13 clips, clean pass)
 
-Data from SMILE artifact [`pack-flatsat-4023_1796124482`](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk3.tar.gz` sets `models=parakeet-0.6b-v2-int8-t2` and `clips=`. The first start at 10:05:49 UTC wrote only `distress-00001/manifest.txt` and did not continue. The complete run is `distress-00002/`, on 2026-12-01, 10:28:00 to 11:28:01 UTC by the EM clock. The journal has the complete run only. The EM clock stepped back 59 s at 11:27:16 (`resource.csv`), so the run time is 3561 s by the clock and 3620 s in real time. The pretty-doomed process confirms it with its own timer: "Total time: 3620.0s". The table has the real time. With two threads, the short clips are slower (RTF 4.5 to 4.9) than the long clips (RTF 4.2 to 4.4). Thus the estimate from the two short clips of session 1 was high by 6% for this model.
+Data from SMILE artifact [`pack-flatsat-4023_1796124482`](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk3.tar.gz` sets `models=parakeet-0.6b-v2-int8-t2` and `clips=`. The first start at 10:05:49 UTC wrote only `distress-00001/manifest.txt` and did not continue. The complete run is `distress-00002/`, on 2026-12-01, 10:28:00 to 11:28:01 UTC by the EM clock. The journal has the complete run only. The EM clock stepped back approximately 60 s at 11:27:16 (`resource.csv`), so the run time is 3561 s by the clock and 3620 s in real time. The pretty-doomed process confirms it with its own timer: "Total time: 3620.0s". The table has the real time. With two threads, the short clips are slower (RTF 4.5 to 4.9) than the long clips (RTF 4.2 to 4.4). Thus the estimate from the two short clips of session 1 was high by 6% for this model.
 
 | Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
 |---|---|---|---|---|---|---|---|
@@ -235,7 +235,7 @@ The table has all five configurations on all 13 clips (830 s of audio). Each mod
 | `parakeet-0.6b-v2-int8-w5` | 631 MiB | 100.9 min | 7.235 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
 | `parakeet-0.6b-v2-int8-t2` | 631 MiB | 60.3 min | 4.301 | 808 MiB | 164 MiB | 0.264 | 12/13 | 10/13 |
 
-The ship-side recall is from the ground scorer (`tools/distress/score.py`), not from the on-board detection. "Mayday" in transcript counts the clips with "mayday" or "may day" in the EM transcript, all speakers. The reference of 12 of the 13 clips has "mayday".
+The ship-side recall is from the ground scorer (`tools/distress/score.py`), not from the on-board detection. "Mayday" in transcript counts the clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday".
 
 - Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.

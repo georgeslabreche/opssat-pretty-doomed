@@ -20,7 +20,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
 | Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, from the ground scorer `tools/distress/score.py`. It is not the on-board detection. |
-| "Mayday" found | The number of clips with "mayday" or "may day" in the EM transcript, all speakers. The reference of 12 of the 13 clips has "mayday". |
+| "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
 | Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
 | MiB | Mebibyte, 2^20 bytes. |
@@ -30,7 +30,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 - Hardware: the EM, ARM32 dual-core SEPP, 1003 MiB of memory, no swap.
 - Clips: 13 recorded distress calls, 830 s of audio in total, from 4 s to 240 s.
 - Models: Zipformer small (the v8 flight model), Parakeet 110M, and Parakeet 0.6B v2. Parakeet 0.6B v2 ran in three configurations: 10 s windows, 5 s windows, and 10 s windows with two threads.
-- Sessions: one EM session per model. A patch with only `run.cfg` selected the model.
+- Sessions: one EM session per configuration. A patch with only `run.cfg` selected the configuration.
 - Kernel: the session of the 5 s windows ran on a newer build of the EM kernel (4.9.0 #7 of 2026-12-01). The other sessions ran on the build of 2021-11-12.
 
 ## Results
@@ -43,7 +43,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 10/13 |
 
-The EM clock stepped back 59 s during the two-thread run. The run time includes these 59 s.
+The EM clock stepped back approximately 60 s during the two-thread run. The run time includes this step.
 
 ## Findings
 
