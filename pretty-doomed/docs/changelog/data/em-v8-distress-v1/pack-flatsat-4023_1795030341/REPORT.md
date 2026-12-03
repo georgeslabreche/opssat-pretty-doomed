@@ -20,7 +20,7 @@ This first test measures the execution time and the memory of three speech-to-te
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
 | Ship-side | Only the words of the vessel in distress and of the other stations, not the words of the Coast Guard. The ship-side WER and recall use these words only. The model transcripts have no speakers: each model word takes the speaker of the reference word that it aligns with. |
-| Recall | The number of clips with a distress phrase in the ship-side transcript, computed on the ground, out of the clips scored: here 2 of 2. |
+| Recall | The number of clips with a distress phrase in the ship-side EM transcript, out of the clips scored: here 2 of 2. The scoring runs on the ground, after the downlink. |
 | Report card | A PNG image that the program makes on board for each clip: the result, the spectrogram, the STT windows with a distress phrase, and the matched phrases. |
 | Ground binary | The same source code, configurations, and models, built for and run on a ground computer, for the comparison. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
