@@ -87,6 +87,14 @@ def purpose_as_note(body: str) -> str:
     return body[:match.start()] + note + body[match.end():]
 
 
+UNIT = re.compile(r'(\d) (MiB|MB|GB|kB|KB|min|ms|s|h|kHz|Hz|dB|%)(?![\w-])')
+
+
+def keep_units(body: str) -> str:
+    """Keep a number and its unit on the same line, as in "27 MB" or "23.7 min"."""
+    return UNIT.sub(r'\1&nbsp;\2', body)
+
+
 def figures(body: str) -> str:
     """Set each image paragraph as a figure that does not break across pages."""
     return re.sub(r'<p>(<img [^>]+>)</p>', r'<figure>\1</figure>', body)
@@ -103,7 +111,7 @@ def main() -> int:
             raise SystemExit(f'asset missing: {asset}')
     meta, body_md = split_source(args.source.read_text(encoding='utf-8'), args.source.name)
     body = markdown.markdown(body_md, extensions=['tables', 'sane_lists'])
-    body = figures(purpose_as_note(body))
+    body = keep_units(figures(purpose_as_note(body)))
     dark = data_uri(MARK_DARK, 'image/svg+xml')
     light = data_uri(MARK_LIGHT, 'image/svg+xml')
     esa = data_uri(ESA_LOGO, 'image/png')
