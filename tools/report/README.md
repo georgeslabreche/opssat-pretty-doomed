@@ -37,4 +37,5 @@ Image paths are relative to the Markdown file. The PDF embeds the images, the br
 | `assets/tanagra_mark_light.svg` | The Tanagra Space mark, white on transparent. Tanagra Space brand assets, `Artboard Copy 9.svg`. |
 | `assets/esa_logo_white.png` | The ESA logo in white, trimmed to its content. |
 | `assets/pretty_patch.png` | The OPS-SAT PRETTY mission patch from opssat.esa.int (`/pretty/pretty_mission_patch.png`), trimmed to the circle at 600 px. |
+| `assets/pretty_patch_cover.png` | `pretty_patch.png` with a new anti-aliased edge 2.5 px inside the circle. The cover uses it, because the edge of the original has a grey fringe on the charcoal ground. |
 | `assets/fonts/` | DejaVu Sans and DejaVu Sans Mono. The license is in `assets/fonts/LICENSE_DEJAVU`. |

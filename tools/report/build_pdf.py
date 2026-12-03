@@ -34,7 +34,7 @@ ASSETS = Path(__file__).resolve().parent / 'assets'
 MARK_DARK = ASSETS / 'tanagra_mark_dark.svg'
 MARK_LIGHT = ASSETS / 'tanagra_mark_light.svg'
 ESA_LOGO = ASSETS / 'esa_logo_white.png'
-PRETTY_PATCH = ASSETS / 'pretty_patch.png'
+PRETTY_PATCH = ASSETS / 'pretty_patch_cover.png'  # clean edge, for the charcoal cover
 FONTS = ASSETS / 'fonts'
 
 CODE = 'exp4023'
