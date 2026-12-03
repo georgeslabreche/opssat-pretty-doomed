@@ -16,7 +16,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | SEPP | The payload computer of the spacecraft: ARM32, two cores, 1 GB of memory. |
 | STT | Speech to text. |
 | STT window | One part of the audio that the model transcribes at a time, here 10 s or 5 s. |
-| RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
+| RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. The table gives the RTF of all 13 clips together. The speed figure gives the RTF of each clip and the median. |
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
 | Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
 | Recall | The number of clips with a distress phrase in the ship-side transcript, from the ground scorer `tools/distress/score.py`. It is not the on-board detection. |
@@ -31,6 +31,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 - Clips: 13 recorded distress calls, 830 s of audio in total, from 4 s to 240 s.
 - Models: Zipformer small (the v8 flight model), Parakeet 110M, and Parakeet 0.6B v2. Parakeet 0.6B v2 ran in three configurations: 10 s windows, 5 s windows, and 10 s windows with two threads.
 - Sessions: one EM session per model. A patch with only `run.cfg` selected the model.
+- Kernel: the session of the 5 s windows ran on a newer build of the EM kernel (4.9.0 #7 of 2026-12-01). The other sessions ran on the build of 2021-11-12.
 
 ## Results
 
@@ -42,7 +43,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 10/13 |
 
-The EM clock stepped back 58 s during the two-thread run. The run time includes these 58 s.
+The EM clock stepped back 59 s during the two-thread run. The run time includes these 59 s.
 
 ## Findings
 
@@ -51,9 +52,9 @@ The EM clock stepped back 58 s during the two-thread run. The run time includes 
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
 - On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.
-- The 5 s windows use 36 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
+- The 5 s windows use 35 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
 - No model is real time on the EM. The fastest model needs 1.7 s for each second of audio.
-- The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground computer, the WER difference is less than 0.02.
+- The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground computer, the WER difference is less than 0.02. The recall is the same, except for Zipformer small: 4 clips on the EM and 5 on the ground computer.
 
 ## Figures
 
@@ -71,7 +72,7 @@ The examples compare the EM transcripts of three models with the reference trans
 
 ### Captain Billy Haver: the distress call
 
-The vessel calls "mayday" three times, and the Coast Guard asks for the position. Parakeet 0.6B v2 keeps two of the three "mayday" words, so it detects the distress call. Parakeet 110M loses all three, and Zipformer small writes other words for almost all of the excerpt.
+The vessel calls "mayday" three times, and the Coast Guard asks for the position. Parakeet 0.6B v2 keeps two of the three "mayday" words, so the scorer finds the distress call. Parakeet 110M loses all three, and the scorer finds no distress phrase in its ship-side transcript. Zipformer small writes other words for almost all of the excerpt.
 
 <div class="diff"><p><strong>Reference</strong> (words 168 to 203 of 397):</p><p class="transcript"><b>OTHER:</b> one six go ahead <b>VESSEL:</b> mayday mayday mayday <b>USCG:</b> vessel in distress coast guard sector southeast on channel sixteen what is your position and nature of distress <b>OTHER:</b> hey guy what do ya got <b>VESSEL:</b> fishing vessel captain billy haver</p></div>
 
@@ -83,7 +84,7 @@ The vessel calls "mayday" three times, and the Coast Guard asks for the position
 
 ### Star King: the position
 
-The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, Parakeet 0.6B v2 writes the coordinates with one wrong word. Thus the larger model can also give the information in the call, not only the detection.
+The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, both Parakeet models write the coordinates with one wrong word, and Zipformer small leaves out "forty six". Parakeet 0.6B v2 has the fewest errors in the excerpt: 5 of 40. Thus the models can also give the information in the call, not only the detection.
 
 <div class="diff"><p><strong>Reference</strong> (words 1 to 40 of 534):</p><p class="transcript"><b>VESSEL:</b> mayday may <b>USCG:</b> vessel in distress this is the coast guard channel sixteen what is your position and nature of distress over <b>VESSEL:</b> we are forty six sixteen point seven five one twenty four zero seven point nine zero we&#x27;re in immediate</p></div>
 
@@ -101,4 +102,4 @@ The report card of each clip shows the spectrogram of the clip and the result of
 
 ## Conclusion
 
-The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with at least 164 MiB free. With two threads, it detects a distress phrase in 12 of 13 calls, at 4.3 times real time. For a result nearer to real time, Parakeet 110M detects 10 of 13 calls at 1.9 times real time, on one core.
+The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with approximately 164 MiB free. With two threads, it finds a distress phrase in the ship-side speech of 12 of 13 calls, at 4.3 times real time. For a result nearer to real time, Parakeet 110M finds one in 10 of 13 calls at 1.9 times real time, on one core.

@@ -28,7 +28,7 @@ Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-pe
 
 ## Notes
 
-- Pack `1796124482` has the run directory `distress-00002`. The first start wrote only `distress-00001/manifest.txt` and did not continue. This directory does not keep that manifest.
+- Pack `1796124482` has the run directory `distress-00002`. The first start, at 10:05:49 UTC, wrote only `distress-00001/manifest.txt` and did not continue. This directory keeps that manifest. The EM clock stepped back 59 s during the complete run. `tools/distress/report.py` adds the step back to the run time.
 - In session 6, the on-board detection gives 13 of 13 clips. On `34749-imagination`, the detection is an approximate match of "SO" to the command SOS, and not a distress phrase.
 
 ## Comparison

@@ -21,9 +21,11 @@ class ClockStepsTest(unittest.TestCase):
     def test_a_steady_clock_has_no_steps(self):
         self.assertEqual(report.clock_steps([T0, T0 + SECOND, T0 + 2 * SECOND]), [])
 
-    def test_a_backward_step_gives_its_time_and_its_length(self):
+    def test_a_backward_step_gives_its_time_and_its_length_with_the_sample_period(self):
+        # The sample after the step is one period (1 s) after the sample before it,
+        # so a 58 s jump back between the time stamps is a 59 s step of the clock.
         times = [T0, T0 + SECOND, T0 + SECOND - STEP_BACK]
-        self.assertEqual(report.clock_steps(times), [(T0 + SECOND, 58.0)])
+        self.assertEqual(report.clock_steps(times), [(T0 + SECOND, 59.0)])
 
     def test_a_forward_gap_is_not_a_step(self):
         self.assertEqual(report.clock_steps([T0, T0 + 30 * SECOND]), [])
