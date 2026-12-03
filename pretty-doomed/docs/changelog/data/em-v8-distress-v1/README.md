@@ -15,7 +15,7 @@ The report of each session is in [RESULT.md](../../RESULT.md), section "Distress
 | [`pack-flatsat-4023_1796135467`](pack-flatsat-4023_1796135467/) | 5, chunk 4 | 2026-12-01 | `parakeet-0.6b-v2-int8` | 13 | `distress-00001` |
 | [`pack-flatsat-4023_1796207271`](pack-flatsat-4023_1796207271/) | 6, chunk 5 | 2026-12-02 | `parakeet-0.6b-v2-int8-w5` | 13 | `distress-00001` |
 
-Session 1 runs the shipped `run.cfg`, to measure the execution times on the EM. Sessions 2 to 6 run one model each on all 13 clips. A patch with only `run.cfg` selects the model of each chunk.
+Session 1 runs the shipped `run.cfg`, to measure the execution times on the EM. Sessions 2 to 6 run one configuration each on all 13 clips. A patch with only `run.cfg` selects the configuration of each chunk.
 
 ## Content of a Pack Directory
 

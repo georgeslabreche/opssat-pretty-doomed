@@ -6,7 +6,7 @@ For previous EM results, see [V3_TO_V4.md](V3_TO_V4.md) (v4) and [V2_TO_V3.md](V
 
 ## Distress v1 Verification
 
-EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five configurations on the two shortest clips, for the execution times on the EM hardware. Sessions 2 to 6 run all 13 clips in chunks, one model per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
+EM sessions via SMILE on the self-contained package `exp4023-pretty-DOOMed-v8-distress-v1.tar.gz` (see [V8_TO_V8_DISTRESS_V1.md](V8_TO_V8_DISTRESS_V1.md)). Session 1 runs the shipped `run.cfg`: all five configurations on the two shortest clips, for the execution times on the EM hardware. Sessions 2 to 6 run all 13 clips in chunks, one configuration per chunk. Each chunk is a patch with `run.cfg` only (`make package-distress-chunk`), extracted over the installed package. The SDR was not used.
 
 ### Session 1 (clean pass)
 
@@ -135,7 +135,7 @@ Against the ground binary, 9 of 13 transcripts differ in a few words. The ship-s
 
 ### Session 4 (chunk 3: Parakeet 0.6B v2 with two threads, all 13 clips, clean pass)
 
-Data from SMILE artifact [`pack-flatsat-4023_1796124482`](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk3.tar.gz` sets `models=parakeet-0.6b-v2-int8-t2` and `clips=`. The first start at 10:05:49 UTC wrote only `distress-00001/manifest.txt` and did not continue. The complete run is `distress-00002/`, on 2026-12-01, 10:28:00 to 11:28:01 UTC by the EM clock. The journal has the complete run only. The EM clock stepped back approximately 60 s at 11:27:16 (`resource.csv`), so the run time is 3561 s by the clock and 3620 s in real time. The pretty-doomed process confirms it with its own timer: "Total time: 3620.0s". The table has the real time. With two threads, the short clips are slower (RTF 4.5 to 4.9) than the long clips (RTF 4.2 to 4.4). Thus the estimate from the two short clips of session 1 was high by 6% for this model.
+Data from SMILE artifact [`pack-flatsat-4023_1796124482`](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/). The patch `exp4023-pretty-DOOMed-v8-distress-v1-chunk3.tar.gz` sets `models=parakeet-0.6b-v2-int8-t2` and `clips=`. The first start at 10:05:49 UTC wrote only `distress-00001/manifest.txt` and did not continue. The complete run is `distress-00002/`, on 2026-12-01, 10:28:00 to 11:28:01 UTC by the EM clock. The journal has the complete run only. The EM clock stepped back approximately 60 s at 11:27:16 (`resource.csv`), so the run time of the model process (`exit.txt`, from 10:28:41) is 3561 s by the clock and 3620 s in real time. The pretty-doomed process confirms it with its own timer: "Total time: 3620.0s". The table has the real time. With two threads, the short clips are slower (RTF 4.5 to 4.9) than the long clips (RTF 4.2 to 4.4). Thus the estimate from the two short clips of session 1 was high by 6% for this model.
 
 | Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Distress detected |
 |---|---|---|---|---|---|---|---|
@@ -225,7 +225,7 @@ The on-board detection gave a detection for all 13 clips. On `34749-imagination`
 
 ### Comparison of the five configurations
 
-The table has all five configurations on all 13 clips (830 s of audio). Each model ran in its own EM session. The scores are from `score.py` on the EM transcripts of all the sessions, in [`comparison/results/`](data/em-v8-distress-v1/comparison/results/). The figures are from `tools/distress/compare_em.py`.
+The table has all five configurations on all 13 clips (830 s of audio). Each configuration ran in its own EM session. The scores are from `score.py` on the EM transcripts of all the sessions, in [`comparison/results/`](data/em-v8-distress-v1/comparison/results/). The figures are from `tools/distress/compare_em.py`.
 
 | Model | Model size | Run time | RTF | Peak memory | Lowest free memory | Ship-side WER | Ship-side recall | "Mayday" in transcript |
 |---|---|---|---|---|---|---|---|---|
