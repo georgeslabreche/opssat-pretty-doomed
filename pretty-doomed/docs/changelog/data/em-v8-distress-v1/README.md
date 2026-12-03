@@ -29,8 +29,7 @@ Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-pe
 
 ## Comparison
 
-[`comparison/`](comparison/) has the figures of all five models on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs.
-`comparison/REPORT.md` is a short report of the comparison, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the same report in PDF.
+[`comparison/`](comparison/) has the figures of all five models on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs. `comparison/REPORT.md` is a short report of the comparison, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the same report in PDF.
 
 - `peak_memory.png`: the peak memory of each model.
 - `run_time.png`: the run time of each model.
