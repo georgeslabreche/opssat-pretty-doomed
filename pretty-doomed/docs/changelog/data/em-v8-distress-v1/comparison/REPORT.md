@@ -17,11 +17,13 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | STT | Speech to text. |
 | STT window | One part of the audio that the model transcribes at a time, here 10 s or 5 s. |
 | RTF | Real-time factor: the transcription time divided by the audio time. An RTF of 1 is real time. |
-| WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
-| Ship-side | The speech of the vessel in distress and of other vessels, without the Coast Guard. |
-| Recall | The number of clips with a distress phrase in the ship-side transcript. |
+| WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. Both texts are normalized first: lower case, no punctuation, no filler words, and digits as words. The WER of a model is pooled over the 12 clips that the scoring rules do not exclude. |
+| Ship-side | The speech of the vessel in distress and of the other stations, without the Coast Guard. |
+| Recall | The number of clips with a distress phrase in the ship-side transcript, from the ground scorer `tools/distress/score.py`. It is not the on-board detection. |
+| "Mayday" found | The number of clips with "mayday" or "may day" in the EM transcript, all speakers. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
-| MB, MiB | Megabyte (10^6 bytes) and mebibyte (2^20 bytes). |
+| Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
+| MiB | Mebibyte, 2^20 bytes. |
 
 ## Test
 
@@ -34,19 +36,21 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 
 | Model | Size | Run time | RTF | Peak memory | Lowest free memory | Ship-side WER | Recall | "Mayday" found |
 |---|---|---|---|---|---|---|---|---|
-| Zipformer small | 27 MB | 23.7 min | 1.69 | 170 MiB | 804 MiB | 0.739 | 4/13 | 4/13 |
-| Parakeet 110M | 130 MB | 26.4 min | 1.89 | 274 MiB | 708 MiB | 0.423 | 10/13 | 7/13 |
-| Parakeet 0.6B v2 | 631 MB | 102.9 min | 7.38 | 803 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
-| Parakeet 0.6B v2, 5 s windows | 631 MB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
-| Parakeet 0.6B v2, two threads | 631 MB | 59.4 min | 4.30 | 808 MiB | 163 MiB | 0.264 | 12/13 | 10/13 |
+| Zipformer small | 27 MiB | 23.7 min | 1.69 | 170 MiB | 804 MiB | 0.739 | 4/13 | 4/13 |
+| Parakeet 110M | 130 MiB | 26.4 min | 1.89 | 274 MiB | 708 MiB | 0.423 | 10/13 | 7/13 |
+| Parakeet 0.6B v2 | 631 MiB | 102.9 min | 7.38 | 803 MiB | 164 MiB | 0.264 | 12/13 | 10/13 |
+| Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 10/13 |
+| Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 10/13 |
+
+The EM clock stepped back 58 s during the two-thread run. The run time includes these 58 s.
 
 ## Findings
 
 - All five models ran on all 13 clips without an error.
 - Accuracy increases with the model size. Parakeet 0.6B v2 finds a distress phrase in 12 of 13 clips, Parakeet 110M in 10, and Zipformer small in 4.
-- The cost also increases with the model size. With one thread, Parakeet 0.6B v2 is 4.3 times slower than Zipformer small. It uses 4.7 times more memory.
+- The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
 - On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
-- With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts and the memory do not change.
+- With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.
 - The 5 s windows use 36 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
 - No model is real time on the EM. The fastest model needs 1.7 s for each second of audio.
 - The EM transcripts are byte-identical to the SEPP emulator for all five models. Against the ground computer, the WER difference is less than 0.02.
@@ -97,4 +101,4 @@ The report card of each clip shows the spectrogram of the clip and the result of
 
 ## Conclusion
 
-The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with at least 163 MiB free. With two threads, it detects a distress phrase in 12 of 13 calls, at 4.3 times real time. For a result nearer to real time, Parakeet 110M detects 10 of 13 calls at 1.9 times real time, on one core.
+The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with at least 164 MiB free. With two threads, it detects a distress phrase in 12 of 13 calls, at 4.3 times real time. For a result nearer to real time, Parakeet 110M detects 10 of 13 calls at 1.9 times real time, on one core.

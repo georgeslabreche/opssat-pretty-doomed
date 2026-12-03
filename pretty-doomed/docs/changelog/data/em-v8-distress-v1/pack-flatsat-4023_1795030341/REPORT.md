@@ -20,7 +20,7 @@ This first test measures the execution time and the memory of five speech-to-tex
 | WER | Word error rate: the number of wrong, missing, and extra words, divided by the number of words in the reference transcript. |
 | CPU | Central processing unit. The SEPP has two CPU cores. |
 | VmHWM | The peak memory of a process, from Linux. |
-| MemAvailable, MemTotal | The free memory and the total memory of the system, from Linux. |
+| MemAvailable, MemTotal | The memory that the system can give to processes without swap, and the total memory of the system, from Linux. |
 | QEMU | The emulator of the ARM32 SEPP on the ground. |
 | SHA-256 | A checksum that identifies a file. |
 | UTC | Coordinated Universal Time. |
@@ -55,11 +55,11 @@ The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8`
 
 The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five models exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary. No warnings or errors in the logs.
 
-MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest free memory during the run was 256 MiB. The emulator peaks (768 MiB to 869 MiB, QEMU included) were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
+MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest MemAvailable during the run was 256 MiB. On the same two clips, the emulator peaks were 768 MiB to 775 MiB, QEMU included. Thus the emulator peaks were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
 
-The model load is the slowest part on the EM: 17 s to 47 s, 2.4 to 3.7 times slower than on the emulator, and 40% of the run time of Parakeet 0.6B v2 on these short clips. With one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3), and the 5 s windows are not slower than the 10 s windows. Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
+Against the emulator, the model load is the part that is slowest on the EM: 17 s to 47 s, 2.4 to 3.9 times slower than on the emulator. On these short clips, the model load is 40% of the run time of Parakeet 0.6B v2 with one thread, and 53% with two threads. With 10 s windows and one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3 on the EM, 7.2 on the emulator). On the EM, the 5 s windows are not slower than the 10 s windows (RTF 7.35 and 7.32). On the emulator, the 5 s windows were slower (RTF 11.7). Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
 
-The ten report cards were drawn on board, approximately 1 s each, by a second thread on the other CPU while the main thread transcribed the next clip.
+A second thread drew the ten report cards on board, in approximately 1 s each, and in 1.9 s for one card of the two-thread model. The card thread draws a card while the main thread transcribes the next clip or releases the model.
 
 With these RTFs, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
 
@@ -87,4 +87,4 @@ With these RTFs, the 830 s of audio of all 13 clips give a full run of approxima
 
 ## Conclusion
 
-All five models run on the EM and detect a distress phrase in both calls. Parakeet 0.6B v2 fits in memory with 238 MiB free. The execution times give an estimate of approximately 5.3 h for all five models on all 13 calls.
+All five models run on the EM and detect a distress phrase in both calls. On these two short calls, Parakeet 0.6B v2 fits in memory with 238 MiB free. The execution times give an estimate of approximately 5.3 h for all five models on all 13 calls.

@@ -92,6 +92,25 @@ def log_span(path):
     return (stamps[0], stamps[-1]) if stamps else None
 
 
+def clock_steps(times):
+    """Return (time before the step, seconds) for each backward step of the clock in a list of sample times.
+
+    The run script times each model with date +%s. When the clock steps back
+    during a model, exit.txt has a run time that is too short by the step.
+    """
+    return [(times[i - 1], (times[i - 1] - times[i]).total_seconds())
+            for i in range(1, len(times)) if times[i] < times[i - 1]]
+
+
+def run_seconds(seconds, span, steps, only_model):
+    """Run time of a model from exit.txt, with the backward clock steps during the model added back."""
+    if seconds is None:
+        return None
+    if only_model:
+        return seconds + sum(d for _, d in steps)
+    return seconds + sum(d for t, d in steps if span and span[0] <= t <= span[1])
+
+
 def read_resource(path):
     """Return samples of time, CPU % per core, and MemAvailable (MiB)."""
     with open(path, encoding="utf-8") as f:
@@ -112,6 +131,7 @@ def read_resource(path):
                 out[name].append(100.0 * (busy - pbusy) / total if total > 0 else 0.0)
             out["avail"].append(int(r["mem_available_kb"]) / 1024)
         prev = cores
+    out["steps"] = clock_steps([datetime.datetime.strptime(r["timestamp"], TS_FORMAT) for r in rows])
     out["idle_avail"] = int(rows[0]["mem_available_kb"]) / 1024 if rows else None
     out["total"] = int(rows[0]["mem_total_kb"]) / 1024 if rows else None
     return out
@@ -316,7 +336,8 @@ def read_run(run_dir):
         mem_in_span = [a for t, a in zip(res["t"], res["avail"]) if span and span[0] <= t <= span[1]]
         configs[name] = {
             "exit": exits.get(name, {}).get("exit", ""),
-            "seconds": to_float(exits.get(name, {}).get("seconds")),
+            "seconds": run_seconds(to_float(exits.get(name, {}).get("seconds")), span, res["steps"],
+                                   only_model=len(exits) == 1),
             "load_s": (to_float(stt.get("load_ms")) or 0) / 1000,
             "peak_mib": peak_kb / 1024 if peak_kb else None,
             "min_avail": min(mem_in_span) if mem_in_span else None,

@@ -23,9 +23,9 @@ An EM package that transcribes 13 real distress calls with three speech-to-text 
 
 | Config | Model | Decoding | Window | Files | Notes |
 |---|---|---|---|---|---|
-| `zipformer-small-int8` | Zipformer small | `modified_beam_search` | 10 s | 27 MB, the v8 files | The flight model. Baseline. |
-| `parakeet-110m-int8` | Parakeet TDT 110M | `nemo_transducer`, `greedy_search` | 10 s | 130 MB | |
-| `parakeet-0.6b-v2-int8-w5` | Parakeet TDT 0.6B v2 | `nemo_transducer`, `greedy_search` | 5 s | 631 MB | Fallback with less memory. |
+| `zipformer-small-int8` | Zipformer small | `modified_beam_search` | 10 s | 27 MiB, the v8 files | The flight model. Baseline. |
+| `parakeet-110m-int8` | Parakeet TDT 110M | `nemo_transducer`, `greedy_search` | 10 s | 130 MiB | |
+| `parakeet-0.6b-v2-int8-w5` | Parakeet TDT 0.6B v2 | `nemo_transducer`, `greedy_search` | 5 s | 631 MiB | Fallback with less memory. |
 | `parakeet-0.6b-v2-int8` | Parakeet TDT 0.6B v2 | `nemo_transducer`, `greedy_search` | 10 s | the same files | The most accurate model on the ground. |
 | `parakeet-0.6b-v2-int8-t2` | Parakeet TDT 0.6B v2 | `nemo_transducer`, `greedy_search` | 10 s | the same files | Two STT threads. It runs last. |
 
