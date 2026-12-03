@@ -24,6 +24,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | On-board detection | The number of clips where the program on the EM found a distress phrase, in the speech of all the speakers. It accepts approximate matches: a word that differs by one letter, with the same first letter. |
 | "Mayday" found | The number of clips with "mayday" in the EM transcript, all speakers. As in the scorer, "may day" and a word one letter from "mayday" also count. The reference of 12 of the 13 clips has "mayday". |
 | USCG | United States Coast Guard. In the transcript examples, the speaker label of the Coast Guard. |
+| VESSEL, OTHER | In the transcript examples, the speaker labels of the vessel in distress and of any other station, for example a vessel that relays the call. |
 | Lowest free memory | The lowest MemAvailable during the run: the memory that the system can give to processes without swap, from Linux. |
 | Peak memory | The largest resident memory of the process, from Linux (VmHWM). |
 | Ground computer | The same program and models, run on a ground machine for the comparison. |
@@ -48,7 +49,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 13/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 12/13 | 10/13 |
 
-For Zipformer small, Parakeet 110M, and the 5 s windows, the on-board detection is higher than the recall, mainly because it also accepts approximate matches. For Parakeet 0.6B v2 with 10 s windows, with one or two threads, the two are equal. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and three of the five extra detections of Zipformer small. The other two are in the speech of the Coast Guard, which the ship-side recall leaves out: the exact phrases "help" and "listing" (Star King), and "goin down", an approximate match of "going down" (Oahu sailboat).
+For Zipformer small, Parakeet 110M, and the 5 s windows, the on-board detection is higher than the recall, mainly because it also accepts approximate matches. For Parakeet 0.6B v2 with 10 s windows, with one or two threads, the two are equal. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and three of the five extra detections of Zipformer small. The other two also contain distress phrases from the speech of the Coast Guard, which the ship-side recall leaves out. In Star King, these are the exact phrases "help" and "listing", together with false approximate matches such as "five". In Oahu sailboat, it is "goin down", an approximate match of the "going down" that the Coast Guard says.
 
 The EM clock stepped back approximately 60 s during the two-thread run. The run time in the table adds this step back. By the EM clock, the run time was 59.4 min.
 
