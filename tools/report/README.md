@@ -15,7 +15,7 @@ The Markdown file starts with front matter. The cover adds "ESA's OPS-SAT PRETTY
 ```yaml
 ---
 title: "On-Board Distress Call Detection on"
-subtitle: "EM test report. Comparison of five speech-to-text models."
+subtitle: "EM test report. Comparison of three speech-to-text models in five configurations."
 date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
 ```

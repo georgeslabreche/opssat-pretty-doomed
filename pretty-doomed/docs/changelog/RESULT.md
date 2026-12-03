@@ -161,7 +161,7 @@ The model exited 0, transcribed all 13 clips, and drew 13 report cards. No warni
 
 The median report card time was 1734 ms, against 1122 ms with one thread. The two STT threads use both cores, so the report card thread must share them.
 
-The timeline uses the EM clock, which stepped back approximately 60 s at 11:27:16. Thus the last three STT bars are too short, and the time axis ends at approximately 3560 s instead of 3620 s. The STT times in the table are correct.
+The timeline uses the EM clock, which stepped back approximately 60 s at 11:27:16. The step falls inside the transcription of `56367-netarts-pwc`, so the plot mixes up the last three STT bars: 987.6 s, 38.4 s, and 46.1 s, against the true 1026.1 s, 21.3 s, and 84.5 s. The time axis ends at approximately 3560 s instead of 3620 s. The STT times in the table are correct.
 
 ![Distress v1 EM session 4](data/em-v8-distress-v1/pack-flatsat-4023_1796124482/distress-00002-timeline-and-resource.png)
 
