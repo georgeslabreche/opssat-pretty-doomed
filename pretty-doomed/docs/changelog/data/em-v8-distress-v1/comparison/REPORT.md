@@ -1,6 +1,6 @@
 ---
-title: "OPS-SAT PRETTY: On-Board Distress Detection on the EM"
-subtitle: "Comparison of five speech-to-text models on 13 distress calls. Package exp4023-pretty-DOOMed-v8-distress-v1."
+title: "On-Board Distress Call Detection on"
+subtitle: "EM test report. Comparison of five speech-to-text models on 13 distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
 date: "EM sessions of 2026-11-25 to 2026-12-02"
 ---
 

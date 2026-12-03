@@ -1,0 +1,72 @@
+---
+title: "On-Board Distress Call Detection on"
+subtitle: "EM test report. First test: five speech-to-text models on two distress calls, package exp4023-pretty-DOOMed-v8-distress-v1."
+date: "EM session of 2026-11-18"
+---
+
+## Purpose
+
+This first test measures the execution time and the memory of five speech-to-text models on the OPS-SAT Engineering Model (EM). Each model transcribed the two shortest recorded US Coast Guard distress calls. The binary then searched each transcript for distress phrases. The results give the estimates for the full run on all 13 calls.
+
+## Results
+
+Data from SMILE artifact [`pack-flatsat-4023_1795030341`](): the downlinked `distress-00001/` directory, the systemd journal of the run (`journal.log`), and the scored results (`results/`).
+
+| Model | Exit | Run time | Model load | STT time | RTF | Peak memory (VmHWM) | Mayday detected |
+|---|---|---|---|---|---|---|---|
+| `zipformer-small-int8` | 0 | 35 s | 18.4 s | 14.7 s | 1.68 | 119 MiB | 2/2 |
+| `parakeet-110m-int8` | 0 | 35 s | 17.1 s | 16.4 s | 1.87 | 207 MiB | 2/2 |
+| `parakeet-0.6b-v2-int8-w5` | 0 | 111 s | 44.5 s | 64.3 s | 7.35 | 729 MiB | 2/2 |
+| `parakeet-0.6b-v2-int8` | 0 | 112 s | 45.6 s | 64.1 s | 7.32 | 729 MiB | 2/2 |
+| `parakeet-0.6b-v2-int8-t2` | 0 | 89 s | 47.4 s | 40.0 s | 4.58 | 729 MiB | 2/2 |
+
+The three Parakeet 0.6B v2 runs use the same model file. `parakeet-0.6b-v2-int8` cuts the audio into 10 s windows and uses one CPU core. `-w5` cuts the audio into 5 s windows, which needs less memory. `-t2` uses 10 s windows and both CPU cores. Both clips of this test are shorter than 5 s, so each clip is one window with either window length, and `-w5` does the same work as the 10 s config. Each model loads once, before its first clip.
+
+| Model | Clip | Length | STT time | RTF | Mayday detected | Transcript on board |
+|---|---|---|---|---|---|---|
+| `zipformer-small-int8` | `37977-bainbridge-skiff` | 4.4 s | 7.4 s | 1.67 | Yes | MAY DAY MAY DAY MAY DAY |
+| `zipformer-small-int8` | `56367-netarts-pwc` | 4.3 s | 7.3 s | 1.69 | Yes | MAY DAY MAY DAY MAY DAY JETS HERE DOWN |
+| `parakeet-110m-int8` | `37977-bainbridge-skiff` | 4.4 s | 8.3 s | 1.86 | Yes | Mayday, mayday May day. |
+| `parakeet-110m-int8` | `56367-netarts-pwc` | 4.3 s | 8.1 s | 1.88 | Yes | Mayday Mayday May get down. |
+| `parakeet-0.6b-v2-int8-w5` | `37977-bainbridge-skiff` | 4.4 s | 32.4 s | 7.30 | Yes | Mayday, Mayday, Mayday. |
+| `parakeet-0.6b-v2-int8-w5` | `56367-netarts-pwc` | 4.3 s | 31.9 s | 7.39 | Yes | Mayday, meday, melee. Shut skier down. |
+| `parakeet-0.6b-v2-int8` | `37977-bainbridge-skiff` | 4.4 s | 32.3 s | 7.28 | Yes | Mayday, Mayday, Mayday. |
+| `parakeet-0.6b-v2-int8` | `56367-netarts-pwc` | 4.3 s | 31.7 s | 7.36 | Yes | Mayday, meday, melee. Shut skier down. |
+| `parakeet-0.6b-v2-int8-t2` | `37977-bainbridge-skiff` | 4.4 s | 19.6 s | 4.42 | Yes | Mayday, Mayday, Mayday. |
+| `parakeet-0.6b-v2-int8-t2` | `56367-netarts-pwc` | 4.3 s | 20.4 s | 4.73 | Yes | Mayday, meday, melee. Shut skier down. |
+
+The session took 7 min 10 s (2026-11-18, 19:25:11 to 19:32:21 UTC). All five models exited 0 and detected a distress phrase in both clips. Zipformer writes "MAY DAY" as two words, which the detector also matches. The ten transcripts are byte-identical to the transcripts of the last emulator run, and the ship-side WER and recall are the same as on the ground binary. No warnings or errors in the logs.
+
+MemAvailable at the start was 967 MiB (MemTotal 1003 MiB). Parakeet 0.6B v2 peaked at 729 MiB, so the margin was 238 MiB and the lowest free memory during the run was 256 MiB. The emulator peaks (768 MiB to 869 MiB, QEMU included) were conservative. Each model was released before the next one started, so no two models were in memory at the same time.
+
+The model load is the slowest part on the EM: 17 s to 47 s, 2.4 to 3.7 times slower than on the emulator, and 40 % of the run time of Parakeet 0.6B v2 on these short clips. With one thread, the transcription speed of Parakeet 0.6B v2 is the same as on the emulator (RTF 7.3), and the 5 s windows are not slower than the 10 s windows. Two threads make it 1.6 times faster (RTF 4.6). No model is real time on the EM: the fastest, Zipformer small, has an RTF of 1.68. The first model started 48 s after the start of the run, because the run script computes the SHA-256 of the models for the manifest.
+
+The ten report cards were drawn on board, approximately 1 s each, by a second thread on the other CPU while the main thread transcribed the next clip.
+
+With these RTFs, the 830 s of audio of all 13 clips give a full run of approximately 5.3 h: 24 min for Zipformer small, 26 min for Parakeet 110M, 102 min for each one-thread Parakeet 0.6B v2 model, and 64 min for the two-thread model. This is an estimate from two 4 s clips.
+
+## Figures
+
+![Distress v1 EM session 1](distress-00001-timeline-and-resource.png)
+
+![Run time per model](distress-00001-run-time.png)
+
+![Peak memory per model](distress-00001-peak-memory.png)
+
+![Speed per clip](distress-00001-rtf.png)
+
+![Accuracy against the ground binary](distress-00001-accuracy.png)
+
+## Report Cards Made on Board
+
+| Model | `37977-bainbridge-skiff` | `56367-netarts-pwc` |
+|---|---|---|
+| `zipformer-small-int8` | ![zipformer-small-int8, 37977-bainbridge-skiff](distress-00001/zipformer-small-int8/37977-bainbridge-skiff/report_card.png) | ![zipformer-small-int8, 56367-netarts-pwc](distress-00001/zipformer-small-int8/56367-netarts-pwc/report_card.png) |
+| `parakeet-110m-int8` | ![parakeet-110m-int8, 37977-bainbridge-skiff](distress-00001/parakeet-110m-int8/37977-bainbridge-skiff/report_card.png) | ![parakeet-110m-int8, 56367-netarts-pwc](distress-00001/parakeet-110m-int8/56367-netarts-pwc/report_card.png) |
+| `parakeet-0.6b-v2-int8-w5` | ![parakeet-0.6b-v2-int8-w5, 37977-bainbridge-skiff](distress-00001/parakeet-0.6b-v2-int8-w5/37977-bainbridge-skiff/report_card.png) | ![parakeet-0.6b-v2-int8-w5, 56367-netarts-pwc](distress-00001/parakeet-0.6b-v2-int8-w5/56367-netarts-pwc/report_card.png) |
+| `parakeet-0.6b-v2-int8` | ![parakeet-0.6b-v2-int8, 37977-bainbridge-skiff](distress-00001/parakeet-0.6b-v2-int8/37977-bainbridge-skiff/report_card.png) | ![parakeet-0.6b-v2-int8, 56367-netarts-pwc](distress-00001/parakeet-0.6b-v2-int8/56367-netarts-pwc/report_card.png) |
+| `parakeet-0.6b-v2-int8-t2` | ![parakeet-0.6b-v2-int8-t2, 37977-bainbridge-skiff](distress-00001/parakeet-0.6b-v2-int8-t2/37977-bainbridge-skiff/report_card.png) | ![parakeet-0.6b-v2-int8-t2, 56367-netarts-pwc](distress-00001/parakeet-0.6b-v2-int8-t2/56367-netarts-pwc/report_card.png) |
+
+## Conclusion
+
+All five models run on the EM and detect a distress phrase in both calls. Parakeet 0.6B v2 fits in memory with 238 MiB free. The execution times give an estimate of approximately 5.3 h for all five models on all 13 calls.

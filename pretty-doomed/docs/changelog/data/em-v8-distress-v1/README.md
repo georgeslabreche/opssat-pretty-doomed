@@ -20,7 +20,7 @@ Session 1 runs the shipped `run.cfg`, to measure the execution times on the EM. 
 - `results/`: the scores of `tools/distress/score.py`. The `em-*` directories are the EM transcripts. The `binary-*` directories are copies of the ground runs, for the comparison.
 - `distress-NNNNN-timeline-and-resource.png`: the thread timeline, the per-core CPU, and the memory of the run.
 
-Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-peak-memory.png`, `distress-00001-rtf.png`, and `distress-00001-accuracy.png`, and the session report `OPS-SAT-PRETTY-DISTRESS-EM-TEST-1.pdf`. These figures show the two clips of session 1 only. The comparison does not include them.
+Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-peak-memory.png`, `distress-00001-rtf.png`, and `distress-00001-accuracy.png`, and the session report `REPORT.md` with its PDF `OPS-SAT-PRETTY-DISTRESS-EM-TEST-1.pdf`. These figures show the two clips of session 1 only. The comparison does not include them.
 
 ## Notes
 
@@ -29,7 +29,7 @@ Session 1 also has the figures `distress-00001-run-time.png`, `distress-00001-pe
 
 ## Comparison
 
-[`comparison/`](comparison/) has the figures of all five models on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs. `comparison/REPORT.md` is a short report of the comparison, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the same report in PDF.
+[`comparison/`](comparison/) has the figures of all five models on all 13 clips, sessions 2 to 6. `tools/distress/compare_em.py` makes the figures. `comparison/results/` has the scores of all five EM runs and of the ground runs. `comparison/REPORT.md` is a short report of the comparison, and `OPS-SAT-PRETTY-DISTRESS-EM-COMPARISON.pdf` is the same report in PDF. `tools/report/build_pdf.py` makes the PDFs.
 
 - `peak_memory.png`: the peak memory of each model.
 - `run_time.png`: the run time of each model.
