@@ -68,7 +68,7 @@ With these RTFs and model load times, the 830 s of audio of all 13 clips give a 
 
 ## Figures
 
-The first figure shows the threads, the use of each CPU core, and the memory, over the run. Time 0 is the start of the first configuration, 48 s after the start of the run. Each configuration has two rows: its main thread, which loads the model and transcribes the clips, and its report card thread. The CPU label of a row is the core that the thread used most. The threads are not fixed to a core, and the two-thread configuration uses both cores (see the CPU panel). In the memory panel, "pretty-doomed (VmRSS)" is the memory of the experiment process.
+The first figure shows the threads, the use of each CPU core, and the memory, over the run. Time 0 is the start of the first configuration, 48 s after the start of the run. Each configuration has two rows: its main thread, which loads the model and transcribes the clips, and its report card thread. The CPU label of a row is the core on which the thread wrote most of its log messages. The threads are not fixed to a core and can change core during a phase, and the two-thread configuration uses both cores (see the CPU panel). The memory panel is in percent of MemTotal (1003 MiB). "Memory Used" is MemTotal minus MemAvailable, and "pretty-doomed (VmRSS)" is the memory of the experiment process.
 
 ![Threads, CPU, and memory of EM session 1](distress-00001-timeline-and-resource.png)
 
@@ -76,7 +76,11 @@ The first figure shows the threads, the use of each CPU core, and the memory, ov
 
 ![Peak memory per configuration](distress-00001-peak-memory.png)
 
+The speed figure shows the RTF of each clip and the median of the two clips. The table gives the RTF of both clips together, so the 5 s windows show 7.34 in the figure and 7.35 in the table.
+
 ![Speed per clip](distress-00001-rtf.png)
+
+In the accuracy figure, the ship-side WER is pooled over the 9 reference words of the two clips. A WER above 1 is possible, because extra words also count as errors. Zipformer small writes each "mayday" as two words, "MAY DAY", which gives one wrong word and one extra word for each "mayday".
 
 ![Accuracy against the ground binary](distress-00001-accuracy.png)
 

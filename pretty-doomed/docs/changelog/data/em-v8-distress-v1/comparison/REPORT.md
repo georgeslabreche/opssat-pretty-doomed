@@ -48,7 +48,7 @@ This test measures what the PRETTY payload computer can do with on-board voice r
 | Parakeet 0.6B v2, 5 s windows | 631 MiB | 100.9 min | 7.24 | 767 MiB | 208 MiB | 0.358 | 12/13 | 13/13 | 10/13 |
 | Parakeet 0.6B v2, two threads | 631 MiB | 60.3 min | 4.30 | 808 MiB | 164 MiB | 0.264 | 12/13 | 12/13 | 10/13 |
 
-The on-board detection is higher than the recall, mainly because it also accepts approximate matches. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and four of the five extra detections of Zipformer small. The fifth comes from "help" and "listing" in speech that is not ship-side.
+The on-board detection is higher than the recall, mainly because it also accepts approximate matches. Most of these are false detections of ordinary words: "five" for "fire", "so" for "SOS", and "around" for "aground". All the extra on-board detections of Parakeet 110M and of the 5 s windows are approximate matches of this type, and three of the five extra detections of Zipformer small. The other two come from distress phrases that the scorer does not find in the ship-side speech: "goin down" for "going down", said by the Coast Guard, and "help" and "listing".
 
 The EM clock stepped back approximately 60 s during the two-thread run. The run time in the table adds this step back. By the EM clock, the run time was 59.4 min.
 
@@ -57,7 +57,7 @@ The EM clock stepped back approximately 60 s during the two-thread run. The run 
 - All five configurations ran on all 13 clips without an error.
 - Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
-- On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
+- With one STT thread, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher.
 - The 5 s windows use 35.5 MiB less memory than the 10 s windows. The recall does not change, but the WER increases from 0.264 to 0.358.
 - No model is real time on the EM. The fastest model needs 1.7 s for each second of audio.
@@ -82,7 +82,7 @@ The examples compare the EM transcripts of three models with the reference trans
 - A word without a mark is correct: the model wrote the reference word.
 - A word that is <del>struck out</del> is in the reference, but not in the model transcript.
 - An <ins>underlined</ins> word is in the model transcript, but not in the reference.
-- A wrong word shows as the two together: <del>coast</del> <ins>coastal</ins> means that the model wrote "coastal" where the reference has "coast". A struck-out word alone is a word that the model missed. An underlined word alone is an extra word.
+- A wrong word shows as the two together: <del>coast</del> <ins>coastal</ins> means that the model wrote "coastal" where the reference has "coast". A struck-out word alone is a word that the model missed. An underlined word alone is an extra word. When two alignments have the same number of errors, the diff shows one of them, so a wrong word can show next to a reference word that it does not replace.
 
 The errors in the label of each model are the wrong, missing, and extra words. The "maydays found" are the "mayday" words of the reference excerpt that the model wrote.
 
@@ -100,7 +100,7 @@ The vessel calls "mayday" three times, and the Coast Guard asks for the position
 
 ### Star King: the position
 
-The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, each model writes most of the coordinates, but each transcript has an error in them. Zipformer small leaves out "forty six". Parakeet 110M writes "over" for "forty". Parakeet 0.6B v2 writes "point" for "twenty". Parakeet 0.6B v2 has the fewest errors in the excerpt: 5 of 40.
+The call starts with a cut-off "Mayday, may". No model writes it. After the Coast Guard asks for the position, each model writes most of the coordinates, but each transcript has an error in them. Zipformer small leaves out "forty six". Parakeet 110M leaves out "we are forty". Parakeet 0.6B v2 writes "point" for "twenty". Parakeet 0.6B v2 has the fewest errors in the excerpt: 5 of 40.
 
 <div class="diff"><p><strong>Reference</strong> (words 1 to 40 of 534):</p><p class="transcript"><b>VESSEL:</b> mayday may <b>USCG:</b> vessel in distress this is the coast guard channel sixteen what is your position and nature of distress over <b>VESSEL:</b> we are forty six sixteen point seven five one twenty four zero seven point nine zero we&#x27;re in immediate</p></div>
 
@@ -118,4 +118,4 @@ The figure shows the spectrogram of the Captain Billy Haver clip and the on-boar
 
 ## Conclusion
 
-The PRETTY payload computer can run a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in memory with approximately 164 MiB free. With two threads, its ship-side recall is 12 of 13 calls, with 4.3 s of processing for each second of audio. For a result nearer to real time, Parakeet 110M has a ship-side recall of 10 of 13 calls with 1.9 s for each second of audio, on one core.
+On the EM, the PRETTY payload computer runs a 0.6B-parameter speech model. Parakeet 0.6B v2 fits in the memory of the EM with approximately 164 MiB free. With two threads, its ship-side recall is 12 of 13 calls, with 4.3 s of processing for each second of audio. For a result nearer to real time, Parakeet 110M has a ship-side recall of 10 of 13 calls with 1.9 s for each second of audio, with one STT thread.

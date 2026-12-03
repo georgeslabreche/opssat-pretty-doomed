@@ -241,7 +241,7 @@ The ship-side recall is from the ground scorer (`tools/distress/score.py`), not 
 
 - Accuracy increases with the model size. Parakeet 0.6B v2 has a ship-side recall of 12 of 13 clips, Parakeet 110M of 10, and Zipformer small of 4.
 - The cost also increases with the model size. With one thread, the run time of Parakeet 0.6B v2 is 4.3 times the run time of Zipformer small. It uses 4.7 times more memory.
-- On one core, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
+- With one STT thread, Parakeet 110M gives the best balance of accuracy and time. Its recall is 2.5 times the recall of Zipformer small. It uses 12% more time and 104 MiB more memory.
 - With two threads, Parakeet 0.6B v2 is 1.7 times faster. The transcripts do not change, and the peak memory is 5 MiB higher. The two threads use both cores.
 - No model is real time on the EM. The fastest RTF is 1.685, so the EM needs 1.7 s for each second of audio.
 - The EM transcripts are byte-identical to the SEPP emulator for all five configurations. Against the ground binary, the WER difference is less than 0.02. The recall difference is one clip or less.

@@ -399,7 +399,10 @@ def main():
         })
         acc_rows[-1]["wer"] = (acc_rows[-1]["run"]["wer"], acc_rows[-1]["ground"]["wer"])
         acc_rows[-1]["recall"] = (acc_rows[-1]["run"]["recall"], acc_rows[-1]["ground"]["recall"])
-    plot_accuracy(acc_rows, args.label, args.ground_label, len(run_clips), os.path.join(out, "accuracy.png"))
+    # Legend names for readers, not the prefixes of the results directories.
+    legend = {"em": "EM", "binary": "Ground binary", "emu": "SEPP emulator"}
+    plot_accuracy(acc_rows, legend.get(args.label, args.label), legend.get(args.ground_label, args.ground_label),
+                  len(run_clips), os.path.join(out, "accuracy.png"))
 
     total_audio = sum(c["audio_s"] for c in next(iter(configs.values()))["clips"])
     run_hours = (res["t"][-1] - res["t"][0]).total_seconds() / 3600

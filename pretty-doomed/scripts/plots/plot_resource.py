@@ -466,13 +466,18 @@ def plot_combined(run_dir, output_path, title, x_max=None):
             secs = te - ts
             bar_frac = secs / t_max if t_max > 0 else 0
             mid = (ts + te) / 2
-            if bar_frac > 0.04:
+            # A label that does not fit its bar is cut by the clip and reads as
+            # wrong text, so a narrow bar gets only its duration or no label.
+            if bar_frac > 0.08:
                 label = f"{phase}\n{secs:.1f}s"
-            else:
+            elif bar_frac > 0.03:
                 label = f"{secs:.1f}s"
-            ax_gantt.text(mid, y, label, ha="center", va="center",
-                          fontsize=6, fontweight="bold", color="white",
-                          clip_on=True, alpha=0.9)
+            else:
+                label = None
+            if label:
+                ax_gantt.text(mid, y, label, ha="center", va="center",
+                              fontsize=6, fontweight="bold", color="white",
+                              clip_on=True, alpha=0.9)
 
     # CPU migration markers
     prev_cpu = {}
